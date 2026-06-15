@@ -1,0 +1,125 @@
+import React from 'react';
+import { Link } from 'wouter';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { Button } from '@/components/ui/button';
+import { Phone, MessageCircle, Utensils, Calendar, Star, Users, Leaf } from 'lucide-react';
+
+export default function Home() {
+  const { t } = useLanguage();
+
+  return (
+    <div className="flex flex-col w-full">
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-background/80 mix-blend-multiply z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent z-20" />
+          <img 
+            src="/images/hero-wedding.png" 
+            alt="Luxury Indian Wedding Banquet" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <div className="container relative z-30 px-4 flex flex-col items-center text-center mt-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm mb-8">
+            <Star className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium tracking-widest text-primary uppercase">Premium Pure-Vegetarian</span>
+            <Star className="h-4 w-4 text-primary" />
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 gold-gradient-text drop-shadow-2xl">
+            {t('hero.title')}
+          </h1>
+          
+          <p className="text-lg md:text-2xl text-foreground/90 max-w-3xl mb-12 font-light leading-relaxed">
+            {t('hero.subtitle')}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/book">
+              <Button size="lg" className="gold-shimmer h-14 px-8 text-lg font-serif tracking-widest uppercase">
+                {t('hero.cta.book')}
+              </Button>
+            </Link>
+            <Link href="/menu">
+              <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-serif tracking-widest uppercase border-primary/50 text-primary hover:bg-primary/10">
+                {t('hero.cta.menu')}
+              </Button>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-6 mt-12">
+            <a href="tel:+918120327181" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+              <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
+                <Phone className="h-4 w-4" />
+              </div>
+              <span className="text-sm tracking-wider uppercase font-medium">{t('hero.cta.call')}</span>
+            </a>
+            <a href="https://wa.me/918827947091" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+              <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
+                <MessageCircle className="h-4 w-4" />
+              </div>
+              <span className="text-sm tracking-wider uppercase font-medium">{t('hero.cta.whatsapp')}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 border-y border-border/50 bg-secondary/50">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            {[
+              { icon: Calendar, stat: "20+", label: t('stats.years') },
+              { icon: Star, stat: "700+", label: t('stats.events') },
+              { icon: Leaf, stat: "100%", label: t('stats.veg') },
+              { icon: Users, stat: "50+", label: t('stats.team') },
+            ].map((item, i) => (
+              <div key={i} className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl border border-primary/10 bg-background/50 hover:border-primary/30 transition-colors">
+                <item.icon className="h-8 w-8 text-primary" />
+                <h3 className="text-4xl font-serif font-bold gold-gradient-text">{item.stat}</h3>
+                <p className="text-sm tracking-widest uppercase text-muted-foreground">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Featured Services Teaser */}
+      <section className="py-32">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-serif font-bold gold-gradient-text mb-4">Our Royal Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Elevating your special moments with impeccable service and extraordinary culinary experiences.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { title: "Wedding Catering", img: "/images/service-wedding.png" },
+              { title: "Corporate Events", img: "/images/service-corporate.png" },
+              { title: "Birthday Parties", img: "/images/service-birthday.png" }
+            ].map((service, i) => (
+              <Link key={i} href="/services" className="group block relative overflow-hidden rounded-xl border border-primary/20 hover:border-primary/50 transition-all">
+                <div className="aspect-[4/3] w-full relative">
+                  <div className="absolute inset-0 bg-background/20 group-hover:bg-background/0 transition-colors z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent z-20" />
+                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute bottom-6 left-6 z-30">
+                    <h3 className="text-2xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">{service.title}</h3>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          
+          <div className="text-center mt-12">
+            <Link href="/services">
+              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground tracking-widest uppercase">View All Services</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

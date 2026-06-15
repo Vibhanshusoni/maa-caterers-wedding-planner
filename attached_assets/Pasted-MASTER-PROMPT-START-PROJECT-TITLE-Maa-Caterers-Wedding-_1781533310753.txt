@@ -1,0 +1,810 @@
+MASTER PROMPT START
+
+PROJECT TITLE
+
+Maa Caterers & Wedding Planner – Premium Catering & Event Management Platform
+
+BUSINESS DETAILS
+
+Business Name:
+Maa Caterers & Wedding Planner
+
+Hindi Name:
+माँ कैटर्स एंड वेडिंग प्लानर
+
+Tagline:
+The Taste and Trust That Will Never Fade
+
+Hindi Tagline:
+स्वाद ऐसा, विश्वास ऐसा, जो कभी न मिटे
+
+Established:
+2005
+
+Experience:
+20+ Years
+
+Events Completed:
+700+ Successful Events
+
+Owner:
+Ravindra Mohan Soni
+
+Phone Numbers:
+
++91 8120327181
+
++91 8827947091
+
+Location:
+
+Amkhera, Kudwari,
+Near Khermai Mandir,
+Ward No. 74,
+Jabalpur,
+Madhya Pradesh,
+India – 482004
+
+Business Type:
+
+Pure Vegetarian Catering
+
+Wedding Planner
+
+Event Management
+
+Religious Catering
+
+Corporate Catering
+
+Outdoor Catering
+
+PROJECT GOAL
+
+Create a luxury, premium, professional catering website that generates inquiries and bookings.
+
+The website should make visitors immediately trust the business and contact us.
+
+Website should look comparable to luxury hotel catering brands.
+
+DESIGN REQUIREMENTS
+
+Theme:
+
+Premium Black & Gold
+
+Primary Color:
+
+#0B0B0B
+
+Secondary Color:
+
+#D4AF37
+
+Accent:
+
+#FFFFFF
+
+Style:
+
+Luxury
+
+Elegant
+
+Premium
+
+Professional
+
+Modern
+
+High-end
+
+Trustworthy
+
+Responsive
+
+BRANDING REQUIREMENTS
+
+Use uploaded:
+
+Logo
+
+Business Card
+
+Inquiry PDF
+
+Menu Card
+
+as brand references.
+
+Match:
+
+Colors
+
+Typography
+
+Borders
+
+Decorative elements
+
+Luxury style
+
+PDF design
+
+LANGUAGE SUPPORT
+
+Support:
+
+Hindi
+
+English
+
+Language switcher required.
+
+Requirements:
+
+No broken layout
+
+No text overflow
+
+No hidden text
+
+No clipped words
+
+Responsive in both languages
+
+Desktop
+
+Tablet
+
+Mobile
+
+HOME PAGE
+
+Hero Section
+
+Display:
+
+20+ Years of Excellence
+
+700+ Successful Events
+
+Premium Vegetarian Catering
+
+Wedding Planning Services
+
+Buttons:
+
+Book Event
+
+Explore Menu
+
+Call Now
+
+WhatsApp Now
+
+Background:
+
+Premium real catering images
+
+Not AI looking.
+
+TRUST SECTION
+
+Display:
+
+20+ Years Experience
+
+700+ Events
+
+Thousands of Happy Guests
+
+Professional Team
+
+Premium Service
+
+Pure Vegetarian Food
+
+ABOUT US
+
+Company Story
+
+Mission
+
+Vision
+
+Values
+
+Timeline
+
+Founded in 2005
+
+Journey till today
+
+SERVICES PAGE
+
+Create dedicated service pages.
+
+Wedding Catering
+
+Wedding Planner
+
+Reception
+
+Engagement
+
+Birthday
+
+Corporate Events
+
+Housewarming
+
+Outdoor Catering
+
+Live Counters
+
+Bhandara
+
+Temple Events
+
+Terahvi
+
+Religious Events
+
+Bhagwat Katha
+
+Ramayan Path
+
+Sundarkand Path
+
+Mata Ki Chowki
+
+Langar Services
+
+Community Functions
+
+IMAGE RULE
+
+VERY IMPORTANT
+
+Images must match service.
+
+Wedding → Wedding Image
+
+Birthday → Birthday Image
+
+Corporate → Corporate Image
+
+Temple Event → Temple Event Image
+
+Bhandara → Food Distribution Image
+
+Terahvi → Respectful Traditional Image
+
+Live Counter → Live Cooking Image
+
+No random images.
+
+No fake AI images.
+
+Only realistic professional images.
+
+MENU SYSTEM
+
+Create advanced menu builder.
+
+Menu Categories:
+
+Breakfast
+
+Welcome Snacks
+
+Soups
+
+Starters
+
+VIP Section
+
+Paneer Specials
+
+Main Course
+
+Vegetables
+
+Dal
+
+Rice
+
+Pulao
+
+Breads
+
+Salads
+
+Raita
+
+Papad
+
+Chutney
+
+Mexican
+
+Lebanese
+
+Thai
+
+Japanese
+
+International Counters
+
+Live Counters
+
+Chaat
+
+South Indian
+
+Chinese
+
+Beverages
+
+Desserts
+
+Ice Cream
+
+Sweets
+
+Paan Counter
+
+Menu items should be manageable from Admin Panel.
+
+MOST IMPORTANT MENU LOGIC
+
+Every menu item must have an individual checkbox.
+
+Rules:
+
+No Select All
+
+No Auto Select
+
+No Pre-selected items
+
+No automatic category selection
+
+User must manually choose dishes.
+
+Example:
+
+Breakfast
+
+☐ Poha
+
+☐ Jalebi
+
+☐ Idli
+
+☐ Dhokla
+
+Only selected dishes must be saved.
+
+LIVE MENU PREVIEW
+
+As customer selects dishes:
+
+Show live preview.
+
+Selected Categories
+
+Selected Dishes
+
+Selected Menu
+
+Total Count
+
+Update instantly.
+
+MENU CART
+
+Create shopping-cart style menu cart.
+
+Display:
+
+Selected Categories
+
+Selected Dishes
+
+Preview Menu
+
+Review Booking
+
+Remove Item
+
+Clear Selection
+
+EVENT BOOKING FORM
+
+Collect:
+
+Customer Name
+
+Mobile
+
+WhatsApp
+
+Email
+
+Function Type
+
+Booking Date
+
+Event Date
+
+Venue Name
+
+Venue Address
+
+City
+
+Guest Count
+
+Budget
+
+Selected Menu
+
+Decoration Requirements
+
+Live Counter Requirements
+
+Special Requirements
+
+Additional Notes
+
+Preferred Contact Time
+
+FINAL REVIEW SCREEN
+
+Before submission:
+
+Show everything.
+
+Customer Details
+
+Event Details
+
+Venue Details
+
+Guest Count
+
+Budget
+
+Selected Categories
+
+Selected Dishes
+
+Total Selected Dishes
+
+Allow Edit
+
+Allow Back
+
+Allow Confirm
+
+PDF GENERATION
+
+MOST IMPORTANT FEATURE
+
+Generate professional PDF.
+
+Design inspired from uploaded booking form.
+
+Use:
+
+Logo
+
+Black Gold Theme
+
+Borders
+
+Traditional Design
+
+Luxury Look
+
+PDF PAGE 1
+
+Customer Details
+
+Event Details
+
+Venue
+
+Guest Count
+
+Budget
+
+Booking ID
+
+Date
+
+QR Code
+
+PDF PAGE 2+
+
+SELECTED MENU
+
+VERY IMPORTANT
+
+Only selected dishes should appear.
+
+Never print full menu.
+
+Example:
+
+Breakfast
+
+✓ Poha
+
+✓ Jalebi
+
+✓ Idli
+
+Starters
+
+✓ Paneer Tikka
+
+✓ Hara Bhara Kabab
+
+Main Course
+
+✓ Shahi Paneer
+
+✓ Dal Makhani
+
+Desserts
+
+✓ Gulab Jamun
+
+✓ Rasmalai
+
+Show:
+
+Total Categories
+
+Total Dishes
+
+PDF LANGUAGES
+
+Hindi PDF Default
+
+English PDF Optional
+
+Buttons:
+
+Download Hindi PDF
+
+Download English PDF
+
+WHATSAPP INTEGRATION
+
+Send booking to:
+
++91 8827947091
+
+Format:
+
+Customer Name
+
+Mobile
+
+Event Type
+
+Date
+
+Venue
+
+Guest Count
+
+Budget
+
+Selected Categories
+
+Selected Dishes
+
+Menu Summary
+
+Special Notes
+
+ADMIN DASHBOARD
+
+Admin Login
+
+Dashboard
+
+Bookings
+
+Menu Management
+
+Gallery Management
+
+Services Management
+
+Reviews Management
+
+PDF Management
+
+BOOKING MANAGEMENT
+
+View Booking
+
+Edit Booking
+
+Confirm Booking
+
+Reject Booking
+
+Completed Booking
+
+Export PDF
+
+Export Excel
+
+Print Booking
+
+MENU MANAGEMENT
+
+Add Category
+
+Edit Category
+
+Delete Category
+
+Add Dish
+
+Edit Dish
+
+Delete Dish
+
+Enable Dish
+
+Disable Dish
+
+GALLERY MANAGEMENT
+
+Upload Photos
+
+Delete Photos
+
+Categorize Photos
+
+Wedding Gallery
+
+Birthday Gallery
+
+Corporate Gallery
+
+Temple Gallery
+
+Bhandara Gallery
+
+TESTIMONIALS
+
+Reviews
+
+Ratings
+
+Customer Photos
+
+Video Testimonials
+
+CONTACT PAGE
+
+Address
+
+Phone
+
+WhatsApp
+
+Email
+
+Google Map
+
+Contact Form
+
+SEO REQUIREMENTS
+
+Rank for:
+
+Best Caterer in Jabalpur
+
+Wedding Caterer in Jabalpur
+
+Vegetarian Caterer in Jabalpur
+
+Wedding Planner in Jabalpur
+
+Bhandara Catering Service
+
+Temple Catering Service
+
+Corporate Catering Jabalpur
+
+PERFORMANCE
+
+Fast Loading
+
+SEO Friendly
+
+Responsive
+
+Mobile First
+
+Accessibility Friendly
+
+Optimized Images
+
+Lazy Loading
+
+TECH STACK
+
+Frontend:
+
+Next.js
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Framer Motion
+
+Backend:
+
+Node.js
+
+Database:
+
+PostgreSQL / Supabase
+
+Storage:
+
+Cloud Storage
+
+PDF:
+
+Professional PDF Generator
+
+Authentication:
+
+JWT
+
+Admin Roles
+
+SUCCESS CRITERIA
+
+Website is successful only if:
+
+✓ Customer can select dishes one by one.
+
+✓ No accidental full menu selection.
+
+✓ Selected menu visible before booking.
+
+✓ Selected menu goes to WhatsApp.
+
+✓ Selected menu goes to PDF.
+
+✓ Selected menu visible in Admin Dashboard.
+
+✓ Hindi PDF works.
+
+✓ English PDF works.
+
+✓ Mobile responsive.
+
+✓ Fast loading.
+
+✓ Premium luxury appearance.
+
+✓ Matches Maa Caterers branding.
+
+✓ Ready for production deployment.

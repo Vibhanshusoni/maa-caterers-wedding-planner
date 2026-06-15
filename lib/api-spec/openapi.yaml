@@ -3,20 +3,32 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Maa Caterers & Wedding Planner API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: bookings
+    description: Event bookings
+  - name: menu
+    description: Menu management
+  - name: gallery
+    description: Gallery photos
+  - name: testimonials
+    description: Customer testimonials
+  - name: admin
+    description: Admin operations
+  - name: contact
+    description: Contact inquiries
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +36,417 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /bookings:
+    get:
+      operationId: listBookings
+      tags: [bookings]
+      summary: List all bookings (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingListResponse"
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Submit a new event booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/{id}:
+    get:
+      operationId: getBooking
+      tags: [bookings]
+      summary: Get a specific booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBooking
+      tags: [bookings]
+      summary: Update booking status or details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingUpdate"
+      responses:
+        "200":
+          description: Updated booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+    delete:
+      operationId: deleteBooking
+      tags: [bookings]
+      summary: Delete a booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /bookings/stats:
+    get:
+      operationId: getBookingStats
+      tags: [bookings]
+      summary: Get booking statistics for dashboard
+      responses:
+        "200":
+          description: Booking statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingStats"
+
+  /menu/categories:
+    get:
+      operationId: listMenuCategories
+      tags: [menu]
+      summary: List all menu categories with their items
+      responses:
+        "200":
+          description: Menu categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuCategory"
+    post:
+      operationId: createMenuCategory
+      tags: [menu]
+      summary: Create a menu category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuCategoryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuCategory"
+
+  /menu/categories/{id}:
+    patch:
+      operationId: updateMenuCategory
+      tags: [menu]
+      summary: Update a menu category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuCategoryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuCategory"
+    delete:
+      operationId: deleteMenuCategory
+      tags: [menu]
+      summary: Delete a menu category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /menu/items:
+    get:
+      operationId: listMenuItems
+      tags: [menu]
+      summary: List menu items
+      parameters:
+        - name: categoryId
+          in: query
+          schema:
+            type: integer
+        - name: enabled
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Menu items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuItem"
+    post:
+      operationId: createMenuItem
+      tags: [menu]
+      summary: Create a menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuItem"
+
+  /menu/items/{id}:
+    patch:
+      operationId: updateMenuItem
+      tags: [menu]
+      summary: Update a menu item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuItem"
+    delete:
+      operationId: deleteMenuItem
+      tags: [menu]
+      summary: Delete a menu item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /gallery:
+    get:
+      operationId: listGallery
+      tags: [gallery]
+      summary: List gallery photos
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Gallery photos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryPhoto"
+    post:
+      operationId: addGalleryPhoto
+      tags: [gallery]
+      summary: Add a gallery photo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryPhotoInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryPhoto"
+
+  /gallery/{id}:
+    delete:
+      operationId: deleteGalleryPhoto
+      tags: [gallery]
+      summary: Delete a gallery photo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [testimonials]
+      summary: List approved testimonials
+      responses:
+        "200":
+          description: Testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+    post:
+      operationId: createTestimonial
+      tags: [testimonials]
+      summary: Submit a testimonial
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestimonialInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Invalid credentials
+
+  /admin/logout:
+    post:
+      operationId: adminLogout
+      tags: [admin]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+
+  /admin/me:
+    get:
+      operationId: getAdminProfile
+      tags: [admin]
+      summary: Get current admin session
+      responses:
+        "200":
+          description: Admin profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminProfile"
+        "401":
+          description: Not authenticated
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit a contact inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Contact submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResult"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +457,412 @@ components:
       required:
         - status
 
+    Booking:
+      type: object
+      required:
+        - id
+        - refNumber
+        - customerName
+        - mobile
+        - functionType
+        - eventDate
+        - guestCount
+        - status
+        - createdAt
+      properties:
+        id:
+          type: integer
+        refNumber:
+          type: string
+        customerName:
+          type: string
+        mobile:
+          type: string
+        whatsapp:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        functionType:
+          type: string
+        bookingDate:
+          type: ["string", "null"]
+        eventDate:
+          type: string
+        venueName:
+          type: ["string", "null"]
+        venueAddress:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        guestCount:
+          type: integer
+        budgetRange:
+          type: ["string", "null"]
+        selectedMenu:
+          type: object
+          description: JSON object mapping category name to list of dish names
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        decorationRequirements:
+          type: ["string", "null"]
+        liveCounterRequirements:
+          type: ["string", "null"]
+        specialRequirements:
+          type: ["string", "null"]
+        additionalNotes:
+          type: ["string", "null"]
+        preferredContactTime:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, confirmed, completed, rejected]
+        createdAt:
+          type: string
+
+    BookingInput:
+      type: object
+      required:
+        - customerName
+        - mobile
+        - functionType
+        - eventDate
+        - guestCount
+      properties:
+        customerName:
+          type: string
+        mobile:
+          type: string
+        whatsapp:
+          type: string
+        email:
+          type: string
+        functionType:
+          type: string
+        bookingDate:
+          type: string
+        eventDate:
+          type: string
+        venueName:
+          type: string
+        venueAddress:
+          type: string
+        city:
+          type: string
+        guestCount:
+          type: integer
+        budgetRange:
+          type: string
+        selectedMenu:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        decorationRequirements:
+          type: string
+        liveCounterRequirements:
+          type: string
+        specialRequirements:
+          type: string
+        additionalNotes:
+          type: string
+        preferredContactTime:
+          type: string
+
+    BookingUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, completed, rejected]
+        customerName:
+          type: string
+        mobile:
+          type: string
+        eventDate:
+          type: string
+        venueName:
+          type: string
+        guestCount:
+          type: integer
+
+    BookingListResponse:
+      type: object
+      required:
+        - bookings
+        - total
+      properties:
+        bookings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Booking"
+        total:
+          type: integer
+
+    BookingStats:
+      type: object
+      required:
+        - total
+        - pending
+        - confirmed
+        - completed
+        - rejected
+        - thisMonth
+        - recentBookings
+      properties:
+        total:
+          type: integer
+        pending:
+          type: integer
+        confirmed:
+          type: integer
+        completed:
+          type: integer
+        rejected:
+          type: integer
+        thisMonth:
+          type: integer
+        recentBookings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Booking"
+
+    MenuCategory:
+      type: object
+      required:
+        - id
+        - nameEn
+        - nameHi
+        - sortOrder
+        - items
+      properties:
+        id:
+          type: integer
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        sortOrder:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/MenuItem"
+
+    MenuCategoryInput:
+      type: object
+      required:
+        - nameEn
+        - nameHi
+      properties:
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        sortOrder:
+          type: integer
+
+    MenuCategoryUpdate:
+      type: object
+      properties:
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        sortOrder:
+          type: integer
+
+    MenuItem:
+      type: object
+      required:
+        - id
+        - categoryId
+        - nameEn
+        - nameHi
+        - enabled
+      properties:
+        id:
+          type: integer
+        categoryId:
+          type: integer
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        description:
+          type: ["string", "null"]
+        enabled:
+          type: boolean
+
+    MenuItemInput:
+      type: object
+      required:
+        - categoryId
+        - nameEn
+        - nameHi
+      properties:
+        categoryId:
+          type: integer
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        description:
+          type: string
+        enabled:
+          type: boolean
+
+    MenuItemUpdate:
+      type: object
+      properties:
+        nameEn:
+          type: string
+        nameHi:
+          type: string
+        description:
+          type: string
+        enabled:
+          type: boolean
+
+    GalleryPhoto:
+      type: object
+      required:
+        - id
+        - imageUrl
+        - category
+      properties:
+        id:
+          type: integer
+        imageUrl:
+          type: string
+        altText:
+          type: ["string", "null"]
+        category:
+          type: string
+        createdAt:
+          type: string
+
+    GalleryPhotoInput:
+      type: object
+      required:
+        - imageUrl
+        - category
+      properties:
+        imageUrl:
+          type: string
+        altText:
+          type: string
+        category:
+          type: string
+
+    Testimonial:
+      type: object
+      required:
+        - id
+        - customerName
+        - review
+        - rating
+        - eventType
+        - approved
+      properties:
+        id:
+          type: integer
+        customerName:
+          type: string
+        customerCity:
+          type: ["string", "null"]
+        review:
+          type: string
+        reviewHi:
+          type: ["string", "null"]
+        rating:
+          type: integer
+        eventType:
+          type: string
+        approved:
+          type: boolean
+        createdAt:
+          type: string
+
+    TestimonialInput:
+      type: object
+      required:
+        - customerName
+        - review
+        - rating
+        - eventType
+      properties:
+        customerName:
+          type: string
+        customerCity:
+          type: string
+        review:
+          type: string
+        rating:
+          type: integer
+        eventType:
+          type: string
+
+    AdminLoginInput:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    AdminSession:
+      type: object
+      required:
+        - success
+        - message
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    AdminProfile:
+      type: object
+      required:
+        - username
+        - role
+      properties:
+        username:
+          type: string
+        role:
+          type: string
+
+    ContactInput:
+      type: object
+      required:
+        - name
+        - mobile
+        - message
+      properties:
+        name:
+          type: string
+        mobile:
+          type: string
+        email:
+          type: string
+        message:
+          type: string
+        eventType:
+          type: string
+
+    ContactResult:
+      type: object
+      required:
+        - success
+        - message
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string

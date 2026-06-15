@@ -1,0 +1,2 @@
+- [Wouter nested Switch blank page](wouter-nested-switch.md) — nested Switch inside a catch-all Route silently skips rendering in Wouter v3; always use flat routes.
+- [Tailwind v4 Google Fonts CSS import](tailwind-v4-fonts.md) — PostCSS errors on @import url() inside CSS with Tailwind v4; move font @import to index.html link tags.

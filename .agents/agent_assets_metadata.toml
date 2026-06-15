@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "1B-q7LjLNhlfPYxpYI-P2"
+uri = "file://artifacts/maa-caterers/public/images/hero-wedding.png"
+type = "image"
+title = "Luxury Indian Wedding Banquet"
+
+[[generated]]
+id = "r6Sk1VEmJw8D-VymcMOHL"
+uri = "file://artifacts/maa-caterers/public/images/service-wedding.png"
+type = "image"
+title = "Luxury Wedding Catering Setup"
+
+[[generated]]
+id = "OGi2Xaf7rpEOV-1WUxcSj"
+uri = "file://artifacts/maa-caterers/public/images/service-birthday.png"
+type = "image"
+title = "Elegant Birthday Party Setup"
+
+[[generated]]
+id = "u1QxbuWDg9oNH25DutnWt"
+uri = "file://artifacts/maa-caterers/public/images/service-corporate.png"
+type = "image"
+title = "Corporate Event Catering"
+
+[[generated]]
+id = "JdEAx1MQM0CYbt1_xcDqB"
+uri = "file://artifacts/maa-caterers/public/images/service-temple.png"
+type = "image"
+title = "Traditional Temple Event Food"
+
+[[generated]]
+id = "ZBw2a5SfRz2UYNVNMjhNT"
+uri = "file://artifacts/maa-caterers/public/images/service-reception.png"
+type = "image"
+title = "Luxury Reception Catering"
+
+[[generated]]
+id = "SXWZd4jGwkYUYzVCvBaDK"
+uri = "file://artifacts/maa-caterers/public/images/service-engagement.png"
+type = "image"
+title = "Engagement Ceremony Catering"
+
+[[generated]]
+id = "kXUC3qmpkD_QTeczaHAyZ"
+uri = "file://artifacts/maa-caterers/public/images/service-housewarming.png"
+type = "image"
+title = "Housewarming Event Food"
+
+[[generated]]
+id = "m7hu2sEPaiGtn9lFHwh6y"
+uri = "file://artifacts/maa-caterers/public/images/service-bhandara.png"
+type = "image"
+title = "Bhandara Food Distribution"
+
+[[generated]]
+id = "-uQiJfRuK8lxwoK8Mzs4J"
+uri = "file://artifacts/maa-caterers/public/images/service-outdoor.png"
+type = "image"
+title = "Outdoor Catering Setup"
