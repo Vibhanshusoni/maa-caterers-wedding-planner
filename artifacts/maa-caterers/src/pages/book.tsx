@@ -11,13 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { CheckCircle2, Loader2, FileDown, MessageCircle } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import 'jspdf-autotable';
-
-declare module 'jspdf' {
-  interface jsPDF {
-    autoTable: (options: any) => jsPDF;
-  }
-}
+import autoTable from 'jspdf-autotable';
 
 const eventTypes = [
   { value: 'Wedding',      en: 'Wedding',          hi: 'विवाह' },
@@ -159,7 +153,7 @@ export default function Book() {
       doc.setFont('helvetica', 'bold');
       doc.text('Selected Menu', 15, 138);
       doc.line(15, 141, 195, 141);
-      doc.autoTable({
+      autoTable(doc, {
         startY: 144,
         head: [['Category', 'Selected Dishes']],
         body: menuLines.map(({ catName, itemNames }) => [catName, itemNames.join('\n')]),
