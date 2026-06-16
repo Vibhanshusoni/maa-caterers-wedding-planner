@@ -13,12 +13,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   const navLinks = [
-    { href: '/', label: t('nav.home') },
+    { href: '/',         label: t('nav.home') },
     { href: '/services', label: t('nav.services') },
-    { href: '/menu', label: t('nav.menu') },
-    { href: '/gallery', label: t('nav.gallery') },
-    { href: '/about', label: t('nav.about') },
-    { href: '/contact', label: t('nav.contact') },
+    { href: '/menu',     label: t('nav.menu') },
+    { href: '/gallery',  label: t('nav.gallery') },
+    { href: '/about',    label: t('nav.about') },
+    { href: '/contact',  label: t('nav.contact') },
   ];
 
   return (
@@ -38,14 +38,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
             {navLinks.map(link => (
-              <Link key={link.href} href={link.href} className={`text-sm uppercase tracking-wider font-medium transition-colors hover:text-primary ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm uppercase tracking-wider font-medium transition-colors hover:text-primary ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+              >
                 {link.label}
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-4">
-            <button 
+            <button
               onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
               className="text-xs font-bold px-2 py-1 border border-primary/30 rounded text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
             >
@@ -77,9 +81,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {isMobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background py-4 px-4 flex flex-col gap-4 absolute w-full shadow-xl">
             {navLinks.map(link => (
-              <Link 
-                key={link.href} 
-                href={link.href} 
+              <Link
+                key={link.href}
+                href={link.href}
                 className={`text-sm uppercase tracking-wider font-medium p-2 rounded ${location === link.href ? 'bg-primary/10 text-primary' : 'text-muted-foreground'}`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
@@ -116,9 +120,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               {t('footer.description')}
             </p>
           </div>
-          
+
           <div>
-            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">Quick Links</h4>
+            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.quickLinks')}</h4>
             <ul className="space-y-3">
               {navLinks.map(link => (
                 <li key={link.href}>
@@ -131,11 +135,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">Contact</h4>
+            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.contact')}</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-sm leading-relaxed">Amkhera, Kudwari, Near Khermai Mandir, Ward No. 74, Jabalpur, MP 482004</span>
+                <span className="text-sm leading-relaxed">{t('contact.address.text')}</span>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
@@ -151,13 +155,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </ul>
           </div>
         </div>
-        
+
         <div className="container mx-auto px-4 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            {t('footer.rights')}
-          </p>
+          <p className="text-sm text-muted-foreground">{t('footer.rights')}</p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span>Owner: Ravindra Mohan Soni</span>
+            <span>{t('footer.owner')}</span>
           </div>
         </div>
       </footer>

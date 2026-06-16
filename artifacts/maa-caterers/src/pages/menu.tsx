@@ -5,7 +5,7 @@ import { useListMenuCategories } from '@workspace/api-client-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
-import { Loader2, ShoppingBag, Trash2 } from 'lucide-react';
+import { Loader2, ShoppingBag, Trash2, X } from 'lucide-react';
 import type { MenuItem } from '@workspace/api-client-react';
 
 export default function Menu() {
@@ -13,9 +13,8 @@ export default function Menu() {
   const { data: categories, isLoading } = useListMenuCategories();
   const { selectedItems, addItem, removeItem, clearCart, totalItems } = useCart();
 
-  const isSelected = (categoryId: number, itemId: number) => {
-    return selectedItems[categoryId]?.some(i => i.id === itemId) || false;
-  };
+  const isSelected = (categoryId: number, itemId: number) =>
+    selectedItems[categoryId]?.some(i => i.id === itemId) || false;
 
   const toggleItem = (categoryId: number, item: MenuItem) => {
     if (isSelected(categoryId, item.id)) {
@@ -36,8 +35,8 @@ export default function Menu() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-serif font-bold gold-gradient-text mb-4">Royal Menu Selection</h1>
-        <p className="text-muted-foreground max-w-2xl mx-auto">Select individual delicacies to craft your perfect event menu. Each dish is prepared with pure vegetarian ingredients and authentic spices.</p>
+        <h1 className="text-4xl md:text-5xl font-serif font-bold gold-gradient-text mb-4">{t('menu.title')}</h1>
+        <p className="text-muted-foreground max-w-2xl mx-auto">{t('menu.subtitle')}</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-8 relative">
@@ -50,15 +49,15 @@ export default function Menu() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {category.items?.filter(item => item.enabled).map(item => (
-                  <label 
-                    key={item.id} 
+                  <label
+                    key={item.id}
                     className={`flex items-start gap-4 p-4 rounded-lg border transition-colors cursor-pointer ${
-                      isSelected(category.id, item.id) 
-                        ? 'border-primary bg-primary/5' 
+                      isSelected(category.id, item.id)
+                        ? 'border-primary bg-primary/5'
                         : 'border-border/50 hover:border-primary/50'
                     }`}
                   >
-                    <Checkbox 
+                    <Checkbox
                       checked={isSelected(category.id, item.id)}
                       onCheckedChange={() => toggleItem(category.id, item)}
                       className="mt-1 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
@@ -73,8 +72,8 @@ export default function Menu() {
                     </div>
                   </label>
                 ))}
-                {(!category.items || category.items.length === 0) && (
-                  <p className="text-muted-foreground text-sm italic">No items available in this category.</p>
+                {(!category.items || category.items.filter(i => i.enabled).length === 0) && (
+                  <p className="text-muted-foreground text-sm italic">{t('menu.noItems')}</p>
                 )}
               </div>
             </div>
@@ -87,17 +86,17 @@ export default function Menu() {
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
               <h3 className="text-xl font-serif font-bold flex items-center gap-2 text-foreground">
                 <ShoppingBag className="h-5 w-5 text-primary" />
-                Selected Menu
+                {t('menu.cart.title')}
               </h3>
               <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-bold">
-                {totalItems} items
+                {totalItems} {t('menu.cart.items')}
               </span>
             </div>
 
             {totalItems === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
-                <p>No dishes selected yet.</p>
-                <p className="text-sm mt-2">Select items from the menu to build your custom spread.</p>
+                <p>{t('menu.cart.empty1')}</p>
+                <p className="text-sm mt-2">{t('menu.cart.empty2')}</p>
               </div>
             ) : (
               <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
@@ -105,7 +104,6 @@ export default function Menu() {
                   if (!items || items.length === 0) return null;
                   const category = categories?.find(c => c.id === parseInt(catIdStr));
                   if (!category) return null;
-
                   return (
                     <div key={catIdStr} className="space-y-2">
                       <div className="flex items-center justify-between text-sm font-bold text-primary">
@@ -118,7 +116,7 @@ export default function Menu() {
                             <span className="truncate pr-2">
                               • {language === 'hi' && item.nameHi ? item.nameHi : item.nameEn}
                             </span>
-                            <button 
+                            <button
                               onClick={() => removeItem(category.id, item.id)}
                               className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
                             >
@@ -134,18 +132,18 @@ export default function Menu() {
             )}
 
             <div className="mt-8 pt-6 border-t border-border space-y-4">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="w-full text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
                 onClick={clearCart}
                 disabled={totalItems === 0}
               >
                 <Trash2 className="h-4 w-4 mr-2" />
-                Clear Selection
+                {t('menu.cart.clear')}
               </Button>
               <Link href="/book">
                 <Button className="w-full gold-shimmer text-primary-foreground font-bold tracking-widest uppercase" disabled={totalItems === 0}>
-                  Proceed to Book
+                  {t('menu.cart.proceed')}
                 </Button>
               </Link>
             </div>
@@ -153,14 +151,5 @@ export default function Menu() {
         </div>
       </div>
     </div>
-  );
-}
-
-// Temporary inline component for X icon since it was forgotten
-function X(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-    </svg>
   );
 }
