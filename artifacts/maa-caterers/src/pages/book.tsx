@@ -13,6 +13,11 @@ import { CheckCircle2, Loader2, FileDown, MessageCircle } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
+// Sanitize user-provided text before inserting into HTML
+function esc(s: string) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 const eventTypes = [
   { value: 'Wedding',      en: 'Wedding',          hi: 'विवाह' },
   { value: 'Reception',    en: 'Reception',         hi: 'रिसेप्शन' },
@@ -177,63 +182,170 @@ export default function Book() {
     doc.save(`Maa_Caterers_Booking_${bookingRef}_EN.pdf`);
   };
 
-  // ── Hindi PDF (html → canvas → PDF) ───────────────────────────────────────
-  const generateHindiPDF = async () => {
+  // ── Hindi PDF — opens a print-ready tab with Noto Devanagari font ─────────
+  // html2canvas cannot render Devanagari script correctly (garbled output).
+  // Browser-native print dialog handles Unicode fonts perfectly.
+  const generateHindiPDF = () => {
     const menuLines = buildMenuLines('hi');
     const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.hi || formData.functionType;
-    const menuHTML = menuLines.map(({ catName, itemNames }) => `
-      <div style="margin-bottom:10px;">
-        <div style="font-weight:700;color:#b8860b;font-size:13px;margin-bottom:4px;">📋 ${catName}</div>
-        <ul style="margin:0;padding-left:18px;">${itemNames.map(n => `<li style="font-size:11px;margin-bottom:2px;">${n}</li>`).join('')}</ul>
-      </div>`).join('');
 
-    const html = `
-      <div style="width:750px;font-family:'Noto Sans Devanagari','Arial Unicode MS',Arial,sans-serif;color:#111;background:#fff;padding:20px;">
-        <div style="background:#0b0b0b;padding:18px 20px;margin-bottom:20px;border-radius:4px;">
-          <div style="color:#D4AF37;font-size:22px;font-weight:700;text-align:center;">माँ कैटरर्स एंड वेडिंग प्लानर</div>
-          <div style="color:#ccc;font-size:10px;text-align:center;margin-top:4px;">जबलपुर, मध्य प्रदेश | +91 8120327181 | +91 8827947091</div>
-          <div style="color:#fff;font-size:11px;text-align:center;margin-top:6px;">बुकिंग संदर्भ: <strong style="color:#D4AF37;">${bookingRef}</strong></div>
-        </div>
-        <div style="margin-bottom:16px;">
-          <div style="font-size:14px;font-weight:700;border-bottom:2px solid #D4AF37;padding-bottom:4px;margin-bottom:10px;">ग्राहक विवरण</div>
-          <table style="width:100%;font-size:11px;border-collapse:collapse;">
-            <tr><td style="padding:4px 8px;width:25%;font-weight:600;color:#555;">नाम:</td><td style="padding:4px 8px;width:25%;">${formData.customerName}</td><td style="padding:4px 8px;width:25%;font-weight:600;color:#555;">मोबाइल:</td><td style="padding:4px 8px;">${formData.mobile}</td></tr>
-            <tr style="background:#f9f9f9;"><td style="padding:4px 8px;font-weight:600;color:#555;">ईमेल:</td><td style="padding:4px 8px;">${formData.email || '—'}</td><td style="padding:4px 8px;font-weight:600;color:#555;">व्हाट्सएप:</td><td style="padding:4px 8px;">${formData.whatsapp || formData.mobile}</td></tr>
-          </table>
-        </div>
-        <div style="margin-bottom:16px;">
-          <div style="font-size:14px;font-weight:700;border-bottom:2px solid #D4AF37;padding-bottom:4px;margin-bottom:10px;">आयोजन विवरण</div>
-          <table style="width:100%;font-size:11px;border-collapse:collapse;">
-            <tr><td style="padding:4px 8px;width:25%;font-weight:600;color:#555;">आयोजन प्रकार:</td><td style="padding:4px 8px;">${eventLabel}</td><td style="padding:4px 8px;font-weight:600;color:#555;">तिथि:</td><td style="padding:4px 8px;">${formData.eventDate}</td></tr>
-            <tr style="background:#f9f9f9;"><td style="padding:4px 8px;font-weight:600;color:#555;">स्थान:</td><td style="padding:4px 8px;">${formData.venueName || '—'}</td><td style="padding:4px 8px;font-weight:600;color:#555;">शहर:</td><td style="padding:4px 8px;">${formData.city}</td></tr>
-            <tr><td style="padding:4px 8px;font-weight:600;color:#555;">अतिथि संख्या:</td><td style="padding:4px 8px;">${formData.guestCount}</td><td style="padding:4px 8px;font-weight:600;color:#555;">विशेष अनुरोध:</td><td style="padding:4px 8px;">${formData.specialRequirements || '—'}</td></tr>
-          </table>
-        </div>
-        <div>
-          <div style="font-size:14px;font-weight:700;border-bottom:2px solid #D4AF37;padding-bottom:4px;margin-bottom:12px;">चयनित मेनू (कुल: ${totalItems} व्यंजन)</div>
-          ${menuHTML || '<p style="color:#888;font-size:11px;">कोई व्यंजन नहीं चुना गया।</p>'}
-        </div>
-        <div style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;text-align:center;font-size:9px;color:#888;">
-          © माँ कैटरर्स एंड वेडिंग प्लानर | जबलपुर, मध्य प्रदेश
-        </div>
-      </div>`;
+    const menuHTML = menuLines.length > 0
+      ? menuLines.map(({ catName, itemNames }) => `
+          <div class="menu-cat">
+            <div class="cat-name">📋 ${esc(catName)}</div>
+            <ul>${itemNames.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+          </div>`).join('')
+      : '<p class="empty">कोई व्यंजन नहीं चुना गया।</p>';
 
-    const container = document.createElement('div');
-    container.style.cssText = 'position:fixed;top:-99999px;left:-99999px;z-index:-1;';
-    container.innerHTML = html;
-    document.body.appendChild(container);
-    try {
-      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-      await doc.html(container.firstElementChild as HTMLElement, {
-        callback: d => { d.save(`Maa_Caterers_Booking_${bookingRef}_HI.pdf`); },
-        margin: [20, 20, 20, 20],
-        autoPaging: 'text',
-        width: 555,
-        windowWidth: 750,
-      });
-    } finally {
-      document.body.removeChild(container);
+    const html = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8"/>
+  <title>माँ कैटरर्स — बुकिंग ${esc(bookingRef)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+      font-size: 13px;
+      color: #111;
+      background: #fff;
+      padding: 32px 40px;
+      max-width: 800px;
+      margin: 0 auto;
     }
+
+    /* ── Header ── */
+    .header {
+      background: #0b0b0b;
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 6px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .header h1 { color: #D4AF37; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .header .sub { color: #bbb; font-size: 11px; margin-bottom: 6px; }
+    .header .ref { color: #fff; font-size: 12px; }
+    .header .ref strong { color: #D4AF37; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 24px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b0b0b;
+      border-bottom: 2px solid #D4AF37;
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+    }
+
+    /* ── Detail table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    td { padding: 6px 10px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f7f7f7; }
+    .lbl { font-weight: 600; color: #555; width: 22%; white-space: nowrap; }
+
+    /* ── Menu ── */
+    .menu-cat { margin-bottom: 14px; }
+    .cat-name { font-weight: 700; color: #a07800; font-size: 13px; margin-bottom: 4px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 3px; font-size: 12px; }
+    .empty { color: #888; font-size: 12px; font-style: italic; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+      text-align: center;
+      font-size: 10px;
+      color: #888;
+    }
+
+    /* ── Print button (hidden on print) ── */
+    .print-btn {
+      display: block;
+      margin: 0 auto 24px;
+      padding: 10px 28px;
+      background: #D4AF37;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      .print-btn { display: none !important; }
+      body { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn" onclick="window.print()">🖨️ PDF सेव करें / प्रिंट करें</button>
+
+  <div class="header">
+    <h1>माँ कैटरर्स एंड वेडिंग प्लानर</h1>
+    <div class="sub">जबलपुर, मध्य प्रदेश &nbsp;|&nbsp; +91 8120327181 &nbsp;|&nbsp; +91 8827947091</div>
+    <div class="ref">बुकिंग संदर्भ क्रमांक: <strong>${esc(bookingRef)}</strong></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">ग्राहक विवरण</div>
+    <table>
+      <tr>
+        <td class="lbl">नाम:</td><td>${esc(formData.customerName)}</td>
+        <td class="lbl">मोबाइल:</td><td>${esc(formData.mobile)}</td>
+      </tr>
+      <tr>
+        <td class="lbl">ईमेल:</td><td>${esc(formData.email || '—')}</td>
+        <td class="lbl">व्हाट्सएप:</td><td>${esc(formData.whatsapp || formData.mobile)}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">आयोजन विवरण</div>
+    <table>
+      <tr>
+        <td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td>
+        <td class="lbl">आयोजन तिथि:</td><td>${esc(formData.eventDate)}</td>
+      </tr>
+      <tr>
+        <td class="lbl">स्थान का नाम:</td><td>${esc(formData.venueName || '—')}</td>
+        <td class="lbl">शहर:</td><td>${esc(formData.city)}</td>
+      </tr>
+      <tr>
+        <td class="lbl">अतिथि संख्या:</td><td>${esc(formData.guestCount.toString())}</td>
+        <td class="lbl">विशेष अनुरोध:</td><td>${esc(formData.specialRequirements || '—')}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">चयनित मेनू &nbsp;(कुल ${totalItems} व्यंजन)</div>
+    ${menuHTML}
+  </div>
+
+  <div class="footer">
+    © माँ कैटरर्स एंड वेडिंग प्लानर &nbsp;|&nbsp; जबलपुर, मध्य प्रदेश
+  </div>
+
+</body>
+</html>`;
+
+    const win = window.open('', '_blank');
+    if (!win) {
+      alert('पॉप-अप ब्लॉक है। कृपया पॉप-अप अनुमति दें और पुनः प्रयास करें।\n(Pop-up blocked — please allow pop-ups and try again.)');
+      return;
+    }
+    win.document.write(html);
+    win.document.close();
   };
 
   // ── WhatsApp ───────────────────────────────────────────────────────────────
