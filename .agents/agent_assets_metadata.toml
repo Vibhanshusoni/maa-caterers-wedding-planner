@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "1B-q7LjLNhlfPYxpYI-P2"
@@ -60,3 +59,9 @@ id = "-uQiJfRuK8lxwoK8Mzs4J"
 uri = "file://artifacts/maa-caterers/public/images/service-outdoor.png"
 type = "image"
 title = "Outdoor Catering Setup"
+
+[[outputs]]
+id = "VsHqAp3RlQz-s4BVAfWFa"
+uri = "file://maa-caterers-source.tar.gz"
+type = "unspecified"
+title = "Maa Caterers — Full Source Code"
