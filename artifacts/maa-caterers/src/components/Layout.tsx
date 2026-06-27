@@ -31,7 +31,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-lg font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Caterers & Wedding</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Caterers & Wedding Planner</span>
             </div>
           </Link>
 

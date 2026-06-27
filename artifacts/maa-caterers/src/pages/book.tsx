@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useCart } from '@/contexts/CartContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -44,25 +44,34 @@ export default function Book() {
     return m;
   }, [categories]);
 
-  const [step, setStep] = useState(1);
+  // Persist form progress across menu navigation using sessionStorage
+  const STORAGE_KEY = 'maa-booking-form';
+  const saved = typeof window !== 'undefined' ? sessionStorage.getItem(STORAGE_KEY) : null;
+  const savedState = saved ? JSON.parse(saved) : null;
+
+  const [step, setStep] = useState<number>(savedState?.step ?? 1);
   const [formData, setFormData] = useState({
-    customerName: '',
-    mobile: '',
-    whatsapp: '',
-    email: '',
-    functionType: '',
-    bookingDate: new Date().toISOString().split('T')[0],
-    eventDate: '',
-    venueName: '',
-    venueAddress: '',
-    city: 'Jabalpur',
-    guestCount: '',
-    budgetRange: '',
-    specialRequirements: '',
-    preferredContactTime: '',
+    customerName: savedState?.formData?.customerName ?? '',
+    mobile:       savedState?.formData?.mobile ?? '',
+    whatsapp:     savedState?.formData?.whatsapp ?? '',
+    email:        savedState?.formData?.email ?? '',
+    functionType: savedState?.formData?.functionType ?? '',
+    bookingDate:  savedState?.formData?.bookingDate ?? new Date().toISOString().split('T')[0],
+    eventDate:    savedState?.formData?.eventDate ?? '',
+    venueName:    savedState?.formData?.venueName ?? '',
+    venueAddress: savedState?.formData?.venueAddress ?? '',
+    city:         savedState?.formData?.city ?? 'Jabalpur',
+    guestCount:   savedState?.formData?.guestCount ?? '',
+    budgetRange:  savedState?.formData?.budgetRange ?? '',
+    specialRequirements:     savedState?.formData?.specialRequirements ?? '',
+    preferredContactTime:     savedState?.formData?.preferredContactTime ?? '',
   });
   const [bookingRef, setBookingRef] = useState('');
   const [pdfLoading, setPdfLoading] = useState<'en' | 'hi' | null>(null);
+
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData }));
+  }, [step, formData]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -83,6 +92,7 @@ export default function Book() {
       const result = await createBooking.mutateAsync({ data: payload });
       setBookingRef(result.refNumber);
       setStep(5);
+      sessionStorage.removeItem(STORAGE_KEY);
     } catch {
       toast({ title: t('book.error.title'), description: t('book.error.desc'), variant: 'destructive' });
     }

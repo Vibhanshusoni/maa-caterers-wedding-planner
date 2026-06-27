@@ -126,6 +126,7 @@ const translations: Record<Language, Record<string, string>> = {
     'menu.cart.empty2': 'Select items from the menu to build your custom spread.',
     'menu.cart.clear': 'Clear Selection',
     'menu.cart.proceed': 'Proceed to Book',
+    'menu.cart.continue': 'Continue to Booking',
     'menu.noItems': 'No items available in this category.',
 
     // ── Book ─────────────────────────────────────────────────────────────────
@@ -286,6 +287,7 @@ const translations: Record<Language, Record<string, string>> = {
     'menu.cart.empty2': 'अपना कस्टम मेनू बनाने के लिए आइटम चुनें।',
     'menu.cart.clear': 'चयन साफ़ करें',
     'menu.cart.proceed': 'बुकिंग के लिए आगे बढ़ें',
+    'menu.cart.continue': 'बुकिंग जारी रखें',
     'menu.noItems': 'इस श्रेणी में कोई आइटम उपलब्ध नहीं।',
 
     // ── Book ─────────────────────────────────────────────────────────────────

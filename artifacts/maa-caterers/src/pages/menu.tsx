@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { useListMenuCategories } from '@workspace/api-client-react';
@@ -12,6 +12,12 @@ export default function Menu() {
   const { t, language } = useLanguage();
   const { data: categories, isLoading } = useListMenuCategories();
   const { selectedItems, addItem, removeItem, clearCart, totalItems } = useCart();
+
+  const [hasSavedBooking, setHasSavedBooking] = useState(false);
+  useEffect(() => {
+    const raw = sessionStorage.getItem('maa-booking-form');
+    setHasSavedBooking(!!raw && totalItems > 0);
+  }, [totalItems]);
 
   const isSelected = (categoryId: number, itemId: number) =>
     selectedItems[categoryId]?.some(i => i.id === itemId) || false;
@@ -143,7 +149,7 @@ export default function Menu() {
               </Button>
               <Link href="/book">
                 <Button className="w-full gold-shimmer text-primary-foreground font-bold tracking-widest uppercase" disabled={totalItems === 0}>
-                  {t('menu.cart.proceed')}
+                  {hasSavedBooking ? t('menu.cart.continue') : t('menu.cart.proceed')}
                 </Button>
               </Link>
             </div>
