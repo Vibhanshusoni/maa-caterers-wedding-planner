@@ -484,13 +484,29 @@ components:
           type: ["string", "null"]
         functionType:
           type: string
+        eventName:
+          type: ["string", "null"]
+        eventTime:
+          type: ["string", "null"]
+        cateringType:
+          type: ["string", "null"]
+        foodPreferences:
+          type: ["array", "null"]
+          items:
+            type: string
         bookingDate:
           type: ["string", "null"]
         eventDate:
           type: string
+        venueType:
+          type: ["string", "null"]
+        venueTypeOther:
+          type: ["string", "null"]
         venueName:
           type: ["string", "null"]
         venueAddress:
+          type: ["string", "null"]
+        pincode:
           type: ["string", "null"]
         city:
           type: ["string", "null"]
@@ -505,6 +521,12 @@ components:
             type: array
             items:
               type: string
+        additionalServices:
+          type: ["array", "null"]
+          items:
+            type: string
+        additionalServicesOther:
+          type: ["string", "null"]
         decorationRequirements:
           type: ["string", "null"]
         liveCounterRequirements:
@@ -540,13 +562,29 @@ components:
           type: string
         functionType:
           type: string
+        eventName:
+          type: string
+        eventTime:
+          type: string
+        cateringType:
+          type: string
+        foodPreferences:
+          type: array
+          items:
+            type: string
         bookingDate:
           type: string
         eventDate:
           type: string
+        venueType:
+          type: string
+        venueTypeOther:
+          type: string
         venueName:
           type: string
         venueAddress:
+          type: string
+        pincode:
           type: string
         city:
           type: string
@@ -560,6 +598,12 @@ components:
             type: array
             items:
               type: string
+        additionalServices:
+          type: array
+          items:
+            type: string
+        additionalServicesOther:
+          type: string
         decorationRequirements:
           type: string
         liveCounterRequirements:

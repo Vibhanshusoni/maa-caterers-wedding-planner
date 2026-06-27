@@ -19,12 +19,26 @@ export interface Booking {
   email?: string | null;
   functionType: string;
   /** @nullable */
+  eventName?: string | null;
+  /** @nullable */
+  eventTime?: string | null;
+  /** @nullable */
+  cateringType?: string | null;
+  /** @nullable */
+  foodPreferences?: string[] | null;
+  /** @nullable */
   bookingDate?: string | null;
   eventDate: string;
+  /** @nullable */
+  venueType?: string | null;
+  /** @nullable */
+  venueTypeOther?: string | null;
   /** @nullable */
   venueName?: string | null;
   /** @nullable */
   venueAddress?: string | null;
+  /** @nullable */
+  pincode?: string | null;
   /** @nullable */
   city?: string | null;
   guestCount: number;
@@ -32,6 +46,10 @@ export interface Booking {
   budgetRange?: string | null;
   /** JSON object mapping category name to list of dish names */
   selectedMenu?: BookingSelectedMenu;
+  /** @nullable */
+  additionalServices?: string[] | null;
+  /** @nullable */
+  additionalServicesOther?: string | null;
   /** @nullable */
   decorationRequirements?: string | null;
   /** @nullable */

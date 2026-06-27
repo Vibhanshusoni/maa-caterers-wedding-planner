@@ -1,0 +1,541 @@
+IMPORTANT
+
+Do NOT change the existing UI, theme, colors, fonts, spacing or layout.
+Keep the current Luxury Black & Gold design.
+Keep the existing workflow.
+Keep all current functionality.
+DO NOT change the existing Maa Caterers logo in the header. Restore the original logo if it was changed.
+Only enhance the functionality.
+1. Function Type Dropdown
+
+Expand the Function Type dropdown so it covers almost every event where catering services may be required.
+
+English
+Wedding
+Reception
+Engagement
+Sagai / Roka
+Haldi
+Mehendi
+Mehendi & Sangeet
+Sangeet
+Mandap Ceremony
+Tilak Ceremony
+Ring Ceremony
+Nikah
+Walima
+Anniversary
+Birthday Party
+Baby Shower (Godh Bharai)
+Naming Ceremony
+Mundan Ceremony
+Upanayan / Janeu Ceremony
+Housewarming (Griha Pravesh)
+Satyanarayan Katha
+Puja
+Jagran
+Bhandara
+Corporate Event
+Office Party
+Conference
+Seminar
+Training Program
+School Function
+College Event
+Farewell Party
+Freshers Party
+Family Get Together
+Kitty Party
+Festival Celebration
+New Year Party
+Diwali Celebration
+Holi Celebration
+Christmas Celebration
+Eid Celebration
+Political Event
+Election Campaign
+Social Gathering
+Community Event
+Charity Event
+Sports Event
+Product Launch
+Exhibition
+Trade Fair
+Inauguration
+Store Opening
+Ground Breaking Ceremony
+3rd Day Death Ceremony
+10th Day Ceremony
+13th Day Ceremony
+Shradh Ceremony
+Prayer Meeting
+Funeral Gathering
+Memorial Service
+Other
+Hindi Translation
+विवाह
+रिसेप्शन
+सगाई
+रोका
+हल्दी
+मेहंदी
+मेहंदी एवं संगीत
+संगीत
+मंडप समारोह
+तिलक समारोह
+रिंग सेरेमनी
+निकाह
+वलीमा
+वर्षगांठ
+जन्मदिन
+गोद भराई
+नामकरण
+मुंडन
+जनेऊ संस्कार
+गृह प्रवेश
+सत्यनारायण कथा
+पूजा
+जागरण
+भंडारा
+कॉर्पोरेट कार्यक्रम
+ऑफिस पार्टी
+कॉन्फ्रेंस
+सेमिनार
+प्रशिक्षण कार्यक्रम
+स्कूल कार्यक्रम
+कॉलेज कार्यक्रम
+फेयरवेल
+फ्रेशर्स पार्टी
+पारिवारिक मिलन
+किटी पार्टी
+त्यौहार समारोह
+नववर्ष समारोह
+दीवाली समारोह
+होली समारोह
+क्रिसमस समारोह
+ईद समारोह
+राजनीतिक कार्यक्रम
+चुनावी कार्यक्रम
+सामाजिक कार्यक्रम
+सामुदायिक कार्यक्रम
+चैरिटी कार्यक्रम
+खेल कार्यक्रम
+प्रोडक्ट लॉन्च
+प्रदर्शनी
+व्यापार मेला
+उद्घाटन समारोह
+भूमि पूजन
+तीसरा
+दसवां
+तेरहवीं
+श्राद्ध
+प्रार्थना सभा
+अंतिम संस्कार
+स्मृति सभा
+अन्य
+2. Other Option
+
+If the user selects
+
+Other
+
+then dynamically display
+
+Event Name *
+
+Textbox
+
+Required field.
+
+Hide it when another option is selected.
+
+3. Date Validation
+
+The Event Date
+
+must
+
+not allow past dates
+minimum date = today
+show proper validation message
+
+English
+
+Please select a future date.
+
+Hindi
+
+कृपया आज या भविष्य की तिथि चुनें।
+4. Mobile Number Validation
+
+Accept only
+
+10 digits
+
+Only numbers.
+
+No alphabets.
+
+No special characters.
+
+Validation
+
+English
+
+Enter a valid 10 digit mobile number.
+
+Hindi
+
+10 अंकों का सही मोबाइल नंबर दर्ज करें।
+5. WhatsApp Number
+
+Add checkbox
+
+☑ Same as Mobile Number
+
+If checked
+
+auto fill WhatsApp number
+disable WhatsApp textbox
+
+If unchecked
+
+enable WhatsApp textbox
+
+Both languages supported.
+
+6. Email Validation
+
+Use proper email validation.
+
+Example
+
+abc@gmail.com
+
+Invalid
+
+abc@
+abc.com
+gmail
+
+Show translated validation messages.
+
+7. Guest Count Validation
+
+Only positive numbers.
+
+Minimum
+
+10
+
+Maximum
+
+50000
+
+No letters.
+
+8. Pincode Validation
+
+Only
+
+6 digits
+9. Event Time
+
+Provide
+
+Morning
+
+Afternoon
+
+Evening
+
+Night
+
+Full Day
+
+Translated.
+
+10. Catering Type
+Veg
+
+Non Veg
+
+Veg + Non Veg
+
+Jain Food
+
+Satvik Food
+
+Translated.
+
+11. Additional Services
+
+Instead of a simple text field, use checkboxes.
+
+Allow multiple selections.
+
+Decoration
+
+Tent House
+
+Lighting
+
+Stage
+
+Sound System
+
+DJ
+
+Live Band
+
+Photography
+
+Videography
+
+Drone Shoot
+
+Flower Decoration
+
+Balloon Decoration
+
+Welcome Gate
+
+Fireworks
+
+Generator
+
+Water Tanker
+
+Water Camper
+
+RO Drinking Water
+
+Coolers
+
+Air Coolers
+
+AC
+
+Heaters
+
+Tables
+
+Chairs
+
+Sofa
+
+Dining Setup
+
+Buffet Setup
+
+Live Counters
+
+Sweet Counter
+
+Tea Stall
+
+Coffee Stall
+
+Mocktail Counter
+
+Paan Stall
+
+Ice Cream Counter
+
+Chocolate Fountain
+
+Return Gifts
+
+Pandit Arrangement
+
+Host/Anchor
+
+Security Staff
+
+Parking Management
+
+Housekeeping
+
+Cleaning Staff
+
+Waiters
+
+Serving Staff
+
+Chef
+
+Gas Arrangement
+
+Cooking Equipment
+
+Utensils
+
+Disposable Plates
+
+Glassware
+
+Handwash Station
+
+Portable Wash Basin
+
+Toilets
+
+Generator Backup
+
+Power Backup
+
+Invitation Card Printing
+
+LED Screen
+
+Projector
+
+Canopy
+
+Car Decoration
+
+Bride Entry
+
+Groom Entry
+
+Horse
+
+Baggi
+
+Other
+
+If
+
+Other
+
+is selected
+
+show textbox
+
+Please specify
+12. Venue Type
+
+Dropdown
+
+Home
+
+Banquet Hall
+
+Marriage Garden
+
+Hotel
+
+Farm House
+
+Temple
+
+Open Ground
+
+Community Hall
+
+Office
+
+School
+
+College
+
+Other
+
+If Other
+
+show textbox.
+
+13. Food Preferences
+
+Checkboxes
+
+North Indian
+
+South Indian
+
+Chinese
+
+Italian
+
+Continental
+
+Punjabi
+
+Gujarati
+
+Rajasthani
+
+Maharashtrian
+
+Bengali
+
+Street Food
+
+Fast Food
+
+Desserts
+
+Live Counters
+
+Traditional
+
+Custom Menu
+14. Language Support
+
+Every new field
+
+Every placeholder
+
+Every validation
+
+Every button
+
+Every dropdown
+
+must support
+
+English
+
+Hindi
+
+using the existing language switch.
+
+No hardcoded English.
+
+15. Required Fields
+
+Clearly indicate required fields with
+
+*
+16. Real Time Validation
+
+Validate while typing.
+
+Do not wait until submit.
+
+17. Accessibility
+
+Keyboard navigation.
+
+Tab order.
+
+Proper labels.
+
+Mobile friendly.
+
+18. Keep Existing Design
+
+Do NOT
+
+change spacing
+change fonts
+change colors
+change cards
+change animations
+change theme
+change booking steps
+change header
+change footer
+change original Maa Caterers logo
+
+Only improve functionality and add the above features while keeping the UI exactly the same.

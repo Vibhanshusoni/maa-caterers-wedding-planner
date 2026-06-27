@@ -8,26 +8,208 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { CheckCircle2, Loader2, FileDown, MessageCircle } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
-// Sanitize user-provided text before inserting into HTML
+// ── Utilities ─────────────────────────────────────────────────────────────
 function esc(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+function todayISO() {
+  return new Date().toISOString().split('T')[0];
+}
 
+// ── Data ──────────────────────────────────────────────────────────────────
 const eventTypes = [
-  { value: 'Wedding',      en: 'Wedding',          hi: 'विवाह' },
-  { value: 'Reception',    en: 'Reception',         hi: 'रिसेप्शन' },
-  { value: 'Engagement',   en: 'Engagement',        hi: 'सगाई' },
-  { value: 'Birthday',     en: 'Birthday Party',    hi: 'जन्मदिन पार्टी' },
-  { value: 'Corporate',    en: 'Corporate Event',   hi: 'कॉर्पोरेट इवेंट' },
-  { value: 'Housewarming', en: 'Housewarming',      hi: 'गृह प्रवेश' },
-  { value: 'Bhandara',     en: 'Bhandara',          hi: 'भंडारा' },
-  { value: 'Other',        en: 'Other',             hi: 'अन्य' },
+  { value: 'Wedding', en: 'Wedding', hi: '\u0935\u093F\u0935\u093E\u0939' },
+  { value: 'Reception', en: 'Reception', hi: '\u0930\u093F\u0938\u0947\u092A\u094D\u0936\u0928' },
+  { value: 'Engagement', en: 'Engagement', hi: '\u0938\u0917\u093E\u0908' },
+  { value: 'Haldi', en: 'Haldi Ceremony', hi: '\u0939\u0932\u094D\u0926\u0940 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Mehendi', en: 'Mehendi', hi: '\u092E\u0947\u0939\u0902\u0926\u0940' },
+  { value: 'Sangeet', en: 'Sangeet', hi: '\u0938\u0902\u0917\u0940\u0924' },
+  { value: 'Mandap', en: 'Mandap/Marriage', hi: '\u092E\u0902\u0921\u092A/\u0935\u093F\u0935\u093E\u0939' },
+  { value: 'Tilak', en: 'Tilak Ceremony', hi: '\u0924\u093F\u0932\u0915 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Ring', en: 'Ring Ceremony', hi: '\u0930\u093F\u0902\u0917 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Nikah', en: 'Nikah', hi: '\u0928\u093F\u0915\u093E\u0939' },
+  { value: 'Walima', en: 'Walima', hi: '\u0935\u0932\u0940\u092E\u093E' },
+  { value: 'Anniversary', en: 'Anniversary', hi: '\u0938\u093E\u0932\u0917\u093F\u0930\u0939' },
+  { value: 'Birthday', en: 'Birthday Party', hi: '\u091C\u0928\u094D\u092E\u0926\u093F\u0928 \u092A\u093E\u0930\u094D\u091F\u0940' },
+  { value: 'BabyShower', en: 'Baby Shower', hi: '\u0917\u094B\u0926\u092D\u0930\u093E\u0908' },
+  { value: 'Naming', en: 'Naming Ceremony', hi: '\u0928\u093E\u092E\u0915\u0930\u0923 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Mundan', en: 'Mundan Ceremony', hi: '\u092E\u0941\u0902\u0921\u0928 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Upanayan', en: 'Upanayan', hi: '\u0909\u092A\u0928\u092F\u0928' },
+  { value: 'Housewarming', en: 'Housewarming', hi: '\u0917\u0943\u0939 \u092A\u094D\u0930\u0935\u0947\u0936' },
+  { value: 'Satyanarayan', en: 'Satyanarayan Katha', hi: '\u0938\u0924\u094D\u092F\u0928\u093E\u0930\u093E\u092F\u0923 \u0915\u0925\u093E' },
+  { value: 'Puja', en: 'Puja/Havan', hi: '\u092A\u0942\u091C\u093E/\u0939\u0935\u0928' },
+  { value: 'Jagran', en: 'Jagran', hi: '\u091C\u093E\u0917\u0930\u0923' },
+  { value: 'Bhandara', en: 'Bhandara', hi: '\u092D\u0902\u0921\u093E\u0930\u093E' },
+  { value: 'Corporate', en: 'Corporate Event', hi: '\u0915\u0949\u0930\u094D\u092A\u094B\u0930\u0947\u091F \u0907\u0935\u0947\u0902\u091F' },
+  { value: 'OfficeParty', en: 'Office Party', hi: '\u0911\u092B\u093F\u0938 \u092A\u093E\u0930\u094D\u091F\u0940' },
+  { value: 'Conference', en: 'Conference', hi: '\u0938\u092E\u094D\u092E\u0947\u0932\u0928' },
+  { value: 'Seminar', en: 'Seminar', hi: '\u0938\u0947\u092E\u093F\u0928\u093E\u0930' },
+  { value: 'Training', en: 'Training', hi: '\u092A\u094D\u0930\u0936\u093F\u0915\u094D\u0937\u0923' },
+  { value: 'School', en: 'School Function', hi: '\u0935\u093F\u0926\u094D\u092F\u093E\u0932\u092F \u0915\u093E\u0930\u094D\u092F\u0915\u094D\u0930\u092E' },
+  { value: 'College', en: 'College Event', hi: '\u0915\u0949\u0932\u0947\u091C \u0915\u093E\u0930\u094D\u092F\u0915\u094D\u0930\u092E' },
+  { value: 'Farewell', en: 'Farewell', hi: '\u0935\u093F\u0926\u093E\u0908' },
+  { value: 'Freshers', en: 'Freshers Party', hi: '\u092B\u094D\u0930\u0947\u0936\u0930\u094D\u0938 \u092A\u093E\u0930\u094D\u091F\u0940' },
+  { value: 'FamilyGathering', en: 'Family Gathering', hi: '\u092A\u0930\u093F\u0935\u093E\u0930 \u092E\u093F\u0932\u0928' },
+  { value: 'Kitty', en: 'Kitty Party', hi: '\u0915\u093F\u091F\u094D\u091F\u0940 \u092A\u093E\u0930\u094D\u091F\u0940' },
+  { value: 'Festivals', en: 'Festival Event', hi: '\u0924\u094D\u092F\u094B\u0939\u093E\u0930 \u0906\u092F\u094B\u091C\u0928' },
+  { value: 'Elections', en: 'Election Event', hi: '\u091A\u0941\u0928\u093E\u0935 \u0906\u092F\u094B\u091C\u0928' },
+  { value: 'Community', en: 'Community Event', hi: '\u0938\u093E\u092E\u0941\u0926\u093E\u092F\u093F\u0915 \u0906\u092F\u094B\u091C\u0928' },
+  { value: 'Charity', en: 'Charity Event', hi: '\u0926\u093E\u0928 \u0906\u092F\u094B\u091C\u0928' },
+  { value: 'Sports', en: 'Sports Event', hi: '\u0916\u0947\u0932 \u0906\u092F\u094B\u091C\u0928' },
+  { value: 'ProductLaunch', en: 'Product Launch', hi: '\u0909\u0924\u094D\u092A\u093E\u0926 \u092A\u094D\u0930\u0915\u094D\u0937\u0947\u092A\u0923' },
+  { value: 'Exhibition', en: 'Exhibition', hi: '\u092A\u094D\u0930\u0926\u0930\u094D\u0936\u0928\u0940' },
+  { value: 'TradeFair', en: 'Trade Fair', hi: '\u0935\u094D\u092F\u093E\u092A\u093E\u0930 \u092E\u0947\u0932\u093E' },
+  { value: 'Inauguration', en: 'Inauguration', hi: '\u0909\u0926\u094D\u0918\u093E\u091F\u0928' },
+  { value: 'StoreOpening', en: 'Store Opening', hi: '\u0926\u0941\u0915\u093E\u0928 \u0909\u0926\u094D\u0918\u093E\u091F\u0928' },
+  { value: 'GroundBreaking', en: 'Ground Breaking', hi: '\u092D\u0942\u092E\u093F \u092A\u0942\u091C\u0928' },
+  { value: 'ThirdDay', en: '3rd Day Ceremony', hi: '\u0924\u0940\u091C \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'TenthDay', en: '10th Day Ceremony', hi: '\u0926\u0938\u0935\u0940\u0902 \u0924\u093F\u0925\u093F \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'ThirteenthDay', en: '13th Day Ceremony', hi: '\u0924\u0947\u0930\u0939\u0935\u0940\u0902 \u0938\u092E\u093E\u0930\u094B\u0939' },
+  { value: 'Shradh', en: 'Shradh', hi: '\u0936\u094D\u0930\u093E\u0927' },
+  { value: 'Prayer', en: 'Prayer Meeting', hi: '\u092A\u094D\u0930\u093E\u0930\u094D\u0925\u0928\u093E \u0938\u092D\u093E' },
+  { value: 'Funeral', en: 'Funeral', hi: '\u0905\u0902\u0924\u093F\u092E \u0938\u0902\u0938\u094D\u0915\u093E\u0930' },
+  { value: 'Memorial', en: 'Memorial', hi: '\u0938\u094D\u092E\u0943\u0924\u093F \u0915\u093E\u0930\u094D\u092F\u0915\u094D\u0930\u092E' },
+  { value: 'Other', en: 'Other', hi: '\u0905\u0928\u094D\u092F' },
 ];
+
+const eventTimes = [
+  { value: 'morning', key: 'book.time.morning' },
+  { value: 'afternoon', key: 'book.time.afternoon' },
+  { value: 'evening', key: 'book.time.evening' },
+  { value: 'night', key: 'book.time.night' },
+  { value: 'fullday', key: 'book.time.fullday' },
+];
+
+const cateringTypes = [
+  { value: 'veg', key: 'book.catering.veg' },
+  { value: 'nonveg', key: 'book.catering.nonveg' },
+  { value: 'mixed', key: 'book.catering.mixed' },
+  { value: 'jain', key: 'book.catering.jain' },
+  { value: 'satvik', key: 'book.catering.satvik' },
+];
+
+const venueTypes = [
+  { value: 'home', key: 'book.venue.home' },
+  { value: 'banquet', key: 'book.venue.banquet' },
+  { value: 'garden', key: 'book.venue.garden' },
+  { value: 'hotel', key: 'book.venue.hotel' },
+  { value: 'farm', key: 'book.venue.farm' },
+  { value: 'temple', key: 'book.venue.temple' },
+  { value: 'ground', key: 'book.venue.ground' },
+  { value: 'community', key: 'book.venue.community' },
+  { value: 'office', key: 'book.venue.office' },
+  { value: 'school', key: 'book.venue.school' },
+  { value: 'college', key: 'book.venue.college' },
+  { value: 'other', key: 'book.venue.other' },
+];
+
+const foodPrefList = [
+  { value: 'north', key: 'book.food.north' },
+  { value: 'south', key: 'book.food.south' },
+  { value: 'chinese', key: 'book.food.chinese' },
+  { value: 'italian', key: 'book.food.italian' },
+  { value: 'continental', key: 'book.food.continental' },
+  { value: 'punjabi', key: 'book.food.punjabi' },
+  { value: 'gujarati', key: 'book.food.gujarati' },
+  { value: 'rajasthani', key: 'book.food.rajasthani' },
+  { value: 'maharashtrian', key: 'book.food.maharashtrian' },
+  { value: 'bengali', key: 'book.food.bengali' },
+  { value: 'street', key: 'book.food.street' },
+  { value: 'fast', key: 'book.food.fast' },
+  { value: 'desserts', key: 'book.food.desserts' },
+  { value: 'live', key: 'book.food.live' },
+  { value: 'traditional', key: 'book.food.traditional' },
+  { value: 'custom', key: 'book.food.custom' },
+];
+
+const svcList = [
+  { value: 'decoration', key: 'book.svc.decoration' },
+  { value: 'tent', key: 'book.svc.tent' },
+  { value: 'lighting', key: 'book.svc.lighting' },
+  { value: 'stage', key: 'book.svc.stage' },
+  { value: 'sound', key: 'book.svc.sound' },
+  { value: 'dj', key: 'book.svc.dj' },
+  { value: 'band', key: 'book.svc.band' },
+  { value: 'photo', key: 'book.svc.photo' },
+  { value: 'video', key: 'book.svc.video' },
+  { value: 'drone', key: 'book.svc.drone' },
+  { value: 'flower', key: 'book.svc.flower' },
+  { value: 'balloon', key: 'book.svc.balloon' },
+  { value: 'welcome', key: 'book.svc.welcome' },
+  { value: 'fireworks', key: 'book.svc.fireworks' },
+  { value: 'generator', key: 'book.svc.generator' },
+  { value: 'waterTanker', key: 'book.svc.waterTanker' },
+  { value: 'waterCamper', key: 'book.svc.waterCamper' },
+  { value: 'roWater', key: 'book.svc.roWater' },
+  { value: 'coolers', key: 'book.svc.coolers' },
+  { value: 'airCoolers', key: 'book.svc.airCoolers' },
+  { value: 'ac', key: 'book.svc.ac' },
+  { value: 'heaters', key: 'book.svc.heaters' },
+  { value: 'tables', key: 'book.svc.tables' },
+  { value: 'chairs', key: 'book.svc.chairs' },
+  { value: 'sofa', key: 'book.svc.sofa' },
+  { value: 'dining', key: 'book.svc.dining' },
+  { value: 'buffet', key: 'book.svc.buffet' },
+  { value: 'liveCounters', key: 'book.svc.liveCounters' },
+  { value: 'sweet', key: 'book.svc.sweet' },
+  { value: 'tea', key: 'book.svc.tea' },
+  { value: 'coffee', key: 'book.svc.coffee' },
+  { value: 'mocktail', key: 'book.svc.mocktail' },
+  { value: 'paan', key: 'book.svc.paan' },
+  { value: 'icecream', key: 'book.svc.icecream' },
+  { value: 'chocolate', key: 'book.svc.chocolate' },
+  { value: 'gifts', key: 'book.svc.gifts' },
+  { value: 'pandit', key: 'book.svc.pandit' },
+  { value: 'anchor', key: 'book.svc.anchor' },
+  { value: 'security', key: 'book.svc.security' },
+  { value: 'parking', key: 'book.svc.parking' },
+  { value: 'housekeeping', key: 'book.svc.housekeeping' },
+  { value: 'cleaning', key: 'book.svc.cleaning' },
+  { value: 'waiters', key: 'book.svc.waiters' },
+  { value: 'serving', key: 'book.svc.serving' },
+  { value: 'chef', key: 'book.svc.chef' },
+  { value: 'gas', key: 'book.svc.gas' },
+  { value: 'cooking', key: 'book.svc.cooking' },
+  { value: 'utensils', key: 'book.svc.utensils' },
+  { value: 'disposable', key: 'book.svc.disposable' },
+  { value: 'glassware', key: 'book.svc.glassware' },
+  { value: 'handwash', key: 'book.svc.handwash' },
+  { value: 'washbasin', key: 'book.svc.washbasin' },
+  { value: 'toilets', key: 'book.svc.toilets' },
+  { value: 'genBackup', key: 'book.svc.genBackup' },
+  { value: 'powerBackup', key: 'book.svc.powerBackup' },
+  { value: 'invitation', key: 'book.svc.invitation' },
+  { value: 'led', key: 'book.svc.led' },
+  { value: 'projector', key: 'book.svc.projector' },
+  { value: 'canopy', key: 'book.svc.canopy' },
+  { value: 'carDeco', key: 'book.svc.carDeco' },
+  { value: 'brideEntry', key: 'book.svc.brideEntry' },
+  { value: 'groomEntry', key: 'book.svc.groomEntry' },
+  { value: 'horse', key: 'book.svc.horse' },
+  { value: 'baggi', key: 'book.svc.baggi' },
+  { value: 'other', key: 'book.svc.other' },
+];
+
+// ── Step validators ───────────────────────────────────────────────────────
+function validateMobile(m: string) { return /^[6-9]\d{9}$/.test(m); }
+function validateEmail(e: string) { return !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function validateGuestCount(n: string) {
+  const v = parseInt(n, 10);
+  return !isNaN(v) && v >= 10 && v <= 50000;
+}
+function validatePincode(p: string) { return !p || /^\d{6}$/.test(p); }
+function isFutureDate(d: string) {
+  if (!d) return false;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const sel = new Date(d); sel.setHours(0,0,0,0);
+  return sel >= today;
+}
 
 export default function Book() {
   const { selectedItems, totalItems } = useCart();
@@ -40,7 +222,7 @@ export default function Book() {
   const { data: categories = [] } = useListMenuCategories();
   const catMap = React.useMemo(() => {
     const m: Record<number, { nameEn: string; nameHi: string }> = {};
-    categories.forEach(c => { m[c.id] = { nameEn: c.nameEn, nameHi: c.nameHi }; });
+    categories.forEach((c: any) => { m[c.id] = { nameEn: c.nameEn, nameHi: c.nameHi }; });
     return m;
   }, [categories]);
 
@@ -50,45 +232,112 @@ export default function Book() {
   const savedState = saved ? JSON.parse(saved) : null;
 
   const [step, setStep] = useState<number>(savedState?.step ?? 1);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [waSameAsMobile, setWaSameAsMobile] = useState<boolean>(savedState?.waSameAsMobile ?? true);
+
   const [formData, setFormData] = useState({
     customerName: savedState?.formData?.customerName ?? '',
     mobile:       savedState?.formData?.mobile ?? '',
     whatsapp:     savedState?.formData?.whatsapp ?? '',
     email:        savedState?.formData?.email ?? '',
     functionType: savedState?.formData?.functionType ?? '',
-    bookingDate:  savedState?.formData?.bookingDate ?? new Date().toISOString().split('T')[0],
+    eventName:    savedState?.formData?.eventName ?? '',
     eventDate:    savedState?.formData?.eventDate ?? '',
+    eventTime:    savedState?.formData?.eventTime ?? '',
+    cateringType: savedState?.formData?.cateringType ?? '',
+    venueType:    savedState?.formData?.venueType ?? '',
+    venueTypeOther: savedState?.formData?.venueTypeOther ?? '',
     venueName:    savedState?.formData?.venueName ?? '',
     venueAddress: savedState?.formData?.venueAddress ?? '',
+    pincode:      savedState?.formData?.pincode ?? '',
     city:         savedState?.formData?.city ?? 'Jabalpur',
     guestCount:   savedState?.formData?.guestCount ?? '',
     budgetRange:  savedState?.formData?.budgetRange ?? '',
-    specialRequirements:     savedState?.formData?.specialRequirements ?? '',
-    preferredContactTime:     savedState?.formData?.preferredContactTime ?? '',
+    foodPreferences: savedState?.formData?.foodPreferences ?? [] as string[],
+    additionalServices: savedState?.formData?.additionalServices ?? [] as string[],
+    additionalServicesOther: savedState?.formData?.additionalServicesOther ?? '',
+    specialRequirements: savedState?.formData?.specialRequirements ?? '',
+    additionalNotes: savedState?.formData?.additionalNotes ?? '',
+    preferredContactTime: savedState?.formData?.preferredContactTime ?? '',
   });
+
   const [bookingRef, setBookingRef] = useState('');
   const [pdfLoading, setPdfLoading] = useState<'en' | 'hi' | null>(null);
 
   useEffect(() => {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData }));
-  }, [step, formData]);
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData, waSameAsMobile }));
+  }, [step, formData, waSameAsMobile]);
+
+  useEffect(() => {
+    if (waSameAsMobile) {
+      setFormData(prev => ({ ...prev, whatsapp: prev.mobile }));
+    }
+  }, [waSameAsMobile, formData.mobile]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors(prev => { const n = { ...prev }; delete n[name]; return n; });
   };
 
   const handleSelectChange = (name: string, value: string) => {
     setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors(prev => { const n = { ...prev }; delete n[name]; return n; });
   };
 
+  const toggleCheckbox = (name: string, value: string, list: string[]) => {
+    const exists = list.includes(value);
+    const next = exists ? list.filter(v => v !== value) : [...list, value];
+    setFormData(prev => ({ ...prev, [name]: next }));
+  };
+
+  // ── Validation per step ─────────────────────────────────────────────────
+  const validateStep1 = () => {
+    const e: Record<string, string> = {};
+    if (!formData.customerName.trim()) e.customerName = t('book.fullName');
+    if (!validateMobile(formData.mobile)) e.mobile = t('book.mobileErr');
+    if (!validateEmail(formData.email)) e.email = t('book.emailErr');
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const validateStep2 = () => {
+    const e: Record<string, string> = {};
+    if (!formData.functionType) e.functionType = t('book.functionType');
+    if (!formData.eventName.trim()) e.eventName = t('book.eventName');
+    if (!isFutureDate(formData.eventDate)) e.eventDate = t('book.dateErr');
+    if (!validateGuestCount(formData.guestCount)) e.guestCount = t('book.guestErr');
+    if (!validatePincode(formData.pincode)) e.pincode = t('book.pincodeErr');
+    if (formData.venueType === 'other' && !formData.venueTypeOther.trim()) e.venueTypeOther = t('book.venueTypeOther');
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const validateStep3 = () => {
+    const e: Record<string, string> = {};
+    if (totalItems === 0) e.menu = t('book.reviewNote');
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const nextStep = () => {
+    if (step === 1 && validateStep1()) setStep(2);
+    else if (step === 2 && validateStep2()) setStep(3);
+    else if (step === 3 && validateStep3()) setStep(4);
+  };
+
+  // ── Submit ──────────────────────────────────────────────────────────────
   const handleSubmit = async () => {
     try {
       const formattedMenu: Record<string, string[]> = {};
       Object.entries(selectedItems).forEach(([catId, items]) => {
-        formattedMenu[catId] = items.map(i => i.nameEn);
+        formattedMenu[catId] = (items as any[]).map((i: any) => i.nameEn);
       });
-      const payload = { ...formData, guestCount: parseInt(formData.guestCount, 10), selectedMenu: formattedMenu };
+      const payload = {
+        ...formData,
+        guestCount: parseInt(formData.guestCount, 10),
+        selectedMenu: formattedMenu,
+      };
       const result = await createBooking.mutateAsync({ data: payload });
       setBookingRef(result.refNumber);
       setStep(5);
@@ -104,10 +353,10 @@ export default function Book() {
       .map(([catId, items]) => {
         const cat = catMap[Number(catId)];
         const catName = cat ? (pdfLang === 'hi' ? cat.nameHi : cat.nameEn) : `Category ${catId}`;
-        return { catName, itemNames: items.map(i => pdfLang === 'hi' ? i.nameHi : i.nameEn) };
+        return { catName, itemNames: (items as any[]).map((i: any) => pdfLang === 'hi' ? i.nameHi : i.nameEn) };
       });
 
-  // ── English PDF ────────────────────────────────────────────────────────────
+  // ── English PDF ──────────────────────────────────────────────────────────────────────────
   const generateEnglishPDF = () => {
     const doc = new jsPDF();
     doc.setFillColor(11, 11, 11);
@@ -131,9 +380,11 @@ export default function Book() {
 
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
-    const details = [
-      ['Name', formData.customerName], ['Mobile', formData.mobile],
-      ['Email', formData.email || '—'], ['WhatsApp', formData.whatsapp || formData.mobile],
+    const details: [string, string][] = [
+      ['Name', formData.customerName],
+      ['Mobile', formData.mobile],
+      ['Email', formData.email || '—'],
+      ['WhatsApp', formData.whatsapp || formData.mobile],
     ];
     details.forEach(([label, value], i) => {
       const x = i % 2 === 0 ? 15 : 110;
@@ -148,28 +399,44 @@ export default function Book() {
     doc.line(15, 98, 195, 98);
 
     const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.en || formData.functionType;
-    const eventDetails = [
-      ['Event Type', eventLabel], ['Event Date', formData.eventDate],
-      ['Venue', formData.venueName || '—'], ['City', formData.city],
-      ['Guests', formData.guestCount.toString()], ['Special Notes', formData.specialRequirements || '—'],
+    const eventDetails: [string, string][] = [
+      ['Event Type', eventLabel],
+      ['Event Name', formData.eventName],
+      ['Event Date', formData.eventDate],
+      ['Event Time', formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '—'],
+      ['Catering Type', formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '—'],
+      ['Venue Type', formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '—'],
+      ['Venue', formData.venueName || '—'],
+      ['Address', formData.venueAddress || '—'],
+      ['City', formData.city],
+      ['Pincode', formData.pincode || '—'],
+      ['Guests', formData.guestCount.toString()],
+      ['Budget', formData.budgetRange || '—'],
+      ['Food Preferences', formData.foodPreferences.length > 0 ? formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ') : '—'],
+      ['Additional Services', formData.additionalServices.length > 0 ? formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ') + (formData.additionalServices.includes('other') ? ` — ${formData.additionalServicesOther}` : '') : '—'],
+      ['Special Notes', formData.specialRequirements || '—'],
+      ['Additional Notes', formData.additionalNotes || '—'],
     ];
     doc.setFontSize(10);
-    eventDetails.forEach(([label, value], i) => {
-      const x = i % 2 === 0 ? 15 : 110;
-      const y = 106 + Math.floor(i / 2) * 8;
-      doc.setFont('helvetica', 'bold'); doc.text(`${label}:`, x, y);
-      doc.setFont('helvetica', 'normal');
-      doc.text(doc.splitTextToSize(value, 70), x + (label === 'Special Notes' ? 28 : 22), y);
+    let currentY = 106;
+    eventDetails.forEach(([label, value]) => {
+      const lines = doc.splitTextToSize(value, 150);
+      const h = lines.length * 5;
+      if (currentY + h > 270) { doc.addPage(); currentY = 20; }
+      doc.setFont('helvetica', 'bold'); doc.text(`${label}:`, 15, currentY);
+      doc.setFont('helvetica', 'normal'); doc.text(lines, 50, currentY);
+      currentY += Math.max(h, 7);
     });
 
     const menuLines = buildMenuLines('en');
     if (menuLines.length > 0) {
+      if (currentY > 230) { doc.addPage(); currentY = 20; }
       doc.setFontSize(13);
       doc.setFont('helvetica', 'bold');
-      doc.text('Selected Menu', 15, 138);
-      doc.line(15, 141, 195, 141);
+      doc.text('Selected Menu', 15, currentY);
+      doc.line(15, currentY + 3, 195, currentY + 3);
       autoTable(doc, {
-        startY: 144,
+        startY: currentY + 6,
         head: [['Category', 'Selected Dishes']],
         body: menuLines.map(({ catName, itemNames }) => [catName, itemNames.join('\n')]),
         headStyles: { fillColor: [11, 11, 11], textColor: [212, 175, 55], fontStyle: 'bold' },
@@ -192,9 +459,7 @@ export default function Book() {
     doc.save(`Maa_Caterers_Booking_${bookingRef}_EN.pdf`);
   };
 
-  // ── Hindi PDF — opens a print-ready tab with Noto Devanagari font ─────────
-  // html2canvas cannot render Devanagari script correctly (garbled output).
-  // Browser-native print dialog handles Unicode fonts perfectly.
+  // ── Hindi PDF (print-ready HTML tab) ───────────────────────────────────────────────────────────
   const generateHindiPDF = () => {
     const menuLines = buildMenuLines('hi');
     const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.hi || formData.functionType;
@@ -207,6 +472,10 @@ export default function Book() {
           </div>`).join('')
       : '<p class="empty">कोई व्यंजन नहीं चुना गया।</p>';
 
+    const fpLabels = formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ') || '—';
+    const svcLabels = formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ') || '—';
+    const venueLabel = formData.venueType ? t(`book.venue.${formData.venueType}` as any) : '—';
+
     const html = `<!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -217,88 +486,30 @@ export default function Book() {
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Sans Devanagari', Arial, sans-serif;
-      font-size: 13px;
-      color: #111;
-      background: #fff;
-      padding: 32px 40px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    /* ── Header ── */
-    .header {
-      background: #0b0b0b;
-      color: #fff;
-      padding: 20px 24px;
-      border-radius: 6px;
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    body { font-family: 'Noto Sans Devanagari', Arial, sans-serif; font-size: 13px; color: #111; background: #fff; padding: 32px 40px; max-width: 800px; margin: 0 auto; }
+    .header { background: #0b0b0b; color: #fff; padding: 20px 24px; border-radius: 6px; text-align: center; margin-bottom: 28px; }
     .header h1 { color: #D4AF37; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
     .header .sub { color: #bbb; font-size: 11px; margin-bottom: 6px; }
     .header .ref { color: #fff; font-size: 12px; }
     .header .ref strong { color: #D4AF37; }
-
-    /* ── Section ── */
     .section { margin-bottom: 24px; }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0b0b0b;
-      border-bottom: 2px solid #D4AF37;
-      padding-bottom: 5px;
-      margin-bottom: 14px;
-    }
-
-    /* ── Detail table ── */
+    .section-title { font-size: 15px; font-weight: 700; color: #0b0b0b; border-bottom: 2px solid #D4AF37; padding-bottom: 5px; margin-bottom: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     td { padding: 6px 10px; vertical-align: top; }
     tr:nth-child(even) td { background: #f7f7f7; }
-    .lbl { font-weight: 600; color: #555; width: 22%; white-space: nowrap; }
-
-    /* ── Menu ── */
+    .lbl { font-weight: 600; color: #555; width: 25%; white-space: nowrap; }
     .menu-cat { margin-bottom: 14px; }
     .cat-name { font-weight: 700; color: #a07800; font-size: 13px; margin-bottom: 4px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 3px; font-size: 12px; }
     .empty { color: #888; font-size: 12px; font-style: italic; }
-
-    /* ── Footer ── */
-    .footer {
-      margin-top: 32px;
-      padding-top: 12px;
-      border-top: 1px solid #ddd;
-      text-align: center;
-      font-size: 10px;
-      color: #888;
-    }
-
-    /* ── Print button (hidden on print) ── */
-    .print-btn {
-      display: block;
-      margin: 0 auto 24px;
-      padding: 10px 28px;
-      background: #D4AF37;
-      color: #000;
-      border: none;
-      border-radius: 5px;
-      font-size: 14px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    @media print {
-      .print-btn { display: none !important; }
-      body { padding: 16px 24px; }
-    }
+    .footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #ddd; text-align: center; font-size: 10px; color: #888; }
+    .print-btn { display: block; margin: 0 auto 24px; padding: 10px 28px; background: #D4AF37; color: #000; border: none; border-radius: 5px; font-size: 14px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    @media print { .print-btn { display: none !important; } body { padding: 16px 24px; } }
   </style>
 </head>
 <body>
-
   <button class="print-btn" onclick="window.print()">🖨️ PDF सेव करें / प्रिंट करें</button>
-
   <div class="header">
     <h1>माँ कैटरर्स एंड वेडिंग प्लानर</h1>
     <div class="sub">जबलपुर, मध्य प्रदेश &nbsp;|&nbsp; +91 8120327181 &nbsp;|&nbsp; +91 8827947091</div>
@@ -308,32 +519,22 @@ export default function Book() {
   <div class="section">
     <div class="section-title">ग्राहक विवरण</div>
     <table>
-      <tr>
-        <td class="lbl">नाम:</td><td>${esc(formData.customerName)}</td>
-        <td class="lbl">मोबाइल:</td><td>${esc(formData.mobile)}</td>
-      </tr>
-      <tr>
-        <td class="lbl">ईमेल:</td><td>${esc(formData.email || '—')}</td>
-        <td class="lbl">व्हाट्सएप:</td><td>${esc(formData.whatsapp || formData.mobile)}</td>
-      </tr>
+      <tr><td class="lbl">नाम:</td><td>${esc(formData.customerName)}</td><td class="lbl">मोबाइल:</td><td>${esc(formData.mobile)}</td></tr>
+      <tr><td class="lbl">ईमेल:</td><td>${esc(formData.email || '—')}</td><td class="lbl">व्हाट्सएप:</td><td>${esc(formData.whatsapp || formData.mobile)}</td></tr>
     </table>
   </div>
 
   <div class="section">
     <div class="section-title">आयोजन विवरण</div>
     <table>
-      <tr>
-        <td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td>
-        <td class="lbl">आयोजन तिथि:</td><td>${esc(formData.eventDate)}</td>
-      </tr>
-      <tr>
-        <td class="lbl">स्थान का नाम:</td><td>${esc(formData.venueName || '—')}</td>
-        <td class="lbl">शहर:</td><td>${esc(formData.city)}</td>
-      </tr>
-      <tr>
-        <td class="lbl">अतिथि संख्या:</td><td>${esc(formData.guestCount.toString())}</td>
-        <td class="lbl">विशेष अनुरोध:</td><td>${esc(formData.specialRequirements || '—')}</td>
-      </tr>
+      <tr><td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td><td class="lbl">आयोजन का नाम:</td><td>${esc(formData.eventName)}</td></tr>
+      <tr><td class="lbl">तिथि:</td><td>${esc(formData.eventDate)}</td><td class="lbl">समय:</td><td>${esc(formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '—')}</td></tr>
+      <tr><td class="lbl">कैटरिंग:</td><td>${esc(formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '—')}</td><td class="lbl">स्थान प्रकार:</td><td>${esc(venueLabel)}${formData.venueType === 'other' ? ` (${esc(formData.venueTypeOther)})` : ''}</td></tr>
+      <tr><td class="lbl">स्थान का नाम:</td><td>${esc(formData.venueName || '—')}</td><td class="lbl">पता:</td><td>${esc(formData.venueAddress || '—')}</td></tr>
+      <tr><td class="lbl">शहर:</td><td>${esc(formData.city)}</td><td class="lbl">पिनकोड:</td><td>${esc(formData.pincode || '—')}</td></tr>
+      <tr><td class="lbl">अतिथि:</td><td>${esc(formData.guestCount.toString())}</td><td class="lbl">बजट:</td><td>${esc(formData.budgetRange || '—')}</td></tr>
+      <tr><td class="lbl">खाद्य पसंदगी:</td><td>${esc(fpLabels)}</td><td class="lbl">अतिरिक्त सेवाएँ:</td><td>${esc(svcLabels)}${formData.additionalServices.includes('other') ? ` — ${esc(formData.additionalServicesOther)}` : ''}</td></tr>
+      <tr><td class="lbl">विशेष अनुरोध:</td><td>${esc(formData.specialRequirements || '—')}</td><td class="lbl">अतिरिक्त टिप्पणी:</td><td>${esc(formData.additionalNotes || '—')}</td></tr>
     </table>
   </div>
 
@@ -343,33 +544,38 @@ export default function Book() {
   </div>
 
   <div class="footer">
-    © माँ कैटरर्स एंड वेडिंग प्लानर &nbsp;|&nbsp; जबलपुर, मध्य प्रदेश
+    &copy; माँ कैटरर्स एंड वेडिंग प्लानर &nbsp;|&nbsp; जबलपुर, मध्य प्रदेश
   </div>
-
 </body>
 </html>`;
 
     const win = window.open('', '_blank');
     if (!win) {
-      alert('पॉप-अप ब्लॉक है। कृपया पॉप-अप अनुमति दें और पुनः प्रयास करें।\n(Pop-up blocked — please allow pop-ups and try again.)');
+      alert('पॉप-अप ब्लोक है। कृपया पॉप-अप अनुमति दें और पुनः प्रयास करें।\n(Pop-up blocked — please allow pop-ups and try again.)');
       return;
     }
     win.document.write(html);
     win.document.close();
   };
 
-  // ── WhatsApp ───────────────────────────────────────────────────────────────
+  // ── WhatsApp ──────────────────────────────────────────────────────────────────────────
   const sendWhatsApp = () => {
     const menuLines = buildMenuLines(lang);
-    const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.[lang === 'hi' ? 'hi' : 'en'] || formData.functionType;
+    const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.[lang] || formData.functionType;
     const menuText = menuLines.map(({ catName, itemNames }) => `📋 *${catName}*\n${itemNames.map(n => `  • ${n}`).join('\n')}`).join('\n\n');
 
+    const fp = formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ');
+    const svcs = formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ');
+
     const message = lang === 'hi'
-      ? `🙏 *माँ कैटरर्स - बुकिंग अनुरोध*\n\n📌 *संदर्भ:* ${bookingRef}\n\n👤 *ग्राहक विवरण*\nनाम: ${formData.customerName}\nमोबाइल: ${formData.mobile}\nईमेल: ${formData.email || '—'}\n\n🎊 *आयोजन विवरण*\nआयोजन: ${eventLabel}\nतारीख: ${formData.eventDate}\nस्थान: ${formData.venueName || '—'}, ${formData.city}\nअतिथि: ${formData.guestCount}${formData.specialRequirements ? `\nविशेष अनुरोध: ${formData.specialRequirements}` : ''}\n\n🍽️ *चयनित मेनू (${totalItems} व्यंजन)*\n${menuText}\n\nधन्यवाद 🙏`
-      : `🙏 *Maa Caterers - Booking Request*\n\n📌 *Reference:* ${bookingRef}\n\n👤 *Customer Details*\nName: ${formData.customerName}\nMobile: ${formData.mobile}\nEmail: ${formData.email || '—'}\n\n🎊 *Event Details*\nEvent: ${eventLabel}\nDate: ${formData.eventDate}\nVenue: ${formData.venueName || '—'}, ${formData.city}\nGuests: ${formData.guestCount}${formData.specialRequirements ? `\nSpecial Notes: ${formData.specialRequirements}` : ''}\n\n🍽️ *Selected Menu (${totalItems} dishes)*\n${menuText}\n\nThank you 🙏`;
+      ? `🙏 *\u092e\u093E\u0901 \u0915\u0948\u091F\u0930\u0930\u094D\u0938 - \u092C\u0941\u0915\u093F\u0902\u0917 \u0905\u0928\u0941\u0930\u094B\u0926*\n\n\ud83d\udccc *\u0938\u0902\u0926\u0930\u094D\u092D:* ${bookingRef}\n\n\ud83d\udc64 *\u0917\u094D\u0930\u093E\u0939\u0915 \u0935\u093F\u0935\u0930\u0923*\n\u0928\u093E\u092E: ${formData.customerName}\n\u092E\u094B\u092C\u093E\u0907\u0932: ${formData.mobile}\n\u0908\u092E\u0947\u0932: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *\u0906\u092F\u094B\u091C\u0928 \u0935\u093F\u0935\u0930\u0923*\n\u0906\u092F\u094B\u091C\u0928: ${eventLabel}\n\u0928\u093E\u092E: ${formData.eventName}\n\u0924\u093E\u0930\u0940\u0916: ${formData.eventDate}\n\u0938\u092E\u092F: ${formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '\u2014'}\n\u0915\u0948\u091F\u0930\u093F\u0902\u0917: ${formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928 \u092A\u094D\u0930\u0915\u093E\u0930: ${formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928: ${formData.venueName || '\u2014'}, ${formData.city}\n\u0905\u0924\u093F\u0925\u093F: ${formData.guestCount}\n\u0916\u093E\u0926\u094D\u092F \u092A\u0938\u0902\u0926\u0917\u0940: ${fp || '\u2014'}\n\u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u0938\u0947\u0935\u093E\u090F\u0901: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `\u0935\u093F\u0936\u0947\u0937 \u0905\u0928\u0941\u0930\u094B\u0927: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *\u091A\u092F\u0928\u093F\u0924 \u092E\u0947\u0928\u0942 (${totalItems} \u0935\u094D\u092F\u0902\u091C\u0928)*\n${menuText}\n\n\u0927\u0928\u094D\u092F\u0935\u093E\u0926 \ud83d\ude4f`
+      : `\ud83d\ude4f *Maa Caterers - Booking Request*\n\n\ud83d\udccc *Reference:* ${bookingRef}\n\n\ud83d\udc64 *Customer Details*\nName: ${formData.customerName}\nMobile: ${formData.mobile}\nEmail: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *Event Details*\nEvent: ${eventLabel}\nName: ${formData.eventName}\nDate: ${formData.eventDate}\nTime: ${formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '\u2014'}\nCatering: ${formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '\u2014'}\nVenue Type: ${formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\nVenue: ${formData.venueName || '\u2014'}, ${formData.city}\nGuests: ${formData.guestCount}\nFood Prefs: ${fp || '\u2014'}\nServices: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `Special Notes: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *Selected Menu (${totalItems} dishes)*\n${menuText}\n\nThank you \ud83d\ude4f`;
 
     window.open(`https://wa.me/918827947091?text=${encodeURIComponent(message)}`, '_blank');
   };
+
+  // ── Render helpers ────────────────────────────────────────────────────────────────
+  const errorText = (key: string) => errors[key] ? <p className="text-red-500 text-xs mt-1">{errors[key]}</p> : null;
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-4xl">
@@ -387,35 +593,44 @@ export default function Book() {
 
       <div className="bg-card border border-border/50 rounded-xl p-6 md:p-8 shadow-2xl">
 
-        {/* Step 1 */}
+        {/* ═══════════════════════ Step 1: Customer Details ═══════════════════════ */}
         {step === 1 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step1')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label>{t('book.fullName')}</Label>
-                <Input name="customerName" value={formData.customerName} onChange={handleInputChange} placeholder={lang === 'hi' ? 'राजेश शर्मा' : 'John Doe'} />
+                <Input name="customerName" value={formData.customerName} onChange={handleInputChange} placeholder={t('book.fullNamePh')} />
+                {errorText('customerName')}
               </div>
               <div className="space-y-2">
                 <Label>{t('book.mobile')}</Label>
-                <Input name="mobile" value={formData.mobile} onChange={handleInputChange} placeholder="+91 XXXXX XXXXX" />
+                <Input name="mobile" value={formData.mobile} onChange={handleInputChange} placeholder={t('book.mobilePh')} maxLength={10} />
+                {errorText('mobile')}
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <div className="flex items-center gap-2">
+                  <Checkbox id="waSame" checked={waSameAsMobile} onCheckedChange={(c: any) => setWaSameAsMobile(!!c)} />
+                  <Label htmlFor="waSame" className="cursor-pointer">{t('book.waSame')}</Label>
+                </div>
               </div>
               <div className="space-y-2">
                 <Label>{t('book.whatsapp')}</Label>
-                <Input name="whatsapp" value={formData.whatsapp} onChange={handleInputChange} placeholder={t('book.waDiff')} />
+                <Input name="whatsapp" value={formData.whatsapp} onChange={handleInputChange} placeholder={t('book.whatsappPh')} disabled={waSameAsMobile} maxLength={10} />
               </div>
               <div className="space-y-2">
                 <Label>{t('book.email')}</Label>
-                <Input name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="example@email.com" />
+                <Input name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder={t('book.emailPh')} />
+                {errorText('email')}
               </div>
             </div>
             <div className="flex justify-end pt-4">
-              <Button onClick={() => setStep(2)} disabled={!formData.customerName || !formData.mobile}>{t('book.next')}</Button>
+              <Button onClick={nextStep}>{t('book.next')}</Button>
             </div>
           </div>
         )}
 
-        {/* Step 2 */}
+        {/* ═══════════════════════ Step 2: Event Details ═══════════════════════ */}
         {step === 2 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step2')}</h2>
@@ -424,21 +639,58 @@ export default function Book() {
                 <Label>{t('book.functionType')}</Label>
                 <Select value={formData.functionType} onValueChange={v => handleSelectChange('functionType', v)}>
                   <SelectTrigger><SelectValue placeholder={t('book.selectEvent')} /></SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="max-h-72">
                     {eventTypes.map(e => (
                       <SelectItem key={e.value} value={e.value}>{lang === 'hi' ? e.hi : e.en}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
+                {errorText('functionType')}
+              </div>
+              <div className="space-y-2">
+                <Label>{t('book.eventName')}</Label>
+                <Input name="eventName" value={formData.eventName} onChange={handleInputChange} placeholder={t('book.eventNamePh')} />
+                {errorText('eventName')}
               </div>
               <div className="space-y-2">
                 <Label>{t('book.eventDate')}</Label>
-                <Input name="eventDate" type="date" value={formData.eventDate} onChange={handleInputChange} />
+                <Input name="eventDate" type="date" min={todayISO()} value={formData.eventDate} onChange={handleInputChange} />
+                {errorText('eventDate')}
               </div>
               <div className="space-y-2">
-                <Label>{t('book.guestCount')}</Label>
-                <Input name="guestCount" type="number" value={formData.guestCount} onChange={handleInputChange} placeholder={t('book.guestPh')} />
+                <Label>{t('book.eventTime')}</Label>
+                <Select value={formData.eventTime} onValueChange={v => handleSelectChange('eventTime', v)}>
+                  <SelectTrigger><SelectValue placeholder={t('book.selectTime')} /></SelectTrigger>
+                  <SelectContent>
+                    {eventTimes.map(e => <SelectItem key={e.value} value={e.value}>{t(e.key)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               </div>
+              <div className="space-y-2">
+                <Label>{t('book.cateringType')}</Label>
+                <Select value={formData.cateringType} onValueChange={v => handleSelectChange('cateringType', v)}>
+                  <SelectTrigger><SelectValue placeholder={t('book.selectCatering')} /></SelectTrigger>
+                  <SelectContent>
+                    {cateringTypes.map(e => <SelectItem key={e.value} value={e.value}>{t(e.key)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>{t('book.venueType')}</Label>
+                <Select value={formData.venueType} onValueChange={v => handleSelectChange('venueType', v)}>
+                  <SelectTrigger><SelectValue placeholder={t('book.selectVenue')} /></SelectTrigger>
+                  <SelectContent>
+                    {venueTypes.map(e => <SelectItem key={e.value} value={e.value}>{t(e.key)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              {formData.venueType === 'other' && (
+                <div className="space-y-2 md:col-span-2">
+                  <Label>{t('book.venueTypeOther')}</Label>
+                  <Input name="venueTypeOther" value={formData.venueTypeOther} onChange={handleInputChange} placeholder={t('book.venueTypeOtherPh')} />
+                  {errorText('venueTypeOther')}
+                </div>
+              )}
               <div className="space-y-2">
                 <Label>{t('book.venueName')}</Label>
                 <Input name="venueName" value={formData.venueName} onChange={handleInputChange} placeholder={t('book.venuePh')} />
@@ -448,18 +700,76 @@ export default function Book() {
                 <Input name="city" value={formData.city} onChange={handleInputChange} />
               </div>
               <div className="space-y-2 md:col-span-2">
+                <Label>{t('book.venueAddress')}</Label>
+                <Input name="venueAddress" value={formData.venueAddress} onChange={handleInputChange} placeholder={t('book.venueAddressPh')} />
+              </div>
+              <div className="space-y-2">
+                <Label>{t('book.pincode')}</Label>
+                <Input name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder={t('book.pincodePh')} maxLength={6} />
+                {errorText('pincode')}
+              </div>
+              <div className="space-y-2">
+                <Label>{t('book.guestCount')}</Label>
+                <Input name="guestCount" type="number" min={10} max={50000} value={formData.guestCount} onChange={handleInputChange} placeholder={t('book.guestPh')} />
+                {errorText('guestCount')}
+              </div>
+              <div className="space-y-2">
+                <Label>{t('book.budgetRange')}</Label>
+                <Input name="budgetRange" value={formData.budgetRange} onChange={handleInputChange} placeholder={t('book.budgetPh')} />
+              </div>
+            </div>
+
+            {/* Food Preferences */}
+            <div className="space-y-3 pt-2">
+              <Label className="text-base">{t('book.foodPref')}</Label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {foodPrefList.map(f => (
+                  <div key={f.value} className="flex items-center gap-2">
+                    <Checkbox id={`fp-${f.value}`} checked={formData.foodPreferences.includes(f.value)} onCheckedChange={() => toggleCheckbox('foodPreferences', f.value, formData.foodPreferences)} />
+                    <Label htmlFor={`fp-${f.value}`} className="text-sm cursor-pointer">{t(f.key)}</Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Additional Services */}
+            <div className="space-y-3 pt-2">
+              <Label className="text-base">{t('book.additionalServices')}</Label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {svcList.map(s => (
+                  <div key={s.value} className="flex items-center gap-2">
+                    <Checkbox id={`svc-${s.value}`} checked={formData.additionalServices.includes(s.value)} onCheckedChange={() => toggleCheckbox('additionalServices', s.value, formData.additionalServices)} />
+                    <Label htmlFor={`svc-${s.value}`} className="text-sm cursor-pointer">{t(s.key)}</Label>
+                  </div>
+                ))}
+              </div>
+              {formData.additionalServices.includes('other') && (
+                <div className="space-y-2 pt-2">
+                  <Label>{t('book.svcOther')}</Label>
+                  <Input name="additionalServicesOther" value={formData.additionalServicesOther} onChange={handleInputChange} placeholder={t('book.svcOtherPh')} />
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div className="space-y-2">
                 <Label>{t('book.specialReq')}</Label>
                 <Textarea name="specialRequirements" value={formData.specialRequirements} onChange={handleInputChange} placeholder={t('book.specialReqPh')} />
               </div>
+              <div className="space-y-2">
+                <Label>{t('book.additionalNotes')}</Label>
+                <Textarea name="additionalNotes" value={formData.additionalNotes} onChange={handleInputChange} placeholder={t('book.additionalNotesPh')} />
+              </div>
             </div>
+
             <div className="flex justify-between pt-4">
               <Button variant="outline" onClick={() => setStep(1)}>{t('book.back')}</Button>
-              <Button onClick={() => setStep(3)} disabled={!formData.functionType || !formData.eventDate || !formData.guestCount}>{t('book.next')}</Button>
+              <Button onClick={nextStep}>{t('book.next')}</Button>
             </div>
           </div>
         )}
 
-        {/* Step 3 */}
+        {/* ═══════════════════════ Step 3: Menu Selection ═══════════════════════ */}
         {step === 3 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step3')}</h2>
@@ -476,29 +786,55 @@ export default function Book() {
                   ))}
                 </div>
               )}
+              {errorText('menu')}
               <div className="flex justify-center gap-4 mt-6">
                 <Button variant="outline" onClick={() => setLocation('/menu')}>{t('book.editMenu')}</Button>
               </div>
             </div>
             <div className="flex justify-between pt-4">
               <Button variant="outline" onClick={() => setStep(2)}>{t('book.back')}</Button>
-              <Button onClick={() => setStep(4)} disabled={totalItems === 0}>{t('book.reviewBooking')}</Button>
+              <Button onClick={nextStep}>{t('book.reviewBooking')}</Button>
             </div>
           </div>
         )}
 
-        {/* Step 4 */}
+        {/* ═══════════════════════ Step 4: Review & Submit ═══════════════════════ */}
         {step === 4 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step4')}</h2>
-            <div className="bg-background/50 p-6 rounded-lg border border-border space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="bg-background/50 p-6 rounded-lg border border-border space-y-4 text-sm">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div><span className="text-muted-foreground">{t('book.nameLabel')}:</span> {formData.customerName}</div>
                 <div><span className="text-muted-foreground">{t('book.mobile')}:</span> {formData.mobile}</div>
-                <div><span className="text-muted-foreground">{t('book.eventLabel')}:</span> {eventTypes.find(e => e.value === formData.functionType)?.[lang === 'hi' ? 'hi' : 'en'] || formData.functionType}</div>
+                <div><span className="text-muted-foreground">{t('book.eventLabel')}:</span> {eventTypes.find(e => e.value === formData.functionType)?.[lang] || formData.functionType}</div>
                 <div><span className="text-muted-foreground">{t('book.dateLabel')}:</span> {formData.eventDate}</div>
                 <div><span className="text-muted-foreground">{t('book.guestsLabel')}:</span> {formData.guestCount}</div>
                 <div><span className="text-muted-foreground">{t('book.dishesLabel')}:</span> {totalItems}</div>
+                {formData.eventName && <div><span className="text-muted-foreground">{t('book.eventName')}:</span> {formData.eventName}</div>}
+                {formData.eventTime && <div><span className="text-muted-foreground">{t('book.eventTime')}:</span> {t(`book.time.${formData.eventTime}` as any)}</div>}
+                {formData.cateringType && <div><span className="text-muted-foreground">{t('book.cateringType')}:</span> {t(`book.catering.${formData.cateringType}` as any)}</div>}
+                {formData.venueType && <div><span className="text-muted-foreground">{t('book.venueType')}:</span> {t(`book.venue.${formData.venueType}` as any)}{formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : ''}</div>}
+                {formData.venueName && <div><span className="text-muted-foreground">{t('book.venueName')}:</span> {formData.venueName}</div>}
+                {formData.venueAddress && <div><span className="text-muted-foreground">{t('book.venueAddress')}:</span> {formData.venueAddress}</div>}
+                {formData.city && <div><span className="text-muted-foreground">{t('book.city')}:</span> {formData.city}</div>}
+                {formData.pincode && <div><span className="text-muted-foreground">{t('book.pincode')}:</span> {formData.pincode}</div>}
+                {formData.budgetRange && <div><span className="text-muted-foreground">{t('book.budgetRange')}:</span> {formData.budgetRange}</div>}
+                {formData.foodPreferences.length > 0 && (
+                  <div className="md:col-span-2">
+                    <span className="text-muted-foreground">{t('book.foodPref')}:</span> {formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ')}
+                  </div>
+                )}
+                {formData.additionalServices.length > 0 && (
+                  <div className="md:col-span-2">
+                    <span className="text-muted-foreground">{t('book.additionalServices')}:</span> {formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ')}{formData.additionalServices.includes('other') ? ` — ${formData.additionalServicesOther}` : ''}
+                  </div>
+                )}
+                {formData.specialRequirements && (
+                  <div className="md:col-span-2"><span className="text-muted-foreground">{t('book.specialReq')}:</span> {formData.specialRequirements}</div>
+                )}
+                {formData.additionalNotes && (
+                  <div className="md:col-span-2"><span className="text-muted-foreground">{t('book.additionalNotes')}:</span> {formData.additionalNotes}</div>
+                )}
               </div>
             </div>
             <div className="flex justify-between pt-4">
@@ -511,7 +847,7 @@ export default function Book() {
           </div>
         )}
 
-        {/* Step 5 – Success */}
+        {/* ═══════════════════════ Step 5: Success ═══════════════════════ */}
         {step === 5 && (
           <div className="text-center py-12 space-y-6">
             <div className="mx-auto w-20 h-20 bg-primary/20 text-primary rounded-full flex items-center justify-center mb-6">
@@ -530,23 +866,11 @@ export default function Book() {
                 <MessageCircle className="mr-2 h-5 w-5" />
                 {t('book.whatsappBtn')}
               </Button>
-
-              <Button
-                variant="outline"
-                onClick={() => { setPdfLoading('en'); generateEnglishPDF(); setPdfLoading(null); }}
-                disabled={pdfLoading === 'en'}
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
+              <Button variant="outline" onClick={() => { setPdfLoading('en'); generateEnglishPDF(); setPdfLoading(null); }} disabled={pdfLoading === 'en'} className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 {pdfLoading === 'en' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="mr-2 h-5 w-5" />}
                 {t('book.pdfEn')}
               </Button>
-
-              <Button
-                variant="outline"
-                onClick={async () => { setPdfLoading('hi'); await generateHindiPDF(); setPdfLoading(null); }}
-                disabled={pdfLoading === 'hi'}
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
+              <Button variant="outline" onClick={async () => { setPdfLoading('hi'); await generateHindiPDF(); setPdfLoading(null); }} disabled={pdfLoading === 'hi'} className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 {pdfLoading === 'hi' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="mr-2 h-5 w-5" />}
                 {t('book.pdfHi')}
               </Button>

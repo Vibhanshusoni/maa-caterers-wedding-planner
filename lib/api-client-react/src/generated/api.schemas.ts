@@ -35,12 +35,26 @@ export interface Booking {
   email?: string | null;
   functionType: string;
   /** @nullable */
+  eventName?: string | null;
+  /** @nullable */
+  eventTime?: string | null;
+  /** @nullable */
+  cateringType?: string | null;
+  /** @nullable */
+  foodPreferences?: string[] | null;
+  /** @nullable */
   bookingDate?: string | null;
   eventDate: string;
+  /** @nullable */
+  venueType?: string | null;
+  /** @nullable */
+  venueTypeOther?: string | null;
   /** @nullable */
   venueName?: string | null;
   /** @nullable */
   venueAddress?: string | null;
+  /** @nullable */
+  pincode?: string | null;
   /** @nullable */
   city?: string | null;
   guestCount: number;
@@ -48,6 +62,10 @@ export interface Booking {
   budgetRange?: string | null;
   /** JSON object mapping category name to list of dish names */
   selectedMenu?: BookingSelectedMenu;
+  /** @nullable */
+  additionalServices?: string[] | null;
+  /** @nullable */
+  additionalServicesOther?: string | null;
   /** @nullable */
   decorationRequirements?: string | null;
   /** @nullable */
@@ -70,14 +88,23 @@ export interface BookingInput {
   whatsapp?: string;
   email?: string;
   functionType: string;
+  eventName?: string;
+  eventTime?: string;
+  cateringType?: string;
+  foodPreferences?: string[];
   bookingDate?: string;
   eventDate: string;
+  venueType?: string;
+  venueTypeOther?: string;
   venueName?: string;
   venueAddress?: string;
+  pincode?: string;
   city?: string;
   guestCount: number;
   budgetRange?: string;
   selectedMenu?: BookingInputSelectedMenu;
+  additionalServices?: string[];
+  additionalServicesOther?: string;
   decorationRequirements?: string;
   liveCounterRequirements?: string;
   specialRequirements?: string;
