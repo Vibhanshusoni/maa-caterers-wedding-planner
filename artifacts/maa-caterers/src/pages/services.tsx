@@ -28,7 +28,7 @@ export default function Services() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {services.map((service, i) => (
-          <div key={i} className="group rounded-xl border border-primary/20 bg-card overflow-hidden hover:border-primary/50 transition-all">
+          <div key={i} className="group rounded-xl border border-primary/30 bg-card overflow-hidden hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 transition-all">
             <div className="aspect-[4/3] overflow-hidden">
               <img src={service.img} alt={t(service.titleKey)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>

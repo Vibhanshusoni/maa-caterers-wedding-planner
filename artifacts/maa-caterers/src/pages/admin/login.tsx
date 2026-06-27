@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Lock } from 'lucide-react';
-import logoUrl from '@assets/logo_1781533335362.jpeg';
+import logoUrl from '@assets/image_1782561315019.png';
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();

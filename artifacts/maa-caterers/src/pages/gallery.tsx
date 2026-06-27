@@ -25,10 +25,10 @@ export default function Gallery() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {categories.map((item, i) => (
           <div key={i} className="group relative aspect-square overflow-hidden rounded-lg border border-primary/20">
-            <div className="absolute inset-0 bg-background/40 group-hover:bg-background/10 transition-colors z-10" />
+            <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors z-10" />
             <img src={item.img} alt={t(item.titleKey)} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
             <div className="absolute bottom-4 left-4 z-20">
-              <span className="bg-background/80 backdrop-blur text-foreground px-3 py-1 rounded text-sm font-medium border border-primary/30">
+              <span className="bg-black/60 backdrop-blur text-white px-3 py-1 rounded text-sm font-medium border border-primary/40">
                 {t(item.titleKey)}
               </span>
             </div>

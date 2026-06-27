@@ -17,15 +17,15 @@ export default function About() {
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div className="p-6 border border-primary/20 rounded-xl bg-background/50">
+          <div className="p-6 border border-primary/35 rounded-xl bg-card shadow-sm">
             <h3 className="text-3xl font-serif font-bold gold-gradient-text mb-2">20+</h3>
             <p className="text-muted-foreground uppercase tracking-widest text-sm">{t('about.stat.years')}</p>
           </div>
-          <div className="p-6 border border-primary/20 rounded-xl bg-background/50">
+          <div className="p-6 border border-primary/35 rounded-xl bg-card shadow-sm">
             <h3 className="text-3xl font-serif font-bold gold-gradient-text mb-2">700+</h3>
             <p className="text-muted-foreground uppercase tracking-widest text-sm">{t('about.stat.events')}</p>
           </div>
-          <div className="p-6 border border-primary/20 rounded-xl bg-background/50">
+          <div className="p-6 border border-primary/35 rounded-xl bg-card shadow-sm">
             <h3 className="text-3xl font-serif font-bold gold-gradient-text mb-2">100%</h3>
             <p className="text-muted-foreground uppercase tracking-widest text-sm">{t('about.stat.veg')}</p>
           </div>

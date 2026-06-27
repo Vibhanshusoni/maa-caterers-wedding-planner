@@ -38,26 +38,26 @@ export default function Contact() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
         <div className="space-y-8">
-          <div className="flex gap-4">
-            <div className="mt-1"><MapPin className="h-6 w-6 text-primary" /></div>
+          <div className="flex gap-4 p-4 rounded-lg border border-border bg-card">
+            <div className="mt-1"><MapPin className="h-6 w-6 text-primary shrink-0" /></div>
             <div>
-              <h3 className="font-bold text-lg">{t('contact.address.title')}</h3>
+              <h3 className="font-bold text-lg text-foreground">{t('contact.address.title')}</h3>
               <p className="text-muted-foreground">{t('contact.address.text')}</p>
             </div>
           </div>
-          <div className="flex gap-4">
-            <div className="mt-1"><Phone className="h-6 w-6 text-primary" /></div>
+          <div className="flex gap-4 p-4 rounded-lg border border-border bg-card">
+            <div className="mt-1"><Phone className="h-6 w-6 text-primary shrink-0" /></div>
             <div>
-              <h3 className="font-bold text-lg">{t('contact.phone.title')}</h3>
+              <h3 className="font-bold text-lg text-foreground">{t('contact.phone.title')}</h3>
               <p className="text-muted-foreground">
                 +91 8120327181<br />+91 8827947091 (WhatsApp)
               </p>
             </div>
           </div>
-          <div className="flex gap-4">
-            <div className="mt-1"><Mail className="h-6 w-6 text-primary" /></div>
+          <div className="flex gap-4 p-4 rounded-lg border border-border bg-card">
+            <div className="mt-1"><Mail className="h-6 w-6 text-primary shrink-0" /></div>
             <div>
-              <h3 className="font-bold text-lg">{t('contact.email.title')}</h3>
+              <h3 className="font-bold text-lg text-foreground">{t('contact.email.title')}</h3>
               <p className="text-muted-foreground">ravindramohansoni@gmail.com</p>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Contact() {
             href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-primary/30 bg-primary/5 text-primary hover:bg-primary hover:text-primary-foreground transition-colors font-medium text-sm uppercase tracking-wider"
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm uppercase tracking-wider"
           >
             <MapPin className="h-4 w-4" />
             Get Exact Directions on Google Maps

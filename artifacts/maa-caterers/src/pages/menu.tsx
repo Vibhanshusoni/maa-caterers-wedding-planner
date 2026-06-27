@@ -59,8 +59,8 @@ export default function Menu() {
                     key={item.id}
                     className={`flex items-start gap-4 p-4 rounded-lg border transition-colors cursor-pointer ${
                       isSelected(category.id, item.id)
-                        ? 'border-primary bg-primary/5'
-                        : 'border-border/50 hover:border-primary/50'
+                        ? 'border-primary bg-primary/10'
+                        : 'border-border hover:border-primary/50'
                     }`}
                   >
                     <Checkbox
@@ -119,7 +119,7 @@ export default function Menu() {
                       <ul className="space-y-1">
                         {items.map(item => (
                           <li key={item.id} className="text-sm text-foreground flex items-start justify-between group">
-                            <span className="truncate pr-2">
+                            <span className="pr-2">
                               • {language === 'hi' && item.nameHi ? item.nameHi : item.nameEn}
                             </span>
                             <button

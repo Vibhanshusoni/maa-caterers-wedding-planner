@@ -584,14 +584,14 @@ export default function Book() {
         <div className="flex items-center justify-between mt-8 relative">
           <div className="absolute left-0 top-1/2 w-full h-0.5 bg-border -z-10" />
           {[1, 2, 3, 4].map(s => (
-            <div key={s} className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm border-2 ${step >= s ? 'bg-primary border-primary text-primary-foreground' : 'bg-background border-border text-muted-foreground'}`}>
+            <div key={s} className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm border-2 ${step >= s ? 'bg-primary border-primary text-white' : 'bg-card border-border text-muted-foreground'}`}>
               {s}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="bg-card border border-border/50 rounded-xl p-6 md:p-8 shadow-2xl">
+      <div className="bg-card border border-border rounded-xl p-6 md:p-8 shadow-xl">
 
         {/* ═══════════════════════ Step 1: Customer Details ═══════════════════════ */}
         {step === 1 && (
@@ -773,11 +773,11 @@ export default function Book() {
         {step === 3 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step3')}</h2>
-            <div className="p-6 border border-border rounded-lg bg-background/50 text-center">
+            <div className="p-6 border border-border rounded-lg bg-muted/50 text-center">
               <p className="text-xl font-bold text-foreground mb-2">{totalItems} {t('book.dishesSelected')}</p>
               <p className="text-muted-foreground text-sm mb-6">{t('book.reviewNote')}</p>
               {totalItems > 0 && (
-                <div className="text-left mt-4 space-y-3 max-h-60 overflow-y-auto border border-border/30 rounded-lg p-4">
+                <div className="text-left mt-4 space-y-3 max-h-60 overflow-y-auto border border-border rounded-lg p-4 bg-muted/30">
                   {buildMenuLines(lang).map(({ catName, itemNames }) => (
                     <div key={catName}>
                       <p className="font-semibold text-primary text-sm">{catName}</p>
@@ -802,7 +802,7 @@ export default function Book() {
         {step === 4 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step4')}</h2>
-            <div className="bg-background/50 p-6 rounded-lg border border-border space-y-4 text-sm">
+            <div className="bg-muted/40 p-6 rounded-lg border border-border space-y-4 text-sm">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div><span className="text-muted-foreground">{t('book.nameLabel')}:</span> {formData.customerName}</div>
                 <div><span className="text-muted-foreground">{t('book.mobile')}:</span> {formData.mobile}</div>

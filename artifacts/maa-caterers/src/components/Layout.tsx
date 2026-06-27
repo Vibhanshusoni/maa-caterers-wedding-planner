@@ -5,7 +5,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart, Menu, X, Phone, Mail, MapPin, Sun, Moon, Star, ExternalLink } from 'lucide-react';
-import logoUrl from '@assets/logo_1781533335362.jpeg';
+import logoUrl from '@assets/image_1782561315019.png';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [location] = useLocation();
@@ -61,8 +61,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {/* Main nav bar */}
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-10 w-10 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors">
-              <img src={logoUrl} alt="Maa Caterers Logo" className="object-cover w-full h-full" />
+            <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors">
+              <img src={logoUrl} alt="Maa Caterers & Wedding Planner" className="object-cover w-full h-full" />
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
@@ -158,7 +158,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-primary/50">
-                <img src={logoUrl} alt="Maa Caterers Logo" className="object-cover w-full h-full" />
+                <img src={logoUrl} alt="Maa Caterers & Wedding Planner" className="object-cover w-full h-full" />
               </div>
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
