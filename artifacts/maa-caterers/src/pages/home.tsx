@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
-import { Phone, MessageCircle, Calendar, Star, Users, Leaf } from 'lucide-react';
+import { Phone, MessageCircle, Calendar, Star, Users, Leaf, MapPin } from 'lucide-react';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -12,8 +12,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/80 mix-blend-multiply z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent z-20" />
+          <div className="absolute inset-0 bg-black/60 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20" />
           <img
             src="/images/hero-wedding.png"
             alt="Luxury Indian Wedding Banquet"
@@ -32,7 +32,7 @@ export default function Home() {
             {t('hero.title')}
           </h1>
 
-          <p className="text-lg md:text-2xl text-foreground/90 max-w-3xl mb-12 font-light leading-relaxed">
+          <p className="text-lg md:text-2xl text-white/90 max-w-3xl mb-12 font-light leading-relaxed">
             {t('hero.subtitle')}
           </p>
 
@@ -49,14 +49,41 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Google Rating + Location */}
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <a
+              href="https://www.google.com/search?q=Maa+Caterers+Jabalpur"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
+            >
+              <div className="flex items-center gap-0.5">
+                {[1,2,3,4,5].map(i => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
+                ))}
+              </div>
+              <span className="text-sm font-bold text-white">4.9</span>
+              <span className="text-xs text-white/70">Google Rating</span>
+            </a>
+            <a
+              href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
+            >
+              <MapPin className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs text-white/70">Jabalpur, MP</span>
+            </a>
+          </div>
+
           <div className="flex items-center gap-6 mt-12">
-            <a href="tel:+918120327181" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+            <a href="tel:+918120327181" className="flex items-center gap-2 text-white/70 hover:text-primary transition-colors">
               <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
                 <Phone className="h-4 w-4" />
               </div>
               <span className="text-sm tracking-wider uppercase font-medium">{t('hero.cta.call')}</span>
             </a>
-            <a href="https://wa.me/918827947091" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+            <a href="https://wa.me/918827947091" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-white/70 hover:text-primary transition-colors">
               <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
                 <MessageCircle className="h-4 w-4" />
               </div>

@@ -63,7 +63,7 @@ export default function Contact() {
           </div>
           <div className="aspect-video w-full rounded-xl overflow-hidden border border-border">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117361.35467645014!2d79.8654921648053!3d23.1831388657683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981ae3a1a1f0a8b%3A0xc1b94420ce07ed!2sJabalpur%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.0!2d79.925!3d23.175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2zMjPCsDEwJzAwLjAiTiA3OcKwNTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&q=Amkhera+Kudwari+Khermai+Mandir+Jabalpur"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -72,6 +72,15 @@ export default function Contact() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+          <a
+            href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-primary/30 bg-primary/5 text-primary hover:bg-primary hover:text-primary-foreground transition-colors font-medium text-sm uppercase tracking-wider"
+          >
+            <MapPin className="h-4 w-4" />
+            Get Exact Directions on Google Maps
+          </a>
         </div>
 
         <div className="bg-card border border-border rounded-xl p-8">
