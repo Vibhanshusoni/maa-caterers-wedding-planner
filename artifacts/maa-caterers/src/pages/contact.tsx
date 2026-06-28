@@ -63,7 +63,7 @@ export default function Contact() {
           </div>
           <div className="aspect-video w-full rounded-xl overflow-hidden border border-border">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.0!2d79.925!3d23.175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2zMjPCsDEwJzAwLjAiTiA3OcKwNTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&q=Maa+Caterers+Amkhera+Kudwari+Khermai+Mandir+Ward+74+Jabalpur+482004"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.0!2d79.932583!3d23.217315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2zMjPCsDEzJzAwLjAiTiA3OcKwNTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&q=Maa+Caterers+Amkhera+Kudwari+Khermai+Mandir+Ward+74+Jabalpur+482004"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -73,7 +73,7 @@ export default function Contact() {
             />
           </div>
           <a
-            href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+            href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
             target="_blank"
             rel="noreferrer"
             className="flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm uppercase tracking-wider"

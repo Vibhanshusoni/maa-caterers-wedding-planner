@@ -31,7 +31,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="bg-primary/5 border-b border-border/30">
           <div className="container mx-auto px-4 h-8 flex items-center justify-between">
             <a
-              href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+              href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
@@ -76,7 +76,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs uppercase tracking-wider font-medium transition-colors hover:text-primary ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+                className={`text-[11px] lg:text-xs uppercase tracking-wider font-medium transition-colors hover:text-primary whitespace-nowrap ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}
               >
                 {link.label}
               </Link>
@@ -165,7 +165,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <span className="text-xs text-muted-foreground uppercase tracking-widest">Caterers & Wedding Planner</span>
               </div>
             </div>
-            <p className="text-muted-foreground max-w-sm mb-6 leading-relaxed">
+            <p className="text-muted-foreground max-w-md mb-6 leading-relaxed">
               {t('footer.description')}
             </p>
             {/* Google Rating in footer */}
@@ -206,7 +206,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <a
-                  href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+                  href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
                   target="_blank"
                   rel="noreferrer"
                   className="text-sm leading-relaxed hover:text-primary transition-colors"

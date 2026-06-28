@@ -66,7 +66,7 @@ export default function Home() {
               <span className="text-xs text-white/70">Google Rating</span>
             </a>
             <a
-              href="https://maps.app.goo.gl/H3MK3UkJukY1gR4x9"
+              href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"

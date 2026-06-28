@@ -88,8 +88,6 @@ const eventTimes = [
 
 const cateringTypes = [
   { value: 'veg', key: 'book.catering.veg' },
-  { value: 'nonveg', key: 'book.catering.nonveg' },
-  { value: 'mixed', key: 'book.catering.mixed' },
   { value: 'jain', key: 'book.catering.jain' },
   { value: 'satvik', key: 'book.catering.satvik' },
 ];
@@ -340,6 +338,70 @@ export default function Book() {
         return { catName, itemNames: (items as any[]).map((i: any) => pdfLang === 'hi' ? i.nameHi : i.nameEn) };
       });
 
+  // ── PDF label maps (hardcoded — independent of site language) ──────────
+  const enLabels: Record<string, string> = {
+    'book.time.morning': 'Morning', 'book.time.afternoon': 'Afternoon',
+    'book.time.evening': 'Evening', 'book.time.night': 'Night',
+    'book.time.fullday': 'Full Day',
+    'book.catering.veg': 'Veg', 'book.catering.jain': 'Jain Food',
+    'book.catering.satvik': 'Satvik Food',
+    'book.venue.home': 'Home', 'book.venue.banquet': 'Banquet Hall',
+    'book.venue.garden': 'Marriage Garden', 'book.venue.hotel': 'Hotel',
+    'book.venue.farm': 'Farm House', 'book.venue.temple': 'Temple',
+    'book.venue.ground': 'Open Ground', 'book.venue.community': 'Community Hall',
+    'book.venue.office': 'Office', 'book.venue.school': 'School',
+    'book.venue.college': 'College', 'book.venue.other': 'Other',
+    'book.food.veg': 'Pure Vegetarian', 'book.food.jain': 'Jain Food',
+    'book.food.satvik': 'Satvik Bhojan',
+    'book.svc.decoration': 'Decoration', 'book.svc.tent': 'Tent House',
+    'book.svc.lighting': 'Light', 'book.svc.stage': 'Stage',
+    'book.svc.sound': 'Sound System', 'book.svc.dj': 'DJ',
+    'book.svc.band': 'Live Band', 'book.svc.photo': 'Photography',
+    'book.svc.video': 'Videography', 'book.svc.drone': 'Drone Shoot',
+    'book.svc.flower': 'Flower Decoration', 'book.svc.balloon': 'Balloon Decoration',
+    'book.svc.welcome': 'Welcome Gate', 'book.svc.fireworks': 'Fireworks',
+    'book.svc.generator': 'Generator', 'book.svc.waterTanker': 'Water Tanker',
+    'book.svc.waterCamper': 'Water Camper', 'book.svc.roWater': 'RO Water',
+    'book.svc.coolers': 'Coolers', 'book.svc.tables': 'Tables',
+    'book.svc.chairs': 'Chairs', 'book.svc.sofa': 'Sofa',
+    'book.svc.dining': 'Dining Setup', 'book.svc.buffet': 'Buffet Setup',
+    'book.svc.liveCounters': 'Live Counters', 'book.svc.sweet': 'Sweet Counter',
+    'book.svc.tea': 'Tea Stall', 'book.svc.coffee': 'Coffee Stall',
+    'book.svc.mocktail': 'Mocktail Counter', 'book.svc.paan': 'Paan Stall',
+    'book.svc.other': 'Other',
+  };
+  const hiLabels: Record<string, string> = {
+    'book.time.morning': 'सुबह', 'book.time.afternoon': 'दोपहर',
+    'book.time.evening': 'शाम', 'book.time.night': 'रात',
+    'book.time.fullday': 'पूरा दिन',
+    'book.catering.veg': 'शाकाहारी', 'book.catering.jain': 'जैन भोजन',
+    'book.catering.satvik': 'सात्विक भोजन',
+    'book.venue.home': 'घर', 'book.venue.banquet': 'बैंक्वेट हॉल',
+    'book.venue.garden': 'शादी गार्डन', 'book.venue.hotel': 'होटेल',
+    'book.venue.farm': 'फ़ार्म हाउस', 'book.venue.temple': 'मंदिर',
+    'book.venue.ground': 'खुला मैदान', 'book.venue.community': 'सामुदायिक हॉल',
+    'book.venue.office': 'ऑफ़िस', 'book.venue.school': 'विद्यालय',
+    'book.venue.college': 'कॉलेज', 'book.venue.other': 'अन्य',
+    'book.food.veg': 'शुद्ध शाकाहारी', 'book.food.jain': 'जैन भोजन',
+    'book.food.satvik': 'सात्विक भोजन',
+    'book.svc.decoration': 'सजावट', 'book.svc.tent': 'टेंट हाउस',
+    'book.svc.lighting': 'लाइट', 'book.svc.stage': 'मंच',
+    'book.svc.sound': 'साउंड सिस्टम', 'book.svc.dj': 'DJ',
+    'book.svc.band': 'लाइव बैंड', 'book.svc.photo': 'फ़ोटोग्राफी',
+    'book.svc.video': 'वीडियोग्राफी', 'book.svc.drone': 'ड्रोन शूट',
+    'book.svc.flower': 'फूल सजावट', 'book.svc.balloon': 'गुब्बारा सजावट',
+    'book.svc.welcome': 'स्वागत द्वार', 'book.svc.fireworks': 'आतिशबाज़ी',
+    'book.svc.generator': 'जनरेटर', 'book.svc.waterTanker': 'पानी टैंकर',
+    'book.svc.waterCamper': 'पानी कैंपर', 'book.svc.roWater': 'RO पीने का पानी',
+    'book.svc.coolers': 'कूलर', 'book.svc.tables': 'मेज़',
+    'book.svc.chairs': 'कुर्सी', 'book.svc.sofa': 'सोफ़ा',
+    'book.svc.dining': 'भोजन व्यवस्था', 'book.svc.buffet': 'बुफ़े व्यवस्था',
+    'book.svc.liveCounters': 'लाइव काउंटर', 'book.svc.sweet': 'मिठाई काउंटर',
+    'book.svc.tea': 'चाय स्टॉल', 'book.svc.coffee': 'कॉफी स्टॉल',
+    'book.svc.mocktail': 'मॉकटेल काउंटर', 'book.svc.paan': 'पान स्टॉल',
+    'book.svc.other': 'अन्य',
+  };
+
   // ── English PDF ──────────────────────────────────────────────────────────────────────────
   const generateEnglishPDF = () => {
     const doc = new jsPDF();
@@ -385,19 +447,19 @@ export default function Book() {
     const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.en || formData.functionType;
     const eventDetails: [string, string][] = [
       ['Event Type', eventLabel],
-      ['Event Name', formData.eventName],
+      ['Event Name', formData.eventName || '—'],
       ['Event Date', formData.eventDate],
-      ['Event Time', formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '—'],
-      ['Catering Type', formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '—'],
-      ['Venue Type', formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '—'],
+      ['Event Time', formData.eventTime ? enLabels[`book.time.${formData.eventTime}`] || formData.eventTime : '—'],
+      ['Catering Type', formData.cateringType ? enLabels[`book.catering.${formData.cateringType}`] || formData.cateringType : '—'],
+      ['Venue Type', formData.venueType ? (enLabels[`book.venue.${formData.venueType}`] || formData.venueType) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '—'],
       ['Venue', formData.venueName || '—'],
       ['Address', formData.venueAddress || '—'],
       ['City', formData.city],
       ['Pincode', formData.pincode || '—'],
       ['Guests', formData.guestCount.toString()],
       ['Budget', formData.budgetRange || '—'],
-      ['Food Preferences', formData.foodPreferences.length > 0 ? formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ') : '—'],
-      ['Additional Services', formData.additionalServices.length > 0 ? formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ') + (formData.additionalServices.includes('other') ? ` — ${formData.additionalServicesOther}` : '') : '—'],
+      ['Food Preferences', formData.foodPreferences.length > 0 ? formData.foodPreferences.map((v: string) => enLabels[`book.food.${v}`] || v).join(', ') : '—'],
+      ['Additional Services', formData.additionalServices.length > 0 ? formData.additionalServices.map((v: string) => enLabels[`book.svc.${v}`] || v).join(', ') + (formData.additionalServices.includes('other') ? ` — ${formData.additionalServicesOther}` : '') : '—'],
       ['Special Notes', formData.specialRequirements || '—'],
       ['Additional Notes', formData.additionalNotes || '—'],
     ];
@@ -456,9 +518,9 @@ export default function Book() {
           </div>`).join('')
       : '<p class="empty">कोई व्यंजन नहीं चुना गया।</p>';
 
-    const fpLabels = formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ') || '—';
-    const svcLabels = formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ') || '—';
-    const venueLabel = formData.venueType ? t(`book.venue.${formData.venueType}` as any) : '—';
+    const fpLabels = formData.foodPreferences.map((v: string) => hiLabels[`book.food.${v}`] || v).join(', ') || '—';
+    const svcLabels = formData.additionalServices.map((v: string) => hiLabels[`book.svc.${v}`] || v).join(', ') || '—';
+    const venueLabel = formData.venueType ? (hiLabels[`book.venue.${formData.venueType}`] || formData.venueType) : '—';
 
     const html = `<!DOCTYPE html>
 <html lang="hi">
@@ -511,9 +573,9 @@ export default function Book() {
   <div class="section">
     <div class="section-title">आयोजन विवरण</div>
     <table>
-      <tr><td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td><td class="lbl">आयोजन का नाम:</td><td>${esc(formData.eventName)}</td></tr>
-      <tr><td class="lbl">तिथि:</td><td>${esc(formData.eventDate)}</td><td class="lbl">समय:</td><td>${esc(formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '—')}</td></tr>
-      <tr><td class="lbl">कैटरिंग:</td><td>${esc(formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '—')}</td><td class="lbl">स्थान प्रकार:</td><td>${esc(venueLabel)}${formData.venueType === 'other' ? ` (${esc(formData.venueTypeOther)})` : ''}</td></tr>
+      <tr><td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td><td class="lbl">आयोजन का नाम:</td><td>${esc(formData.eventName || '—')}</td></tr>
+      <tr><td class="lbl">तिथि:</td><td>${esc(formData.eventDate)}</td><td class="lbl">समय:</td><td>${esc(formData.eventTime ? hiLabels[`book.time.${formData.eventTime}`] || formData.eventTime : '—')}</td></tr>
+      <tr><td class="lbl">कैटरिंग:</td><td>${esc(formData.cateringType ? hiLabels[`book.catering.${formData.cateringType}`] || formData.cateringType : '—')}</td><td class="lbl">स्थान प्रकार:</td><td>${esc(venueLabel)}${formData.venueType === 'other' ? ` (${esc(formData.venueTypeOther)})` : ''}</td></tr>
       <tr><td class="lbl">स्थान का नाम:</td><td>${esc(formData.venueName || '—')}</td><td class="lbl">पता:</td><td>${esc(formData.venueAddress || '—')}</td></tr>
       <tr><td class="lbl">शहर:</td><td>${esc(formData.city)}</td><td class="lbl">पिनकोड:</td><td>${esc(formData.pincode || '—')}</td></tr>
       <tr><td class="lbl">अतिथि:</td><td>${esc(formData.guestCount.toString())}</td><td class="lbl">बजट:</td><td>${esc(formData.budgetRange || '—')}</td></tr>
@@ -548,12 +610,13 @@ export default function Book() {
     const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.[lang] || formData.functionType;
     const menuText = menuLines.map(({ catName, itemNames }) => `📋 *${catName}*\n${itemNames.map(n => `  • ${n}`).join('\n')}`).join('\n\n');
 
-    const fp = formData.foodPreferences.map((v: string) => t(`book.food.${v}` as any)).join(', ');
-    const svcs = formData.additionalServices.map((v: string) => t(`book.svc.${v}` as any)).join(', ');
+    const labelMap = lang === 'hi' ? hiLabels : enLabels;
+    const fp = formData.foodPreferences.map((v: string) => labelMap[`book.food.${v}`] || v).join(', ');
+    const svcs = formData.additionalServices.map((v: string) => labelMap[`book.svc.${v}`] || v).join(', ');
 
     const message = lang === 'hi'
-      ? `🙏 *\u092e\u093E\u0901 \u0915\u0948\u091F\u0930\u0930\u094D\u0938 - \u092C\u0941\u0915\u093F\u0902\u0917 \u0905\u0928\u0941\u0930\u094B\u0926*\n\n\ud83d\udccc *\u0938\u0902\u0926\u0930\u094D\u092D:* ${bookingRef}\n\n\ud83d\udc64 *\u0917\u094D\u0930\u093E\u0939\u0915 \u0935\u093F\u0935\u0930\u0923*\n\u0928\u093E\u092E: ${formData.customerName}\n\u092E\u094B\u092C\u093E\u0907\u0932: ${formData.mobile}\n\u0908\u092E\u0947\u0932: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *\u0906\u092F\u094B\u091C\u0928 \u0935\u093F\u0935\u0930\u0923*\n\u0906\u092F\u094B\u091C\u0928: ${eventLabel}\n\u0928\u093E\u092E: ${formData.eventName}\n\u0924\u093E\u0930\u0940\u0916: ${formData.eventDate}\n\u0938\u092E\u092F: ${formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '\u2014'}\n\u0915\u0948\u091F\u0930\u093F\u0902\u0917: ${formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928 \u092A\u094D\u0930\u0915\u093E\u0930: ${formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928: ${formData.venueName || '\u2014'}, ${formData.city}\n\u0905\u0924\u093F\u0925\u093F: ${formData.guestCount}\n\u0916\u093E\u0926\u094D\u092F \u092A\u0938\u0902\u0926\u0917\u0940: ${fp || '\u2014'}\n\u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u0938\u0947\u0935\u093E\u090F\u0901: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `\u0935\u093F\u0936\u0947\u0937 \u0905\u0928\u0941\u0930\u094B\u0927: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *\u091A\u092F\u0928\u093F\u0924 \u092E\u0947\u0928\u0942 (${totalItems} \u0935\u094D\u092F\u0902\u091C\u0928)*\n${menuText}\n\n\u0927\u0928\u094D\u092F\u0935\u093E\u0926 \ud83d\ude4f`
-      : `\ud83d\ude4f *Maa Caterers - Booking Request*\n\n\ud83d\udccc *Reference:* ${bookingRef}\n\n\ud83d\udc64 *Customer Details*\nName: ${formData.customerName}\nMobile: ${formData.mobile}\nEmail: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *Event Details*\nEvent: ${eventLabel}\nName: ${formData.eventName}\nDate: ${formData.eventDate}\nTime: ${formData.eventTime ? t(`book.time.${formData.eventTime}` as any) : '\u2014'}\nCatering: ${formData.cateringType ? t(`book.catering.${formData.cateringType}` as any) : '\u2014'}\nVenue Type: ${formData.venueType ? t(`book.venue.${formData.venueType}` as any) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\nVenue: ${formData.venueName || '\u2014'}, ${formData.city}\nGuests: ${formData.guestCount}\nFood Prefs: ${fp || '\u2014'}\nServices: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `Special Notes: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *Selected Menu (${totalItems} dishes)*\n${menuText}\n\nThank you \ud83d\ude4f`;
+      ? `🙏 *\u092e\u093E\u0901 \u0915\u0948\u091F\u0930\u0930\u094D\u0938 - \u092C\u0941\u0915\u093F\u0902\u0917 \u0905\u0928\u0941\u0930\u094B\u0926*\n\n\ud83d\udccc *\u0938\u0902\u0926\u0930\u094D\u092D:* ${bookingRef}\n\n\ud83d\udc64 *\u0917\u094D\u0930\u093E\u0939\u0915 \u0935\u093F\u0935\u0930\u0923*\n\u0928\u093E\u092E: ${formData.customerName}\n\u092E\u094B\u092C\u093E\u0907\u0932: ${formData.mobile}\n\u0908\u092E\u0947\u0932: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *\u0906\u092F\u094B\u091C\u0928 \u0935\u093F\u0935\u0930\u0923*\n\u0906\u092F\u094B\u091C\u0928: ${eventLabel}\n\u0928\u093E\u092E: ${formData.eventName}\n\u0924\u093E\u0930\u0940\u0916: ${formData.eventDate}\n\u0938\u092E\u092F: ${formData.eventTime ? labelMap[`book.time.${formData.eventTime}`] || formData.eventTime : '\u2014'}\n\u0915\u0948\u091F\u0930\u093F\u0902\u0917: ${formData.cateringType ? labelMap[`book.catering.${formData.cateringType}`] || formData.cateringType : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928 \u092A\u094D\u0930\u0915\u093E\u0930: ${formData.venueType ? (labelMap[`book.venue.${formData.venueType}`] || formData.venueType) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\n\u0938\u094D\u0925\u093E\u0928: ${formData.venueName || '\u2014'}, ${formData.city}\n\u0905\u0924\u093F\u0925\u093F: ${formData.guestCount}\n\u0916\u093E\u0926\u094D\u092F \u092A\u0938\u0902\u0926\u0917\u0940: ${fp || '\u2014'}\n\u0905\u0924\u093F\u0930\u093F\u0915\u094D\u0924 \u0938\u0947\u0935\u093E\u090F\u0901: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `\u0935\u093F\u0936\u0947\u0937 \u0905\u0928\u0941\u0930\u094B\u0927: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *\u091A\u092F\u0928\u093F\u0924 \u092E\u0947\u0928\u0942 (${totalItems} \u0935\u094D\u092F\u0902\u091C\u0928)*\n${menuText}\n\n\u0927\u0928\u094D\u092F\u0935\u093E\u0926 \ud83d\ude4f`
+      : `\ud83d\ude4f *Maa Caterers - Booking Request*\n\n\ud83d\udccc *Reference:* ${bookingRef}\n\n\ud83d\udc64 *Customer Details*\nName: ${formData.customerName}\nMobile: ${formData.mobile}\nEmail: ${formData.email || '\u2014'}\n\n\ud83c\udf8a *Event Details*\nEvent: ${eventLabel}\nName: ${formData.eventName || '\u2014'}\nDate: ${formData.eventDate}\nTime: ${formData.eventTime ? labelMap[`book.time.${formData.eventTime}`] || formData.eventTime : '\u2014'}\nCatering: ${formData.cateringType ? labelMap[`book.catering.${formData.cateringType}`] || formData.cateringType : '\u2014'}\nVenue Type: ${formData.venueType ? (labelMap[`book.venue.${formData.venueType}`] || formData.venueType) + (formData.venueType === 'other' ? ` (${formData.venueTypeOther})` : '') : '\u2014'}\nVenue: ${formData.venueName || '\u2014'}, ${formData.city}\nGuests: ${formData.guestCount}\nFood Prefs: ${fp || '\u2014'}\nServices: ${svcs || '\u2014'}${formData.additionalServices.includes('other') ? ` \u2014 ${formData.additionalServicesOther}` : ''}\n${formData.specialRequirements ? `Special Notes: ${formData.specialRequirements}` : ''}\n\n\ud83c\udf7d\ufe0f *Selected Menu (${totalItems} dishes)*\n${menuText}\n\nThank you \ud83d\ude4f`;
 
     window.open(`https://wa.me/918827947091?text=${encodeURIComponent(message)}`, '_blank');
   };
