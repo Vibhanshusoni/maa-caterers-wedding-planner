@@ -22,9 +22,9 @@ export default function Home() {
         </div>
 
         <div className="container relative z-30 px-4 flex flex-col items-center text-center mt-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/50 bg-black/70 backdrop-blur-sm mb-8">
             <Star className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium tracking-widest text-primary uppercase">{t('hero.badge')}</span>
+            <span className="text-sm font-medium tracking-widest text-white uppercase drop-shadow-sm">{t('hero.badge')}</span>
             <Star className="h-4 w-4 text-primary" />
           </div>
 
