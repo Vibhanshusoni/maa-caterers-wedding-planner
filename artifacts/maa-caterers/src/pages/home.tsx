@@ -32,7 +32,7 @@ export default function Home() {
             {t('hero.title')}
           </h1>
 
-          <p className="text-lg md:text-2xl text-white/90 max-w-3xl mb-12 font-light leading-relaxed">
+          <p className="text-lg md:text-2xl text-white max-w-3xl mb-12 font-light leading-relaxed drop-shadow-md">
             {t('hero.subtitle')}
           </p>
 
@@ -63,7 +63,7 @@ export default function Home() {
                 ))}
               </div>
               <span className="text-sm font-bold text-white">4.9</span>
-              <span className="text-xs text-white/70">Google Rating</span>
+              <span className="text-xs text-white drop-shadow-sm">Google Rating</span>
             </a>
             <a
               href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
@@ -72,22 +72,22 @@ export default function Home() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
             >
               <MapPin className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs text-white/70">Jabalpur, MP</span>
+              <span className="text-xs text-white drop-shadow-sm">Jabalpur, MP</span>
             </a>
           </div>
 
           <div className="flex items-center gap-6 mt-12">
-            <a href="tel:+918120327181" className="flex items-center gap-2 text-white/70 hover:text-primary transition-colors">
-              <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
+            <a href="tel:+918120327181" className="flex items-center gap-2 text-white hover:text-primary transition-colors drop-shadow-md">
+              <div className="h-10 w-10 rounded-full border border-primary/50 bg-black/40 flex items-center justify-center">
                 <Phone className="h-4 w-4" />
               </div>
-              <span className="text-sm tracking-wider uppercase font-medium">{t('hero.cta.call')}</span>
+              <span className="text-sm tracking-wider uppercase font-medium drop-shadow-sm">{t('hero.cta.call')}</span>
             </a>
-            <a href="https://wa.me/918827947091" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-white/70 hover:text-primary transition-colors">
-              <div className="h-10 w-10 rounded-full border border-primary/30 flex items-center justify-center">
+            <a href="https://wa.me/918827947091" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-white hover:text-primary transition-colors drop-shadow-md">
+              <div className="h-10 w-10 rounded-full border border-primary/50 bg-black/40 flex items-center justify-center">
                 <MessageCircle className="h-4 w-4" />
               </div>
-              <span className="text-sm tracking-wider uppercase font-medium">{t('hero.cta.whatsapp')}</span>
+              <span className="text-sm tracking-wider uppercase font-medium drop-shadow-sm">{t('hero.cta.whatsapp')}</span>
             </a>
           </div>
         </div>
