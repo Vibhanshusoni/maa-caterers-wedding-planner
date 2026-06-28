@@ -45,35 +45,35 @@
 }
 
 :root {
-  --background: 43 30% 97%; /* warm off-white */
-  --foreground: 0 0% 8%;
+  --background: 40 25% 96%; /* warm cream */
+  --foreground: 30 15% 12%;
 
-  --card: 43 20% 100%;
-  --card-foreground: 0 0% 8%;
-  --card-border: 43 65% 40% / 0.35;
+  --card: 0 0% 100%;
+  --card-foreground: 30 15% 12%;
+  --card-border: 40 60% 45% / 0.4;
 
-  --popover: 43 20% 100%;
-  --popover-foreground: 0 0% 8%;
-  --popover-border: 43 65% 40% / 0.35;
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 15% 12%;
+  --popover-border: 40 60% 45% / 0.4;
 
-  --primary: 43 65% 48%; /* slightly darker gold for better contrast */
+  --primary: 43 70% 42%; /* deeper gold for contrast */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 43 30% 94%;
-  --secondary-foreground: 0 0% 8%;
+  --secondary: 40 30% 92%;
+  --secondary-foreground: 30 15% 12%;
 
-  --muted: 43 20% 92%;
-  --muted-foreground: 0 0% 32%; /* darker for visibility */
+  --muted: 40 20% 88%;
+  --muted-foreground: 30 10% 35%;
 
-  --accent: 43 65% 48% / 0.12;
-  --accent-foreground: 43 65% 40%;
+  --accent: 43 70% 42% / 0.12;
+  --accent-foreground: 43 70% 42%;
 
-  --destructive: 0 84% 50%;
+  --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 43 30% 65% / 0.45; /* more visible borders */
-  --input: 43 20% 88%;
-  --ring: 43 65% 48%;
+  --border: 40 30% 72% / 0.6;
+  --input: 40 20% 85%;
+  --ring: 43 70% 42%;
 
   --app-font-sans: 'Plus Jakarta Sans', sans-serif;
   --app-font-serif: 'Playfair Display', serif;

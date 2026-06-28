@@ -110,22 +110,9 @@ const venueTypes = [
 ];
 
 const foodPrefList = [
-  { value: 'north', key: 'book.food.north' },
-  { value: 'south', key: 'book.food.south' },
-  { value: 'chinese', key: 'book.food.chinese' },
-  { value: 'italian', key: 'book.food.italian' },
-  { value: 'continental', key: 'book.food.continental' },
-  { value: 'punjabi', key: 'book.food.punjabi' },
-  { value: 'gujarati', key: 'book.food.gujarati' },
-  { value: 'rajasthani', key: 'book.food.rajasthani' },
-  { value: 'maharashtrian', key: 'book.food.maharashtrian' },
-  { value: 'bengali', key: 'book.food.bengali' },
-  { value: 'street', key: 'book.food.street' },
-  { value: 'fast', key: 'book.food.fast' },
-  { value: 'desserts', key: 'book.food.desserts' },
-  { value: 'live', key: 'book.food.live' },
-  { value: 'traditional', key: 'book.food.traditional' },
-  { value: 'custom', key: 'book.food.custom' },
+  { value: 'veg', key: 'book.food.veg' },
+  { value: 'jain', key: 'book.food.jain' },
+  { value: 'satvik', key: 'book.food.satvik' },
 ];
 
 const svcList = [
@@ -148,9 +135,6 @@ const svcList = [
   { value: 'waterCamper', key: 'book.svc.waterCamper' },
   { value: 'roWater', key: 'book.svc.roWater' },
   { value: 'coolers', key: 'book.svc.coolers' },
-  { value: 'airCoolers', key: 'book.svc.airCoolers' },
-  { value: 'ac', key: 'book.svc.ac' },
-  { value: 'heaters', key: 'book.svc.heaters' },
   { value: 'tables', key: 'book.svc.tables' },
   { value: 'chairs', key: 'book.svc.chairs' },
   { value: 'sofa', key: 'book.svc.sofa' },
@@ -304,7 +288,7 @@ export default function Book() {
   const validateStep2 = () => {
     const e: Record<string, string> = {};
     if (!formData.functionType) e.functionType = t('book.functionType');
-    if (!formData.eventName.trim()) e.eventName = t('book.eventName');
+    if (formData.functionType === 'Other' && !formData.eventName.trim()) e.eventName = t('book.eventName');
     if (!isFutureDate(formData.eventDate)) e.eventDate = t('book.dateErr');
     if (!validateGuestCount(formData.guestCount)) e.guestCount = t('book.guestErr');
     if (!validatePincode(formData.pincode)) e.pincode = t('book.pincodeErr');
@@ -647,11 +631,13 @@ export default function Book() {
                 </Select>
                 {errorText('functionType')}
               </div>
-              <div className="space-y-2">
-                <Label>{t('book.eventName')}</Label>
-                <Input name="eventName" value={formData.eventName} onChange={handleInputChange} placeholder={t('book.eventNamePh')} />
-                {errorText('eventName')}
-              </div>
+              {formData.functionType === 'Other' && (
+                <div className="space-y-2">
+                  <Label>{t('book.eventName')}</Label>
+                  <Input name="eventName" value={formData.eventName} onChange={handleInputChange} placeholder={t('book.eventNamePh')} />
+                  {errorText('eventName')}
+                </div>
+              )}
               <div className="space-y-2">
                 <Label>{t('book.eventDate')}</Label>
                 <Input name="eventDate" type="date" min={todayISO()} value={formData.eventDate} onChange={handleInputChange} />

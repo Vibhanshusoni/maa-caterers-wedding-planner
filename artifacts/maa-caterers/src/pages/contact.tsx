@@ -63,7 +63,7 @@ export default function Contact() {
           </div>
           <div className="aspect-video w-full rounded-xl overflow-hidden border border-border">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.0!2d79.925!3d23.175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2zMjPCsDEwJzAwLjAiTiA3OcKwNTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&q=Amkhera+Kudwari+Khermai+Mandir+Jabalpur"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.0!2d79.925!3d23.175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2zMjPCsDEwJzAwLjAiTiA3OcKwNTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&q=Maa+Caterers+Amkhera+Kudwari+Khermai+Mandir+Ward+74+Jabalpur+482004"
               width="100%"
               height="100%"
               style={{ border: 0 }}
