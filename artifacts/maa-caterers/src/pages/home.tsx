@@ -43,7 +43,7 @@ export default function Home() {
               </Button>
             </Link>
             <Link href="/menu">
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-serif tracking-widest uppercase border-primary/50 text-primary hover:bg-primary/10">
+              <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-serif tracking-widest uppercase border-2 border-primary text-white bg-black/40 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
                 {t('hero.cta.menu')}
               </Button>
             </Link>

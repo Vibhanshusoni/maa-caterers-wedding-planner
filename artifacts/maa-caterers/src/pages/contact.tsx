@@ -63,7 +63,7 @@ export default function Contact() {
           </div>
           <div className="aspect-video w-full rounded-xl overflow-hidden border border-border">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3662.0!2d79.932583!3d23.217315!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981a0e0e0e0e0e0%3A0x0!2sMaa+Caterers+Amkhera+Kudwari+Khermai+Mandir+Ward+74+Jabalpur+482004!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=Maa+Caterers+and+Wedding+Planner+Amkhera+Kudwari+Khermai+Mandir+Ward+74+Jabalpur+482004&hl=hi&t=m&z=18&ie=UTF8&iwloc=B&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -71,17 +71,6 @@ export default function Contact() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
-          <div className="rounded-lg border border-border bg-card p-4 space-y-2">
-            <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-primary shrink-0" />
-              Exact Coordinates
-            </h4>
-            <div className="text-xs text-muted-foreground space-y-1">
-              <p className="font-mono text-foreground">23°13'02.3"N 79°55'57.3"E</p>
-              <p className="font-mono text-foreground">23.217315, 79.932583</p>
-              <p className="font-mono text-foreground">6W8M+W2G Jabalpur, Madhya Pradesh</p>
-            </div>
           </div>
           <a
             href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
