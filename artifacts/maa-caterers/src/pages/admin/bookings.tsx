@@ -14,6 +14,12 @@ import {
 import { Loader2, Search, Eye, Phone, Mail, MapPin, Calendar, Users, UtensilsCrossed } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
+function countMenuDishes(menu: unknown) {
+  if (!menu || typeof menu !== 'object') return 0;
+  return Object.values(menu as Record<string, unknown>)
+    .reduce<number>((count: number, items: unknown) => count + (Array.isArray(items) ? items.length : 0), 0);
+}
+
 export default function ManageBookings() {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [page, setPage] = useState(1);
@@ -202,6 +208,23 @@ export default function ManageBookings() {
                 </div>
 
                 {/* Event Section */}
+                {selectedBooking.events && selectedBooking.events.length > 1 && (
+                  <div className="bg-muted/30 rounded-lg p-4">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-3">All Events ({selectedBooking.events.length})</h3>
+                    <div className="space-y-3">
+                      {selectedBooking.events.map((event: any, index: number) => (
+                        <div key={index} className="border border-primary/20 rounded-md p-3">
+                          <p className="font-semibold">{index + 1}. {event.functionType}</p>
+                          <p className="text-sm text-muted-foreground">{event.eventDate} · {event.guestCount} guests · {event.venueAddress || event.venueName || event.city || 'Venue not specified'}</p>
+                          <p className="text-xs text-muted-foreground mt-1">{countMenuDishes(event.selectedMenu)} dishes selected</p>
+                          {event.selectedMenu && (Object.entries(event.selectedMenu) as [string, unknown][]) .map(([category, dishes]) => (
+                            <p key={category} className="text-xs mt-2"><span className="font-semibold">{category}:</span> {(dishes as string[]).join(', ')}</p>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div className="bg-muted/30 rounded-lg p-4">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-primary mb-3">Event Details</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">

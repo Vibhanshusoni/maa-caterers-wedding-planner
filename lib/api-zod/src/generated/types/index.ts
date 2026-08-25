@@ -10,6 +10,8 @@ export * from './adminLoginInput';
 export * from './adminProfile';
 export * from './adminSession';
 export * from './booking';
+export * from './bookingEvent';
+export * from './bookingEventSelectedMenu';
 export * from './bookingInput';
 export * from './bookingInputSelectedMenu';
 export * from './bookingListResponse';

@@ -25,6 +25,7 @@ export const bookingsTable = pgTable("bookings", {
   guestCount: integer("guest_count").notNull(),
   budgetRange: text("budget_range"),
   selectedMenu: jsonb("selected_menu").$type<Record<string, string[]>>().default({}),
+  events: jsonb("events").$type<Array<Record<string, unknown>>>().default([]),
   additionalServices: jsonb("additional_services").$type<string[]>().default([]),
   additionalServicesOther: text("additional_services_other"),
   decorationRequirements: text("decoration_requirements"),

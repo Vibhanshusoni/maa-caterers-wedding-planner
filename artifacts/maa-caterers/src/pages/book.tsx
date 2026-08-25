@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { useCart } from '@/contexts/CartContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCreateBooking, useListMenuCategories } from '@workspace/api-client-react';
+import type { MenuItem } from '@workspace/api-client-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -193,8 +194,31 @@ function isFutureDate(d: string) {
   return sel >= today;
 }
 
+type EventDraft = {
+  functionType: string; eventName: string; eventDate: string; eventTime: string;
+  cateringType: string; venueType: string; venueTypeOther: string; venueName: string;
+  venueAddress: string; pincode: string; city: string; guestCount: string;
+  budgetRange: string; foodPreferences: string[]; additionalServices: string[];
+  additionalServicesOther: string; specialRequirements: string; additionalNotes: string;
+  selectedItems: Record<number, MenuItem[]>;
+};
+
+const emptyEvent = (saved?: Partial<EventDraft>): EventDraft => ({
+  functionType: saved?.functionType ?? '', eventName: saved?.eventName ?? '',
+  eventDate: saved?.eventDate ?? '', eventTime: saved?.eventTime ?? '',
+  cateringType: saved?.cateringType ?? '', venueType: saved?.venueType ?? '',
+  venueTypeOther: saved?.venueTypeOther ?? '', venueName: saved?.venueName ?? '',
+  venueAddress: saved?.venueAddress ?? '', pincode: saved?.pincode ?? '',
+  city: saved?.city ?? 'Jabalpur', guestCount: saved?.guestCount ?? '',
+  budgetRange: saved?.budgetRange ?? '', foodPreferences: saved?.foodPreferences ?? [],
+  additionalServices: saved?.additionalServices ?? [],
+  additionalServicesOther: saved?.additionalServicesOther ?? '',
+  specialRequirements: saved?.specialRequirements ?? '',
+  additionalNotes: saved?.additionalNotes ?? '', selectedItems: saved?.selectedItems ?? {},
+});
+
 export default function Book() {
-  const { selectedItems, totalItems } = useCart();
+  const { selectedItems, totalItems, clearCart, replaceCart } = useCart();
   const { t, language } = useLanguage();
   const lang = language as 'en' | 'hi';
   const [, setLocation] = useLocation();
@@ -216,6 +240,7 @@ export default function Book() {
   const [step, setStep] = useState<number>(savedState?.step ?? 1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [waSameAsMobile, setWaSameAsMobile] = useState<boolean>(savedState?.waSameAsMobile ?? true);
+  const [savedEvents, setSavedEvents] = useState<EventDraft[]>(savedState?.savedEvents ?? []);
 
   const [formData, setFormData] = useState({
     customerName: savedState?.formData?.customerName ?? '',
@@ -246,9 +271,12 @@ export default function Book() {
   const [bookingRef, setBookingRef] = useState('');
   const [pdfLoading, setPdfLoading] = useState<'en' | 'hi' | null>(null);
 
+  const currentEvent = (): EventDraft => ({ ...formData, selectedItems });
+  const allEvents = () => [...savedEvents, currentEvent()];
+
   useEffect(() => {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData, waSameAsMobile }));
-  }, [step, formData, waSameAsMobile]);
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData, waSameAsMobile, savedEvents }));
+  }, [step, formData, waSameAsMobile, savedEvents, selectedItems]);
 
   useEffect(() => {
     if (waSameAsMobile) {
@@ -308,6 +336,21 @@ export default function Book() {
     else if (step === 3 && validateStep3()) setStep(4);
   };
 
+  const saveEventAndAddAnother = () => {
+    if (!validateStep3()) return;
+    setSavedEvents(prev => [...prev, currentEvent()]);
+    setFormData(prev => ({
+      ...prev, functionType: '', eventName: '', eventDate: '', eventTime: '',
+      cateringType: '', venueType: '', venueTypeOther: '', venueName: '',
+      venueAddress: '', pincode: '', guestCount: '', budgetRange: '',
+      foodPreferences: [], additionalServices: [], additionalServicesOther: '',
+      specialRequirements: '', additionalNotes: '',
+    }));
+    clearCart();
+    setErrors({});
+    setStep(2);
+  };
+
   // ── Submit ──────────────────────────────────────────────────────────────
   const handleSubmit = async () => {
     try {
@@ -315,10 +358,19 @@ export default function Book() {
       Object.entries(selectedItems).forEach(([catId, items]) => {
         formattedMenu[catId] = (items as any[]).map((i: any) => i.nameEn);
       });
+      const events = allEvents().map(event => {
+        const menu: Record<string, string[]> = {};
+        Object.entries(event.selectedItems).forEach(([catId, items]) => {
+          menu[catId] = items.map(item => item.nameEn);
+        });
+        const { selectedItems: _selectedItems, ...details } = event;
+        return { ...details, guestCount: parseInt(event.guestCount, 10), selectedMenu: menu };
+      });
       const payload = {
         ...formData,
         guestCount: parseInt(formData.guestCount, 10),
         selectedMenu: formattedMenu,
+        events,
       };
       const result = await createBooking.mutateAsync({ data: payload });
       setBookingRef(result.refNumber);
@@ -329,8 +381,8 @@ export default function Book() {
     }
   };
 
-  const buildMenuLines = (pdfLang: 'en' | 'hi') =>
-    Object.entries(selectedItems)
+  const buildMenuLines = (pdfLang: 'en' | 'hi', draft?: EventDraft) =>
+    Object.entries(draft?.selectedItems ?? selectedItems)
       .filter(([, items]) => items.length > 0)
       .map(([catId, items]) => {
         const cat = catMap[Number(catId)];
@@ -404,6 +456,85 @@ export default function Book() {
 
   // ── English PDF ──────────────────────────────────────────────────────────────────────────
   const generateEnglishPDF = () => {
+    const doc = new jsPDF();
+    const events = allEvents();
+    doc.setFillColor(11, 11, 11);
+    doc.rect(0, 0, 210, 45, 'F');
+    doc.setTextColor(212, 175, 55);
+    doc.setFontSize(20);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Maa Caterers & Wedding Planner', 105, 18, { align: 'center' });
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(200, 200, 200);
+    doc.text('Jabalpur, Madhya Pradesh | +91 8120327181 | +91 8827947091', 105, 27, { align: 'center' });
+    doc.text(`Booking Reference: ${bookingRef}`, 105, 35, { align: 'center' });
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(13);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Customer Details', 15, 58);
+    doc.line(15, 61, 195, 61);
+    doc.setFontSize(10);
+    const customerDetails = [['Name', formData.customerName], ['Mobile', formData.mobile], ['Email', formData.email || '—'], ['WhatsApp', formData.whatsapp || formData.mobile]];
+    customerDetails.forEach(([label, value], i) => {
+      const x = i % 2 === 0 ? 15 : 110;
+      const y = 70 + Math.floor(i / 2) * 8;
+      doc.setFont('helvetica', 'bold'); doc.text(`${label}:`, x, y);
+      doc.setFont('helvetica', 'normal'); doc.text(value, x + 22, y);
+    });
+    events.forEach((event, index) => {
+      if (index > 0) doc.addPage();
+      let y = index === 0 ? 95 : 25;
+      const eventLabel = eventTypes.find(e => e.value === event.functionType)?.en || event.functionType;
+      doc.setFontSize(15); doc.setFont('helvetica', 'bold');
+      doc.text(`Event ${index + 1}: ${eventLabel}`, 15, y);
+      doc.line(15, y + 3, 195, y + 3);
+      y += 12;
+      const details: [string, string][] = [
+        ['Event Name', event.eventName || '—'], ['Event Date', event.eventDate],
+        ['Event Time', event.eventTime ? enLabels[`book.time.${event.eventTime}`] || event.eventTime : '—'],
+        ['Catering Type', event.cateringType ? enLabels[`book.catering.${event.cateringType}`] || event.cateringType : '—'],
+        ['Venue Type', event.venueType ? (enLabels[`book.venue.${event.venueType}`] || event.venueType) + (event.venueType === 'other' ? ` (${event.venueTypeOther})` : '') : '—'],
+        ['Venue', event.venueName || '—'], ['Address', event.venueAddress || '—'],
+        ['City', event.city], ['Pincode', event.pincode || '—'], ['Guests', event.guestCount],
+        ['Budget', event.budgetRange || '—'],
+        ['Food Preferences', event.foodPreferences.length ? event.foodPreferences.map(v => enLabels[`book.food.${v}`] || v).join(', ') : '—'],
+        ['Additional Services', event.additionalServices.length ? event.additionalServices.map(v => enLabels[`book.svc.${v}`] || v).join(', ') : '—'],
+        ['Special Notes', event.specialRequirements || '—'], ['Additional Notes', event.additionalNotes || '—'],
+      ];
+      doc.setFontSize(10);
+      details.forEach(([label, value]) => {
+        const lines = doc.splitTextToSize(value, 145);
+        if (y + lines.length * 5 > 270) { doc.addPage(); y = 20; }
+        doc.setFont('helvetica', 'bold'); doc.text(`${label}:`, 15, y);
+        doc.setFont('helvetica', 'normal'); doc.text(lines, 50, y);
+        y += Math.max(lines.length * 5, 7);
+      });
+      const menuLines = buildMenuLines('en', event);
+      if (y > 235) { doc.addPage(); y = 20; }
+      doc.setFontSize(13); doc.setFont('helvetica', 'bold'); doc.text('Selected Menu', 15, y); doc.line(15, y + 3, 195, y + 3);
+      autoTable(doc, {
+        startY: y + 6,
+        head: [['Category', 'Selected Dishes']],
+        body: menuLines.length ? menuLines.map(({ catName, itemNames }) => [catName, itemNames.join('\n')]) : [['—', 'No dishes selected']],
+        headStyles: { fillColor: [11, 11, 11], textColor: [212, 175, 55], fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [248, 248, 248] },
+        styles: { fontSize: 9, cellPadding: 4 },
+        columnStyles: { 0: { cellWidth: 55, fontStyle: 'bold' }, 1: { cellWidth: 130 } },
+      });
+    });
+    const pageCount = (doc as any).internal.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      const pageH = doc.internal.pageSize.getHeight();
+      doc.setFillColor(11, 11, 11); doc.rect(0, pageH - 12, 210, 12, 'F');
+      doc.setTextColor(212, 175, 55); doc.setFontSize(8);
+      doc.text('© Maa Caterers & Wedding Planner | Jabalpur', 105, pageH - 4, { align: 'center' });
+    }
+    doc.save(`Maa_Caterers_Booking_${bookingRef}_EN.pdf`);
+  };
+
+  const generateLegacyEnglishPDF = () => {
     const doc = new jsPDF();
     doc.setFillColor(11, 11, 11);
     doc.rect(0, 0, 210, 45, 'F');
@@ -507,20 +638,28 @@ export default function Book() {
 
   // ── Hindi PDF (print-ready HTML tab) ───────────────────────────────────────────────────────────
   const generateHindiPDF = () => {
-    const menuLines = buildMenuLines('hi');
-    const eventLabel = eventTypes.find(e => e.value === formData.functionType)?.hi || formData.functionType;
-
-    const menuHTML = menuLines.length > 0
-      ? menuLines.map(({ catName, itemNames }) => `
-          <div class="menu-cat">
-            <div class="cat-name">📋 ${esc(catName)}</div>
-            <ul>${itemNames.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
-          </div>`).join('')
-      : '<p class="empty">कोई व्यंजन नहीं चुना गया।</p>';
-
-    const fpLabels = formData.foodPreferences.map((v: string) => hiLabels[`book.food.${v}`] || v).join(', ') || '—';
-    const svcLabels = formData.additionalServices.map((v: string) => hiLabels[`book.svc.${v}`] || v).join(', ') || '—';
-    const venueLabel = formData.venueType ? (hiLabels[`book.venue.${formData.venueType}`] || formData.venueType) : '—';
+    const events = allEvents();
+    const eventSections = events.map((event, index) => {
+      const menuLines = buildMenuLines('hi', event);
+      const eventLabel = eventTypes.find(e => e.value === event.functionType)?.hi || event.functionType;
+      const fpLabels = event.foodPreferences.map(v => hiLabels[`book.food.${v}`] || v).join(', ') || '—';
+      const svcLabels = event.additionalServices.map(v => hiLabels[`book.svc.${v}`] || v).join(', ') || '—';
+      const venueLabel = event.venueType ? (hiLabels[`book.venue.${event.venueType}`] || event.venueType) : '—';
+      const menuHTML = menuLines.length
+        ? menuLines.map(({ catName, itemNames }) => `<div class="menu-cat"><div class="cat-name">${esc(catName)}</div><ul>${itemNames.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')
+        : '<p class="empty">कोई व्यंजन नहीं चुना गया।</p>';
+      return `<div class="section event"><div class="section-title">आयोजन ${index + 1}: ${esc(eventLabel)}</div>
+        <table>
+          <tr><td class="lbl">आयोजन का नाम:</td><td>${esc(event.eventName || '—')}</td><td class="lbl">तिथि:</td><td>${esc(event.eventDate)}</td></tr>
+          <tr><td class="lbl">समय:</td><td>${esc(event.eventTime ? hiLabels['book.time.' + event.eventTime] || event.eventTime : '—')}</td><td class="lbl">कैटरिंग:</td><td>${esc(event.cateringType ? hiLabels['book.catering.' + event.cateringType] || event.cateringType : '—')}</td></tr>
+          <tr><td class="lbl">स्थान प्रकार:</td><td>${esc(venueLabel)}${event.venueType === 'other' ? ` (${esc(event.venueTypeOther)})` : ''}</td><td class="lbl">स्थान का नाम:</td><td>${esc(event.venueName || '—')}</td></tr>
+          <tr><td class="lbl">पता:</td><td>${esc(event.venueAddress || '—')}</td><td class="lbl">शहर:</td><td>${esc(event.city)}</td></tr>
+          <tr><td class="lbl">पिनकोड:</td><td>${esc(event.pincode || '—')}</td><td class="lbl">अतिथि:</td><td>${esc(event.guestCount)}</td></tr>
+          <tr><td class="lbl">बजट:</td><td>${esc(event.budgetRange || '—')}</td><td class="lbl">खाद्य पसंदगी:</td><td>${esc(fpLabels)}</td></tr>
+          <tr><td class="lbl">अतिरिक्त सेवाएँ:</td><td>${esc(svcLabels)}</td><td class="lbl">विशेष अनुरोध:</td><td>${esc(event.specialRequirements || '—')}</td></tr>
+          <tr><td class="lbl">अतिरिक्त टिप्पणी:</td><td colspan="3">${esc(event.additionalNotes || '—')}</td></tr>
+        </table><div class="section-title menu-title">चयनित मेनू</div>${menuHTML}</div>`;
+    }).join('');
 
     const html = `<!DOCTYPE html>
 <html lang="hi">
@@ -570,24 +709,7 @@ export default function Book() {
     </table>
   </div>
 
-  <div class="section">
-    <div class="section-title">आयोजन विवरण</div>
-    <table>
-      <tr><td class="lbl">आयोजन प्रकार:</td><td>${esc(eventLabel)}</td><td class="lbl">आयोजन का नाम:</td><td>${esc(formData.eventName || '—')}</td></tr>
-      <tr><td class="lbl">तिथि:</td><td>${esc(formData.eventDate)}</td><td class="lbl">समय:</td><td>${esc(formData.eventTime ? hiLabels[`book.time.${formData.eventTime}`] || formData.eventTime : '—')}</td></tr>
-      <tr><td class="lbl">कैटरिंग:</td><td>${esc(formData.cateringType ? hiLabels[`book.catering.${formData.cateringType}`] || formData.cateringType : '—')}</td><td class="lbl">स्थान प्रकार:</td><td>${esc(venueLabel)}${formData.venueType === 'other' ? ` (${esc(formData.venueTypeOther)})` : ''}</td></tr>
-      <tr><td class="lbl">स्थान का नाम:</td><td>${esc(formData.venueName || '—')}</td><td class="lbl">पता:</td><td>${esc(formData.venueAddress || '—')}</td></tr>
-      <tr><td class="lbl">शहर:</td><td>${esc(formData.city)}</td><td class="lbl">पिनकोड:</td><td>${esc(formData.pincode || '—')}</td></tr>
-      <tr><td class="lbl">अतिथि:</td><td>${esc(formData.guestCount.toString())}</td><td class="lbl">बजट:</td><td>${esc(formData.budgetRange || '—')}</td></tr>
-      <tr><td class="lbl">खाद्य पसंदगी:</td><td>${esc(fpLabels)}</td><td class="lbl">अतिरिक्त सेवाएँ:</td><td>${esc(svcLabels)}${formData.additionalServices.includes('other') ? ` — ${esc(formData.additionalServicesOther)}` : ''}</td></tr>
-      <tr><td class="lbl">विशेष अनुरोध:</td><td>${esc(formData.specialRequirements || '—')}</td><td class="lbl">अतिरिक्त टिप्पणी:</td><td>${esc(formData.additionalNotes || '—')}</td></tr>
-    </table>
-  </div>
-
-  <div class="section">
-    <div class="section-title">चयनित मेनू &nbsp;(कुल ${totalItems} व्यंजन)</div>
-    ${menuHTML}
-  </div>
+   ${eventSections}
 
   <div class="footer">
     &copy; माँ कैटरर्स एंड वेडिंग प्लानर &nbsp;|&nbsp; जबलपुर, मध्य प्रदेश
@@ -838,6 +960,7 @@ export default function Book() {
               {errorText('menu')}
               <div className="flex justify-center gap-4 mt-6">
                 <Button variant="outline" onClick={() => setLocation('/menu')}>{t('book.editMenu')}</Button>
+                <Button variant="outline" onClick={saveEventAndAddAnother}>{t('book.addAnotherEvent')}</Button>
               </div>
             </div>
             <div className="flex justify-between pt-4">
@@ -852,6 +975,18 @@ export default function Book() {
           <div className="space-y-6">
             <h2 className="text-2xl font-serif text-primary">{t('book.step4')}</h2>
             <div className="bg-muted/40 p-6 rounded-lg border border-border space-y-4 text-sm">
+              {savedEvents.length > 0 && (
+                <div className="space-y-3 border-b border-border pb-4">
+                  <p className="font-semibold text-primary">{t('book.eventsAdded')} ({savedEvents.length})</p>
+                  {savedEvents.map((event, index) => (
+                    <div key={`${event.eventDate}-${index}`} className="rounded-md border border-primary/20 p-3">
+                      <p className="font-semibold">{index + 1}. {eventTypes.find(e => e.value === event.functionType)?.[lang] || event.functionType}</p>
+                      <p className="text-muted-foreground">{event.eventDate} · {event.guestCount} {t('book.guestsLabel')} · {Object.values(event.selectedItems).reduce((n, items) => n + items.length, 0)} {t('book.dishesLabel')}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="font-semibold text-primary">{savedEvents.length + 1}. {t('book.currentEvent')}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div><span className="text-muted-foreground">{t('book.nameLabel')}:</span> {formData.customerName}</div>
                 <div><span className="text-muted-foreground">{t('book.mobile')}:</span> {formData.mobile}</div>
@@ -884,6 +1019,9 @@ export default function Book() {
                 {formData.additionalNotes && (
                   <div className="md:col-span-2"><span className="text-muted-foreground">{t('book.additionalNotes')}:</span> {formData.additionalNotes}</div>
                 )}
+              </div>
+              <div className="border-t border-border pt-4 flex justify-center">
+                <Button variant="outline" onClick={saveEventAndAddAnother}>{t('book.addAnotherEvent')}</Button>
               </div>
             </div>
             <div className="flex justify-between pt-4">

@@ -93,6 +93,7 @@ router.post("/bookings", async (req, res) => {
       guestCount: data.guestCount,
       budgetRange: data.budgetRange,
       selectedMenu: (data.selectedMenu as Record<string, string[]>) || {},
+      events: data.events ?? [],
       additionalServices: data.additionalServices ?? [],
       additionalServicesOther: data.additionalServicesOther,
       decorationRequirements: data.decorationRequirements,

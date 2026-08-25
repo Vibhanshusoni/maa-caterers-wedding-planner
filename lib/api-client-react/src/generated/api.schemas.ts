@@ -24,6 +24,30 @@ export const BookingStatus = {
   rejected: 'rejected',
 } as const;
 
+export type BookingEventSelectedMenu = {[key: string]: string[]};
+
+export interface BookingEvent {
+  functionType: string;
+  eventName?: string;
+  eventTime?: string;
+  cateringType?: string;
+  foodPreferences?: string[];
+  eventDate: string;
+  venueType?: string;
+  venueTypeOther?: string;
+  venueName?: string;
+  venueAddress?: string;
+  pincode?: string;
+  city?: string;
+  guestCount: number;
+  budgetRange?: string;
+  selectedMenu?: BookingEventSelectedMenu;
+  additionalServices?: string[];
+  additionalServicesOther?: string;
+  specialRequirements?: string;
+  additionalNotes?: string;
+}
+
 export interface Booking {
   id: number;
   refNumber: string;
@@ -62,6 +86,8 @@ export interface Booking {
   budgetRange?: string | null;
   /** JSON object mapping category name to list of dish names */
   selectedMenu?: BookingSelectedMenu;
+  /** All events included in this booking, each with its own details and menu */
+  events?: BookingEvent[];
   /** @nullable */
   additionalServices?: string[] | null;
   /** @nullable */
@@ -103,6 +129,7 @@ export interface BookingInput {
   guestCount: number;
   budgetRange?: string;
   selectedMenu?: BookingInputSelectedMenu;
+  events?: BookingEvent[];
   additionalServices?: string[];
   additionalServicesOther?: string;
   decorationRequirements?: string;

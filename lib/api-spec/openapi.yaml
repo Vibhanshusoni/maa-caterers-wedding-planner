@@ -521,6 +521,11 @@ components:
             type: array
             items:
               type: string
+        events:
+          type: array
+          description: All events included in this booking, each with its own details and menu
+          items:
+            $ref: "#/components/schemas/BookingEvent"
         additionalServices:
           type: ["array", "null"]
           items:
@@ -598,6 +603,10 @@ components:
             type: array
             items:
               type: string
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/BookingEvent"
         additionalServices:
           type: array
           items:
@@ -613,6 +622,60 @@ components:
         additionalNotes:
           type: string
         preferredContactTime:
+          type: string
+
+    BookingEvent:
+      type: object
+      required:
+        - functionType
+        - eventDate
+        - guestCount
+      properties:
+        functionType:
+          type: string
+        eventName:
+          type: string
+        eventTime:
+          type: string
+        cateringType:
+          type: string
+        foodPreferences:
+          type: array
+          items:
+            type: string
+        eventDate:
+          type: string
+        venueType:
+          type: string
+        venueTypeOther:
+          type: string
+        venueName:
+          type: string
+        venueAddress:
+          type: string
+        pincode:
+          type: string
+        city:
+          type: string
+        guestCount:
+          type: integer
+        budgetRange:
+          type: string
+        selectedMenu:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        additionalServices:
+          type: array
+          items:
+            type: string
+        additionalServicesOther:
+          type: string
+        specialRequirements:
+          type: string
+        additionalNotes:
           type: string
 
     BookingUpdate:

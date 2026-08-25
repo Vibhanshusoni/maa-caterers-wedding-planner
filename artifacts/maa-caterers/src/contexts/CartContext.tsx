@@ -6,6 +6,7 @@ interface CartContextType {
   addItem: (categoryId: number, item: MenuItem) => void;
   removeItem: (categoryId: number, itemId: number) => void;
   clearCart: () => void;
+  replaceCart: (items: Record<number, MenuItem[]>) => void;
   totalItems: number;
   selectedCategories: number[];
 }
@@ -45,6 +46,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSelectedItems({});
   };
 
+  const replaceCart = (items: Record<number, MenuItem[]>) => {
+    setSelectedItems(items);
+  };
+
   const totalItems = useMemo(() => {
     return Object.values(selectedItems).reduce((sum, items) => sum + items.length, 0);
   }, [selectedItems]);
@@ -58,7 +63,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       selectedItems, 
       addItem, 
       removeItem, 
-      clearCart, 
+    clearCart,
+    replaceCart,
       totalItems, 
       selectedCategories 
     }}>

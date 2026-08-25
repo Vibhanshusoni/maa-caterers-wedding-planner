@@ -5,6 +5,7 @@
  * Maa Caterers & Wedding Planner API
  * OpenAPI spec version: 0.1.0
  */
+import type { BookingEvent } from './bookingEvent';
 import type { BookingSelectedMenu } from './bookingSelectedMenu';
 import type { BookingStatus } from './bookingStatus';
 
@@ -46,6 +47,8 @@ export interface Booking {
   budgetRange?: string | null;
   /** JSON object mapping category name to list of dish names */
   selectedMenu?: BookingSelectedMenu;
+  /** All events included in this booking, each with its own details and menu */
+  events?: BookingEvent[];
   /** @nullable */
   additionalServices?: string[] | null;
   /** @nullable */
