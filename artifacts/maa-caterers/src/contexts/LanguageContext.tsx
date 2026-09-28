@@ -46,6 +46,10 @@ const translations: Record<Language, Record<string, string>> = {
     'home.service.wedding': 'Wedding Catering',
     'home.service.corporate': 'Corporate Events',
     'home.service.birthday': 'Birthday Parties',
+    'home.reviews.eyebrow': 'Real customer feedback',
+    'home.reviews.title': 'What our guests say',
+    'home.reviews.subtitle': 'Recent excerpts from the Maa Caterers & Wedding Planner Google Business Profile.',
+    'home.reviews.viewAll': 'View all on Google',
 
     // ── Services ─────────────────────────────────────────────────────────────
     'services.title': 'Our Services',
@@ -335,6 +339,10 @@ const translations: Record<Language, Record<string, string>> = {
     'home.service.wedding': 'विवाह कैटरिंग',
     'home.service.corporate': 'कॉर्पोरेट इवेंट',
     'home.service.birthday': 'जन्मदिन पार्टी',
+    'home.reviews.eyebrow': 'वास्तविक ग्राहक प्रतिक्रियाएं',
+    'home.reviews.title': 'हमारे मेहमान क्या कहते हैं',
+    'home.reviews.subtitle': 'माँ कैटरर्स एंड वेडिंग प्लानर के Google Business Profile से हाल की प्रतिक्रियाएं।',
+    'home.reviews.viewAll': 'Google पर सभी देखें',
 
     // ── Services ─────────────────────────────────────────────────────────────
     'services.title': 'हमारी सेवाएं',

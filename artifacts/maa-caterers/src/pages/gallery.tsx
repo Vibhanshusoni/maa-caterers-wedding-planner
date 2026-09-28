@@ -1,5 +1,7 @@
 import React from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { ExternalLink } from 'lucide-react';
+import { googleListingUrl, googlePhotos } from '@/data/google-profile';
 
 export default function Gallery() {
   const { t } = useLanguage();
@@ -35,6 +37,47 @@ export default function Gallery() {
           </div>
         ))}
       </div>
+
+      <section className="mt-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs uppercase tracking-[0.25em] text-primary mb-2">From our listing</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold gold-gradient-text">More event moments</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl">
+              Photos shared on the Maa Caterers &amp; Wedding Planner Google Business Profile.
+            </p>
+          </div>
+          <a
+            href={googleListingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-primary hover:underline shrink-0"
+          >
+            View listing on Google <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {googlePhotos.map((photo) => (
+            <a
+              key={photo.image}
+              href={googleListingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative aspect-square overflow-hidden rounded-lg border border-primary/20 bg-muted"
+            >
+              <img
+                src={photo.image}
+                alt={photo.alt}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute bottom-2 left-2 right-2 rounded bg-black/65 px-2 py-1 text-[10px] uppercase tracking-wider text-white">
+                {photo.label}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

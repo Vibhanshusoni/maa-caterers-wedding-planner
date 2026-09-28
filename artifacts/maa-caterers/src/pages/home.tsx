@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
-import { Phone, MessageCircle, Calendar, Star, Users, Leaf, MapPin } from 'lucide-react';
+import { Phone, MessageCircle, Calendar, Star, Users, Leaf, MapPin, ExternalLink } from 'lucide-react';
+import { googleListingUrl, googleReviews } from '@/data/google-profile';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -52,7 +53,7 @@ export default function Home() {
           {/* Google Rating + Location */}
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
             <a
-              href="https://www.google.com/search?q=Maa+Caterers+Jabalpur"
+              href={googleListingUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
@@ -62,7 +63,7 @@ export default function Home() {
                   <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
                 ))}
               </div>
-              <span className="text-sm font-bold text-white">4.9</span>
+              <span className="text-sm font-bold text-white">4.8</span>
               <span className="text-xs text-white drop-shadow-sm">Google Rating</span>
             </a>
             <a
@@ -146,6 +147,47 @@ export default function Home() {
                 {t('home.services.viewAll')}
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Verified Google reviews */}
+      <section className="py-24 border-y border-border/50 bg-secondary/40">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs uppercase tracking-[0.25em] text-primary mb-3">{t('home.reviews.eyebrow')}</p>
+              <h2 className="text-3xl md:text-5xl font-serif font-bold gold-gradient-text">{t('home.reviews.title')}</h2>
+              <p className="text-muted-foreground max-w-2xl mt-4">{t('home.reviews.subtitle')}</p>
+            </div>
+            <a
+              href={googleListingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-primary hover:underline shrink-0"
+            >
+              {t('home.reviews.viewAll')} <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {googleReviews.map((review) => (
+              <article key={review.name} className="rounded-2xl border border-primary/20 bg-background/70 p-6 shadow-sm">
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`h-4 w-4 ${star <= review.rating ? 'fill-primary text-primary' : 'text-muted-foreground/30'}`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Google review</span>
+                </div>
+                <p className="text-foreground leading-relaxed min-h-24">“{review.review}”</p>
+                <p className="mt-6 text-sm font-semibold text-primary">{review.name}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

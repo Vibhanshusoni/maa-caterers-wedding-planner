@@ -42,7 +42,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <ExternalLink className="h-3 w-3" />
             </a>
             <a
-              href="https://www.google.com/search?q=Maa+Caterers+Jabalpur"
+              href="https://share.google/GGz5ZqObSMNUDxFKp"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
@@ -52,7 +52,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   <Star key={i} className="h-3 w-3 fill-primary text-primary" />
                 ))}
               </div>
-              <span className="font-semibold">4.9</span>
+              <span className="font-semibold">4.8</span>
               <span className="hidden sm:inline">Google Rating</span>
             </a>
           </div>
@@ -170,7 +170,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </p>
             {/* Google Rating in footer */}
             <a
-              href="https://www.google.com/search?q=Maa+Caterers+Jabalpur"
+              href="https://share.google/GGz5ZqObSMNUDxFKp"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/20 bg-background/50 hover:border-primary/40 transition-colors"
@@ -181,7 +181,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 ))}
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-foreground">4.9 / 5</span>
+                <span className="text-sm font-bold text-foreground">4.8 / 5</span>
                 <span className="text-[10px] text-muted-foreground">Google Reviews</span>
               </div>
             </a>
