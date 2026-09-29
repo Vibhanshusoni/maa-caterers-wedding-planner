@@ -4,6 +4,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Phone, MessageCircle, Calendar, Star, Users, Leaf, MapPin, ExternalLink } from 'lucide-react';
 import { googleListingUrl, googleReviews } from '@/data/google-profile';
+import { locationLandings, serviceLandings } from '@/data/landing-content';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -16,8 +17,11 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/60 z-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20" />
           <img
-            src="/images/hero-wedding.png"
-            alt="Luxury Indian Wedding Banquet"
+            src="/images/hero-wedding.webp"
+            alt="Pure vegetarian wedding catering and banquet setup by Maa Caterers"
+            width={1408}
+            height={768}
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
         </div>
@@ -106,7 +110,7 @@ export default function Home() {
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl border border-primary/10 bg-background/50 hover:border-primary/30 transition-colors">
                 <item.icon className="h-8 w-8 text-primary" />
-                <h3 className="text-4xl font-serif font-bold gold-gradient-text">{item.stat}</h3>
+                <p className="text-4xl font-serif font-bold gold-gradient-text">{item.stat}</p>
                 <p className="text-sm tracking-widest uppercase text-muted-foreground">{item.label}</p>
               </div>
             ))}
@@ -124,15 +128,15 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { titleKey: 'home.service.wedding',   img: '/images/service-wedding.png' },
-              { titleKey: 'home.service.corporate',  img: '/images/service-corporate.png' },
-              { titleKey: 'home.service.birthday',   img: '/images/service-birthday.png' },
+              { titleKey: 'home.service.wedding',   img: '/images/service-wedding-card.webp' },
+              { titleKey: 'home.service.corporate',  img: '/images/service-corporate-card.webp' },
+              { titleKey: 'home.service.birthday',   img: '/images/service-birthday-card.webp' },
             ].map((service, i) => (
               <Link key={i} href="/services" className="group block relative overflow-hidden rounded-xl border border-primary/20 hover:border-primary/50 transition-all">
                 <div className="aspect-[4/3] w-full relative">
                   <div className="absolute inset-0 bg-background/20 group-hover:bg-background/0 transition-colors z-10" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent z-20" />
-                  <img src={service.img} alt={t(service.titleKey)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <img src={service.img} alt={`${t(service.titleKey)} by Maa Caterers`} width={1280} height={896} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute bottom-6 left-6 z-30">
                     <h3 className="text-2xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">{t(service.titleKey)}</h3>
                   </div>
@@ -147,6 +151,34 @@ export default function Home() {
                 {t('home.services.viewAll')}
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Search-friendly service areas */}
+      <section className="border-y border-border/50 bg-background py-24">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs uppercase tracking-[0.25em] text-primary">Jabalpur and Madhya Pradesh</p>
+            <h2 className="mt-3 text-3xl font-serif font-bold gold-gradient-text md:text-5xl">Catering services and areas we discuss</h2>
+            <p className="mt-4 text-muted-foreground">
+              Explore dedicated pages for wedding catering, party catering, corporate events, wedding planning and pure vegetarian menus, then check the city-specific planning notes before you enquire.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceLandings.map((service) => (
+              <Link key={service.path} href={service.path} className="group rounded-xl border border-primary/20 bg-card p-5 transition-colors hover:border-primary/60">
+                <span className="text-lg font-serif font-bold text-foreground group-hover:text-primary">{service.name}</span>
+                <span className="mt-2 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">Explore service <ExternalLink className="h-3 w-3" /></span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-3">
+            {locationLandings.map((city) => (
+              <Link key={city.slug} href={`/wedding-caterers-in-${city.slug}`} className="text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+                Wedding caterers in {city.name}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -174,7 +206,7 @@ export default function Home() {
             {googleReviews.map((review) => (
               <article key={review.name} className="rounded-2xl border border-primary/20 bg-background/70 p-6 shadow-sm">
                 <div className="flex items-center justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                  <div className="flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}

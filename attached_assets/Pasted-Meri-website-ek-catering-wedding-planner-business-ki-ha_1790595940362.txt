@@ -1,0 +1,20 @@
+Meri website ek catering & wedding planner business ki hai (Maa Caterers & Wedding Planner, Jabalpur, Madhya Pradesh). 
+Mujhe isko SEO ke liye optimize karna hai taaki Jabalpur, uske aas-paas ke shehar/gaon aur poore Madhya Pradesh mein rank kare. Ye sab implement karo:
+
+1. RENDERING: Check karo ki app client-side rendered SPA hai ya nahi. Agar hai, to SSR ya pre-rendering lagao taaki Google ko poora HTML mile (headings, content, links).
+
+2. HAR PAGE KA UNIQUE SEO: Har route ka alag title tag (60 char tak), meta description (155 char tak), canonical URL, Open Graph tags. meta keywords tag mat lagao.
+
+3. LOCATION PAGES: In shehron ke liye alag pages banao: Katni, Narsinghpur, Seoni, Mandla, Damoh, Sagar, Rewa, Satna, Bhopal, Indore, Chhindwara, Sihora, Panagar, Shahpura. URL format: /wedding-caterers-in-katni. Har page pe UNIQUE content ho (sirf city ka naam badalna nahi chalega): us shehar mein service kaise milti hai, kaunse events, travel/delivery details, us area ki FAQs. Jahan mera real content chahiye wahan clearly [PLACEHOLDER] likho, fake content mat banao.
+
+4. SERVICE PAGES: Alag pages: wedding catering, corporate event catering, birthday/party catering, wedding planning, pure veg menu samples. Har page pe FAQ section.
+
+5. STRUCTURED DATA (JSON-LD): LocalBusiness/FoodEstablishment schema mein areaServed ke andar upar wale sabhi shehar daalo. FAQPage schema FAQs ke liye. aggregateRating tabhi lagao jab reviews site pe actually dikh rahe hon, warna mat lagao.
+
+6. TECHNICAL: Dynamic sitemap.xml (saare pages + lastmod), robots.txt, forced HTTPS, clean URLs, internal linking (homepage se saare service aur location pages tak, footer mein bhi).
+
+7. SPEED: Saari images WebP mein convert karo, width/height set karo, lazy loading lagao, har image ka descriptive alt text likho, unused JS/CSS hatao. Mobile pe Lighthouse score 90+ ka target rakho.
+
+8. CONVERSION: Har page pe sticky WhatsApp button aur click-to-call button, aur chhota enquiry form (naam, phone, event date, city, guests).
+
+Kaam ke baad mujhe batao kya kya change kiya aur Lighthouse report dikhao.

@@ -4,8 +4,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart, Menu, X, Phone, Mail, MapPin, Sun, Moon, Star, ExternalLink } from 'lucide-react';
-import logoUrl from '@assets/image_1782561315019.png';
+import { ShoppingCart, Menu, X, Phone, Mail, MapPin, Sun, Moon, Star, ExternalLink, MessageCircle } from 'lucide-react';
+const logoUrl = '/images/logo-small.webp';
+import { SEO } from '@/components/SEO';
+import { QuickEnquiry } from '@/components/QuickEnquiry';
+import { locationLandings, serviceLandings } from '@/data/landing-content';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [location] = useLocation();
@@ -25,6 +28,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans">
+      <SEO pathname={location} />
       {/* Fixed Header */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         {/* Top bar: location + rating */}
@@ -62,7 +66,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors">
-              <img src={logoUrl} alt="Maa Caterers & Wedding Planner" className="object-cover w-full h-full" />
+              <img src={logoUrl} alt="Maa Caterers & Wedding Planner logo" width={48} height={48} fetchPriority="high" className="object-cover w-full h-full" />
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
@@ -117,7 +121,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </Button>
             </Link>
 
-            <button className="md:hidden text-primary" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            <button aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} className="md:hidden text-primary" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
@@ -158,7 +162,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-primary/50">
-                <img src={logoUrl} alt="Maa Caterers & Wedding Planner" className="object-cover w-full h-full" />
+                <img src={logoUrl} alt="Maa Caterers & Wedding Planner logo" width={64} height={64} loading="lazy" className="object-cover w-full h-full" />
               </div>
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
@@ -187,8 +191,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </a>
           </div>
 
-          <div>
-            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.quickLinks')}</h4>
+            <div>
+            <h2 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.quickLinks')}</h2>
             <ul className="space-y-3">
               {navLinks.map(link => (
                 <li key={link.href}>
@@ -201,7 +205,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.contact')}</h4>
+            <h2 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">Service areas</h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              {locationLandings.map((city) => (
+                <li key={city.slug}>
+                  <Link href={`/wedding-caterers-in-${city.slug}`} className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/wedding-catering-jabalpur" className="mt-4 inline-flex text-xs font-semibold text-primary hover:underline">
+              Wedding catering in Jabalpur
+            </Link>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.contact')}</h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -217,8 +237,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
                 <div className="flex flex-col text-sm">
-                  <a href="tel:+918120327181" className="hover:text-primary transition-colors">+91 8120327181</a>
-                  <a href="tel:+918827947091" className="hover:text-primary transition-colors">+91 8827947091 (WhatsApp)</a>
+                   <a href="tel:+918120327181" className="inline-flex min-h-6 items-center hover:text-primary transition-colors">+91 8120327181</a>
+                   <a href="tel:+918827947091" className="inline-flex min-h-6 items-center hover:text-primary transition-colors">+91 8827947091 (WhatsApp)</a>
                 </div>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
@@ -229,6 +249,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </div>
 
+        <div className="container mx-auto mb-10 grid gap-4 px-4 lg:grid-cols-[1fr_360px]">
+          <div className="rounded-2xl border border-primary/20 bg-background/40 p-5">
+            <p className="text-xs uppercase tracking-[0.22em] text-primary">Plan across Madhya Pradesh</p>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
+              Explore wedding catering, party catering, corporate events, wedding planning and pure vegetarian menus for Jabalpur and the cities listed above.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+              {serviceLandings.map((service) => (
+                <Link key={service.path} href={service.path} className="text-xs text-muted-foreground hover:text-primary hover:underline">
+                  {service.shortName}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <QuickEnquiry compact />
+        </div>
+
         <div className="container mx-auto px-4 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">{t('footer.rights')}</p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -236,6 +273,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </div>
       </footer>
+
+      <div className="fixed bottom-4 right-4 z-40 flex flex-col gap-2" aria-label="Contact Maa Caterers">
+        <a
+          href="https://wa.me/918827947091"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message Maa Caterers on WhatsApp"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d7135] px-4 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span className="hidden sm:inline">WhatsApp</span>
+        </a>
+        <a
+          href="tel:+918120327181"
+          aria-label="Call Maa Caterers"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+        >
+          <Phone className="h-4 w-4" />
+          <span className="hidden sm:inline">Call now</span>
+        </a>
+      </div>
     </div>
   );
 };

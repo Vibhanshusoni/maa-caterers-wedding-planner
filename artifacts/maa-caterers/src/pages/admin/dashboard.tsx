@@ -3,7 +3,7 @@ import { useLocation, Link } from 'wouter';
 import { useGetAdminProfile, useAdminLogout, useGetBookingStats } from '@workspace/api-client-react';
 import { Button } from '@/components/ui/button';
 import { Loader2, LogOut, LayoutDashboard, Calendar, UtensilsCrossed, TrendingUp } from 'lucide-react';
-import logoUrl from '@assets/image_1782561315019.png';
+const logoUrl = '/images/logo-small.webp';
 
 export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [, setLocation] = useLocation();

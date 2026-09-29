@@ -2,22 +2,22 @@ export const googleListingUrl = 'https://share.google/GGz5ZqObSMNUDxFKp';
 
 export const googlePhotos = [
   {
-    image: '/images/google/google-cover.jpg',
+    image: '/images/google/google-cover.webp',
     alt: 'Maa Caterers event setup from the Google Business Profile',
     label: 'Business profile photo',
   },
   {
-    image: '/images/google/google-owner-post.jpg',
+    image: '/images/google/google-owner-post.webp',
     alt: 'Maa Caterers celebration photo from the Google Business Profile',
     label: 'Business profile photo',
   },
   {
-    image: '/images/google/google-review-ayush-1.jpg',
+    image: '/images/google/google-review-ayush-1.webp',
     alt: 'Maa Caterers event photo shared on Google',
     label: 'Google customer photo',
   },
   {
-    image: '/images/google/google-review-ayush-2.jpg',
+    image: '/images/google/google-review-ayush-2.webp',
     alt: 'Maa Caterers event photo shared on Google',
     label: 'Google customer photo',
   },

@@ -7,16 +7,16 @@ export default function Services() {
   const { t } = useLanguage();
 
   const services = [
-    { titleKey: 'service.wedding.title',     descKey: 'service.wedding.desc',     img: '/images/service-wedding.png' },
-    { titleKey: 'service.planner.title',     descKey: 'service.planner.desc',     img: '/images/hero-wedding.png' },
-    { titleKey: 'service.reception.title',   descKey: 'service.reception.desc',   img: '/images/service-reception.png' },
-    { titleKey: 'service.engagement.title',  descKey: 'service.engagement.desc',  img: '/images/service-engagement.png' },
-    { titleKey: 'service.birthday.title',    descKey: 'service.birthday.desc',    img: '/images/service-birthday.png' },
-    { titleKey: 'service.corporate.title',   descKey: 'service.corporate.desc',   img: '/images/service-corporate.png' },
-    { titleKey: 'service.housewarming.title',descKey: 'service.housewarming.desc',img: '/images/service-housewarming.png' },
-    { titleKey: 'service.outdoor.title',     descKey: 'service.outdoor.desc',     img: '/images/service-outdoor.png' },
-    { titleKey: 'service.bhandara.title',    descKey: 'service.bhandara.desc',    img: '/images/service-bhandara.png' },
-    { titleKey: 'service.temple.title',      descKey: 'service.temple.desc',      img: '/images/service-temple.png' },
+    { titleKey: 'service.wedding.title',     descKey: 'service.wedding.desc',     img: '/images/service-wedding.webp' },
+    { titleKey: 'service.planner.title',     descKey: 'service.planner.desc',     img: '/images/hero-wedding.webp' },
+    { titleKey: 'service.reception.title',   descKey: 'service.reception.desc',   img: '/images/service-reception.webp' },
+    { titleKey: 'service.engagement.title',  descKey: 'service.engagement.desc',  img: '/images/service-engagement.webp' },
+    { titleKey: 'service.birthday.title',    descKey: 'service.birthday.desc',    img: '/images/service-birthday.webp' },
+    { titleKey: 'service.corporate.title',   descKey: 'service.corporate.desc',   img: '/images/service-corporate.webp' },
+    { titleKey: 'service.housewarming.title',descKey: 'service.housewarming.desc',img: '/images/service-housewarming.webp' },
+    { titleKey: 'service.outdoor.title',     descKey: 'service.outdoor.desc',     img: '/images/service-outdoor.webp' },
+    { titleKey: 'service.bhandara.title',    descKey: 'service.bhandara.desc',    img: '/images/service-bhandara.webp' },
+    { titleKey: 'service.temple.title',      descKey: 'service.temple.desc',      img: '/images/service-temple.webp' },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function Services() {
         {services.map((service, i) => (
           <div key={i} className="group rounded-xl border border-primary/30 bg-card overflow-hidden hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 transition-all">
             <div className="aspect-[4/3] overflow-hidden">
-              <img src={service.img} alt={t(service.titleKey)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src={service.img} alt={`${t(service.titleKey)} by Maa Caterers`} width={1280} height={896} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-6">
               <h3 className="text-xl font-serif font-bold text-foreground mb-2">{t(service.titleKey)}</h3>

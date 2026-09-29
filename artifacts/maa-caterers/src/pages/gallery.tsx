@@ -7,14 +7,14 @@ export default function Gallery() {
   const { t } = useLanguage();
 
   const categories = [
-    { titleKey: 'gallery.wedding',    img: '/images/service-wedding.png' },
-    { titleKey: 'gallery.corporate',  img: '/images/service-corporate.png' },
-    { titleKey: 'gallery.birthday',   img: '/images/service-birthday.png' },
-    { titleKey: 'gallery.temple',     img: '/images/service-temple.png' },
-    { titleKey: 'gallery.bhandara',   img: '/images/service-bhandara.png' },
-    { titleKey: 'gallery.outdoor',    img: '/images/service-outdoor.png' },
-    { titleKey: 'gallery.reception',  img: '/images/service-reception.png' },
-    { titleKey: 'gallery.engagement', img: '/images/service-engagement.png' },
+    { titleKey: 'gallery.wedding',    img: '/images/service-wedding.webp' },
+    { titleKey: 'gallery.corporate',  img: '/images/service-corporate.webp' },
+    { titleKey: 'gallery.birthday',   img: '/images/service-birthday.webp' },
+    { titleKey: 'gallery.temple',     img: '/images/service-temple.webp' },
+    { titleKey: 'gallery.bhandara',   img: '/images/service-bhandara.webp' },
+    { titleKey: 'gallery.outdoor',    img: '/images/service-outdoor.webp' },
+    { titleKey: 'gallery.reception',  img: '/images/service-reception.webp' },
+    { titleKey: 'gallery.engagement', img: '/images/service-engagement.webp' },
   ];
 
   return (
@@ -28,7 +28,7 @@ export default function Gallery() {
         {categories.map((item, i) => (
           <div key={i} className="group relative aspect-square overflow-hidden rounded-lg border border-primary/20">
             <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors z-10" />
-            <img src={item.img} alt={t(item.titleKey)} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <img src={item.img} alt={`${t(item.titleKey)} event setup by Maa Caterers`} width={1280} height={896} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
             <div className="absolute bottom-4 left-4 z-20">
               <span className="bg-black/60 backdrop-blur text-white px-3 py-1 rounded text-sm font-medium border border-primary/40">
                 {t(item.titleKey)}
@@ -69,6 +69,9 @@ export default function Gallery() {
               <img
                 src={photo.image}
                 alt={photo.alt}
+                width={512}
+                height={512}
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <span className="absolute bottom-2 left-2 right-2 rounded bg-black/65 px-2 py-1 text-[10px] uppercase tracking-wider text-white">
