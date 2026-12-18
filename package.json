@@ -5,6 +5,7 @@
   "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "build:vercel": "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers exec node scripts/generate-sitemap.mjs && PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers exec vite build --config vite.config.ts && rm -rf public && cp -r artifacts/maa-caterers/dist/public public",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
