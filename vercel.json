@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "pnpm install",
-  "buildCommand": "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers run build",
+  "buildCommand": "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers exec node scripts/generate-sitemap.mjs && PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers exec vite build --config vite.config.ts",
   "outputDirectory": "artifacts/maa-caterers/dist/public",
   "rewrites": [
     {
