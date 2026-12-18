@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install",
+  "buildCommand": "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/maa-caterers run build",
+  "outputDirectory": "artifacts/maa-caterers/dist/public",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://maa-caterers-wedding-planner.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
