@@ -50,6 +50,12 @@ const translations: Record<Language, Record<string, string>> = {
     'home.reviews.title': 'What our guests say',
     'home.reviews.subtitle': 'Recent excerpts from the Maa Caterers & Wedding Planner Google Business Profile.',
     'home.reviews.viewAll': 'View all on Google',
+    'home.reviews.badge': 'Google review',
+    'home.areas.eyebrow': 'Jabalpur and Madhya Pradesh',
+    'home.areas.title': 'Catering services and areas we discuss',
+    'home.areas.subtitle': 'Explore dedicated pages for wedding catering, party catering, corporate events, wedding planning and pure vegetarian menus, then check the city-specific planning notes before you enquire.',
+    'home.areas.explore': 'Explore service',
+    'home.areas.cityPrefix': 'Wedding caterers in',
 
     // ── Services ─────────────────────────────────────────────────────────────
     'services.title': 'Our Services',
@@ -87,6 +93,10 @@ const translations: Record<Language, Record<string, string>> = {
     'gallery.outdoor': 'Outdoor',
     'gallery.reception': 'Reception',
     'gallery.engagement': 'Engagement',
+    'gallery.listing.eyebrow': 'From our listing',
+    'gallery.listing.title': 'More event moments',
+    'gallery.listing.subtitle': 'Photos shared on the Maa Caterers & Wedding Planner Google Business Profile.',
+    'gallery.listing.view': 'View listing on Google',
 
     // ── About ────────────────────────────────────────────────────────────────
     'about.title': 'About Us',
@@ -343,6 +353,12 @@ const translations: Record<Language, Record<string, string>> = {
     'home.reviews.title': 'हमारे मेहमान क्या कहते हैं',
     'home.reviews.subtitle': 'माँ कैटरर्स एंड वेडिंग प्लानर के Google Business Profile से हाल की प्रतिक्रियाएं।',
     'home.reviews.viewAll': 'Google पर सभी देखें',
+    'home.reviews.badge': 'Google समीक्षा',
+    'home.areas.eyebrow': 'जबलपुर और मध्य प्रदेश',
+    'home.areas.title': 'हमारी कैटरिंग सेवाएं और प्रमुख क्षेत्र',
+    'home.areas.subtitle': 'विवाह कैटरिंग, पार्टी कैटरिंग, कॉर्पोरेट इवेंट, वेडिंग प्लानिंग और शुद्ध शाकाहारी मेनू के लिए हमारे समर्पित पेज देखें, और बुकिंग से पहले अपने शहर की जानकारी प्राप्त करें।',
+    'home.areas.explore': 'सेवा देखें',
+    'home.areas.cityPrefix': 'शादी के लिए कैटरर्स:',
 
     // ── Services ─────────────────────────────────────────────────────────────
     'services.title': 'हमारी सेवाएं',
@@ -380,6 +396,10 @@ const translations: Record<Language, Record<string, string>> = {
     'gallery.outdoor': 'आउटडोर',
     'gallery.reception': 'रिसेप्शन',
     'gallery.engagement': 'सगाई',
+    'gallery.listing.eyebrow': 'हमारी Google प्रोफ़ाइल से',
+    'gallery.listing.title': 'इवेंट की कुछ और झलकियां',
+    'gallery.listing.subtitle': 'माँ कैटरर्स एंड वेडिंग प्लानर की Google Business Profile पर साझा की गई तस्वीरें।',
+    'gallery.listing.view': 'Google पर लिस्टिंग देखें',
 
     // ── About ────────────────────────────────────────────────────────────────
     'about.title': 'हमारे बारे में',

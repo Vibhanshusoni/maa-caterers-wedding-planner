@@ -159,24 +159,24 @@ export default function Home() {
       <section className="border-y border-border/50 bg-background py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-primary">Jabalpur and Madhya Pradesh</p>
-            <h2 className="mt-3 text-3xl font-serif font-bold gold-gradient-text md:text-5xl">Catering services and areas we discuss</h2>
+            <p className="text-xs uppercase tracking-[0.25em] text-primary">{t('home.areas.eyebrow')}</p>
+            <h2 className="mt-3 text-3xl font-serif font-bold gold-gradient-text md:text-5xl">{t('home.areas.title')}</h2>
             <p className="mt-4 text-muted-foreground">
-              Explore dedicated pages for wedding catering, party catering, corporate events, wedding planning and pure vegetarian menus, then check the city-specific planning notes before you enquire.
+              {t('home.areas.subtitle')}
             </p>
           </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {serviceLandings.map((service) => (
               <Link key={service.path} href={service.path} className="group rounded-xl border border-primary/20 bg-card p-5 transition-colors hover:border-primary/60">
                 <span className="text-lg font-serif font-bold text-foreground group-hover:text-primary">{service.name}</span>
-                <span className="mt-2 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">Explore service <ExternalLink className="h-3 w-3" /></span>
+                <span className="mt-2 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">{t('home.areas.explore')} <ExternalLink className="h-3 w-3" /></span>
               </Link>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-3">
             {locationLandings.map((city) => (
               <Link key={city.slug} href={`/wedding-caterers-in-${city.slug}`} className="text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
-                Wedding caterers in {city.name}
+                {t('home.areas.cityPrefix')} {city.name}
               </Link>
             ))}
           </div>
@@ -214,7 +214,7 @@ export default function Home() {
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Google review</span>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('home.reviews.badge')}</span>
                 </div>
                 <p className="text-foreground leading-relaxed min-h-24">“{review.review}”</p>
                 <p className="mt-6 text-sm font-semibold text-primary">{review.name}</p>

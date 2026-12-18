@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useCart } from '@/contexts/CartContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle2, Loader2, FileDown, MessageCircle } from 'lucide-react';
+import { Check, CheckCircle2, Loader2, FileDown, MessageCircle } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
@@ -238,6 +238,14 @@ export default function Book() {
   const savedState = saved ? JSON.parse(saved) : null;
 
   const [step, setStep] = useState<number>(savedState?.step ?? 1);
+  const isFirstStepRender = useRef(true);
+  useEffect(() => {
+    if (isFirstStepRender.current) {
+      isFirstStepRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [waSameAsMobile, setWaSameAsMobile] = useState<boolean>(savedState?.waSameAsMobile ?? true);
   const [savedEvents, setSavedEvents] = useState<EventDraft[]>(savedState?.savedEvents ?? []);
@@ -750,13 +758,70 @@ export default function Book() {
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <div className="mb-8">
         <h1 className="text-4xl font-serif font-bold gold-gradient-text text-center mb-4">{t('book.title')}</h1>
-        <div className="flex items-center justify-between mt-8 relative">
-          <div className="absolute left-0 top-1/2 w-full h-0.5 bg-border -z-10" />
-          {[1, 2, 3, 4].map(s => (
-            <div key={s} className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm border-2 ${step >= s ? 'bg-primary border-primary text-white' : 'bg-card border-border text-muted-foreground'}`}>
-              {s}
+
+        {/* Visual Progress Stepper */}
+        <div className="mt-8 px-2">
+          <div className="relative flex items-start justify-between">
+            <div className="absolute left-8 right-8 sm:left-14 sm:right-14 top-4 h-1 bg-border rounded-full -z-10 overflow-hidden">
+              <div
+                className="h-full bg-primary rounded-full transition-all duration-500"
+                style={{ width: `${step >= 5 ? 100 : ((Math.min(step, 4) - 1) / 3) * 100}%` }}
+              />
             </div>
-          ))}
+            {[
+              { s: 1, label: t('book.step1') },
+              { s: 2, label: t('book.step2') },
+              { s: 3, label: t('book.step3') },
+              { s: 4, label: t('book.step4') },
+            ].map(({ s, label }) => {
+              const isCompleted = step > s;
+              const isCurrent = step === s;
+              return (
+                <div key={s} className="flex flex-col items-center gap-2 w-20 sm:w-28 text-center">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-all duration-300 ${
+                      isCompleted
+                        ? 'bg-primary border-primary text-primary-foreground shadow-md shadow-primary/30'
+                        : isCurrent
+                          ? 'bg-primary border-primary text-primary-foreground ring-4 ring-primary/25 scale-110'
+                          : 'bg-card border-border text-muted-foreground'
+                    }`}
+                  >
+                    {isCompleted ? <Check className="h-4 w-4 stroke-[3]" /> : s}
+                  </div>
+                  <span
+                    className={`text-[11px] sm:text-xs leading-tight font-medium ${
+                      isCompleted || isCurrent ? 'text-primary' : 'text-muted-foreground'
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Live Progress & Saved Indicator */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/20 bg-primary/5 px-4 py-2 text-xs">
+            <span className="font-medium text-foreground">
+              {step <= 4
+                ? (lang === 'hi' ? `चरण ${step} / 4` : `Step ${step} of 4`)
+                : (lang === 'hi' ? 'बुकिंग पूर्ण (4 / 4)' : 'Booking Completed (4 / 4)')}
+            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-primary font-medium">
+                {lang === 'hi'
+                  ? `${totalItems} व्यंजन चयनित`
+                  : `${totalItems} ${totalItems === 1 ? 'dish' : 'dishes'} selected`}
+              </span>
+              {step <= 4 && (
+                <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  {lang === 'hi' ? 'डेटा और मेनू सुरक्षित' : 'Data & menu saved'}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 

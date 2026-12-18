@@ -41,10 +41,10 @@ export default function Gallery() {
       <section className="mt-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-primary mb-2">From our listing</p>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold gold-gradient-text">More event moments</h2>
+            <p className="text-xs uppercase tracking-[0.25em] text-primary mb-2">{t('gallery.listing.eyebrow')}</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold gold-gradient-text">{t('gallery.listing.title')}</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl">
-              Photos shared on the Maa Caterers &amp; Wedding Planner Google Business Profile.
+              {t('gallery.listing.subtitle')}
             </p>
           </div>
           <a
@@ -53,7 +53,7 @@ export default function Gallery() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-sm text-primary hover:underline shrink-0"
           >
-            View listing on Google <ExternalLink className="h-4 w-4" />
+            {t('gallery.listing.view')} <ExternalLink className="h-4 w-4" />
           </a>
         </div>
 
