@@ -237,7 +237,18 @@ export default function Book() {
   const saved = typeof window !== 'undefined' ? sessionStorage.getItem(STORAGE_KEY) : null;
   const savedState = saved ? JSON.parse(saved) : null;
 
-  const [step, setStep] = useState<number>(savedState?.step ?? 1);
+  const returnedFromMenu =
+    typeof window !== 'undefined' &&
+    sessionStorage.getItem('maa-booking-return-from-menu') === '1';
+  if (returnedFromMenu && typeof window !== 'undefined') {
+    sessionStorage.removeItem('maa-booking-return-from-menu');
+  }
+  const initialStep =
+    returnedFromMenu && savedState?.step && savedState.step >= 1 && savedState.step <= 4
+      ? savedState.step
+      : 1;
+
+  const [step, setStep] = useState<number>(initialStep);
   const isFirstStepRender = useRef(true);
   useEffect(() => {
     if (isFirstStepRender.current) {
@@ -283,6 +294,7 @@ export default function Book() {
   const allEvents = () => [...savedEvents, currentEvent()];
 
   useEffect(() => {
+    if (step >= 5) return;
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, formData, waSameAsMobile, savedEvents }));
   }, [step, formData, waSameAsMobile, savedEvents, selectedItems]);
 

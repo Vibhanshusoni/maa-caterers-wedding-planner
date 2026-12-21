@@ -153,7 +153,10 @@ export default function Menu() {
                 <Trash2 className="h-4 w-4 mr-2" />
                 {t('menu.cart.clear')}
               </Button>
-              <Link href="/book">
+              <Link
+                href="/book"
+                onClick={() => sessionStorage.setItem('maa-booking-return-from-menu', '1')}
+              >
                 <Button className="w-full gold-shimmer text-primary-foreground font-bold tracking-widest uppercase" disabled={totalItems === 0}>
                   {hasSavedBooking ? t('menu.cart.continue') : t('menu.cart.proceed')}
                 </Button>
