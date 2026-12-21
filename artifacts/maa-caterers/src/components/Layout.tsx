@@ -17,6 +17,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const { totalItems } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
   const navLinks = [
     { href: '/',         label: t('nav.home') },
     { href: '/services', label: t('nav.services') },
