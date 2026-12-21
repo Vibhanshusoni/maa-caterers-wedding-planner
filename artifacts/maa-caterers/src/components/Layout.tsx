@@ -270,7 +270,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <QuickEnquiry compact />
         </div>
 
-        <div className="container mx-auto px-4 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="container mx-auto px-4 pt-8 pb-20 sm:pb-6 md:pr-44 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">{t('footer.rights')}</p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span>{t('footer.owner')}</span>

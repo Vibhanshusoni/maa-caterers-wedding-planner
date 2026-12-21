@@ -1,7 +1,7 @@
 import { googleListingUrl } from '@/data/google-profile';
 import { locationLandings, serviceLandings, type LandingFaq } from '@/data/landing-content';
 
-export const SITE_URL = 'https://maa-caterers-and-wedding-planner--vibhanshusoniof.replit.app';
+export const SITE_URL = 'https://maa-caterers-wedding-planner-nwm1-beige.vercel.app';
 export const SITE_NAME = 'Maa Caterers & Wedding Planner';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/google/google-cover.webp`;
 export const SITE_TELEPHONE = '+918120327181';
@@ -20,8 +20,8 @@ export type SeoConfig = {
 
 const publicSeo: Record<string, Omit<SeoConfig, 'path'>> = {
   '/': {
-    title: 'Wedding Caterers in Jabalpur | Maa Caterers',
-    description: 'Maa Caterers offers pure vegetarian wedding catering, event planning and party menus in Jabalpur, Madhya Pradesh. Enquire for your date.',
+    title: 'Maa Caterers & Wedding Planner | Wedding Caterers in Jabalpur',
+    description: 'Maa Caterers & Wedding Planner offers pure vegetarian wedding catering, event planning and party menus in Jabalpur, Madhya Pradesh. Enquire for your date.',
     showAggregateRating: true,
   },
   '/services': {

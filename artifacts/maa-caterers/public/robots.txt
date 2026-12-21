@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://maa-caterers-and-wedding-planner--vibhanshusoniof.replit.app/sitemap.xml
+Sitemap: https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/sitemap.xml

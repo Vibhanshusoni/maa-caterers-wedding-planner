@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-const siteUrl = 'https://maa-caterers-and-wedding-planner--vibhanshusoniof.replit.app';
+const siteUrl = 'https://maa-caterers-wedding-planner-nwm1-beige.vercel.app';
 const publicRoutes = [
   '/',
   '/services',
