@@ -9,7 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { MapPin, Phone, Mail, Loader2 } from 'lucide-react';
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
   const submitContact = useSubmitContact();
   const [formData, setFormData] = useState({ name: '', mobile: '', email: '', message: '' });
@@ -79,7 +79,7 @@ export default function Contact() {
             className="flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm uppercase tracking-wider"
           >
             <MapPin className="h-4 w-4" />
-            Get Exact Directions on Google Maps
+            {language === 'hi' ? 'Google Maps पर सटीक रास्ता देखें' : 'Get Exact Directions on Google Maps'}
           </a>
         </div>
 

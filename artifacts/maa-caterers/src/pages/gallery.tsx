@@ -4,7 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import { googleListingUrl, googlePhotos } from '@/data/google-profile';
 
 export default function Gallery() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const categories = [
     { titleKey: 'gallery.wedding',    img: '/images/service-wedding.webp' },
@@ -75,7 +75,9 @@ export default function Gallery() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <span className="absolute bottom-2 left-2 right-2 rounded bg-black/65 px-2 py-1 text-[10px] uppercase tracking-wider text-white">
-                {photo.label}
+                {language === 'hi'
+                  ? (photo.label === 'Google customer photo' ? 'Google ग्राहक फ़ोटो' : 'बिज़नेस प्रोफ़ाइल फ़ोटो')
+                  : photo.label}
               </span>
             </a>
           ))}
