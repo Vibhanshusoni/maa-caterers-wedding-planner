@@ -4,10 +4,10 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Phone, MessageCircle, Calendar, Star, Users, Leaf, MapPin, ExternalLink } from 'lucide-react';
 import { googleListingUrl, googleReviews } from '@/data/google-profile';
-import { locationLandings, serviceLandings } from '@/data/landing-content';
+import { locationLandings, serviceLandings, locationNameHi, serviceNameHi } from '@/data/landing-content';
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <div className="flex flex-col w-full">
@@ -168,7 +168,9 @@ export default function Home() {
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {serviceLandings.map((service) => (
               <Link key={service.path} href={service.path} className="group rounded-xl border border-primary/20 bg-card p-5 transition-colors hover:border-primary/60">
-                <span className="text-lg font-serif font-bold text-foreground group-hover:text-primary">{service.name}</span>
+                <span className="text-lg font-serif font-bold text-foreground group-hover:text-primary">
+                  {language === 'hi' ? (serviceNameHi[service.slug]?.name || service.name) : service.name}
+                </span>
                 <span className="mt-2 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">{t('home.areas.explore')} <ExternalLink className="h-3 w-3" /></span>
               </Link>
             ))}
@@ -176,7 +178,7 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-3">
             {locationLandings.map((city) => (
               <Link key={city.slug} href={`/wedding-caterers-in-${city.slug}`} className="text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
-                {t('home.areas.cityPrefix')} {city.name}
+                {t('home.areas.cityPrefix')} {language === 'hi' ? (locationNameHi[city.slug] || city.name) : city.name}
               </Link>
             ))}
           </div>

@@ -73,7 +73,13 @@ export default function Menu() {
                         {language === 'hi' && item.nameHi ? item.nameHi : item.nameEn}
                       </h3>
                       {item.description && (
-                        <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {item.description.includes('•')
+                            ? (language === 'hi'
+                                ? item.description.split('•')[1]?.trim() || item.description
+                                : item.description.split('•')[0]?.trim() || item.description)
+                            : item.description}
+                        </p>
                       )}
                     </div>
                   </label>

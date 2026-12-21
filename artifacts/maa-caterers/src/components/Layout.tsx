@@ -8,7 +8,7 @@ import { ShoppingCart, Menu, X, Phone, Mail, MapPin, Sun, Moon, Star, ExternalLi
 const logoUrl = '/images/logo-small.webp';
 import { SEO } from '@/components/SEO';
 import { QuickEnquiry } from '@/components/QuickEnquiry';
-import { locationLandings, serviceLandings } from '@/data/landing-content';
+import { locationLandings, serviceLandings, locationNameHi, serviceNameHi } from '@/data/landing-content';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [location] = useLocation();
@@ -41,8 +41,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
             >
               <MapPin className="h-3 w-3" />
-              <span className="hidden sm:inline">Amkhera, Kudwari, Near Khermai Mandir, Ward 74, Jabalpur MP 482004</span>
-              <span className="sm:hidden">Jabalpur, MP</span>
+              <span className="hidden sm:inline">{t('contact.address.text')}</span>
+              <span className="sm:hidden">{language === 'hi' ? 'जबलपुर, म.प्र.' : 'Jabalpur, MP'}</span>
               <ExternalLink className="h-3 w-3" />
             </a>
             <a
@@ -57,7 +57,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 ))}
               </div>
               <span className="font-semibold">4.8</span>
-              <span className="hidden sm:inline">Google Rating</span>
+              <span className="hidden sm:inline">{t('footer.googleRating')}</span>
             </a>
           </div>
         </div>
@@ -186,7 +186,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-bold text-foreground">4.8 / 5</span>
-                <span className="text-[10px] text-muted-foreground">Google Reviews</span>
+                <span className="text-[10px] text-muted-foreground">{t('footer.googleReviews')}</span>
               </div>
             </a>
           </div>
@@ -205,18 +205,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
 
           <div>
-            <h2 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">Service areas</h2>
+            <h2 className="font-serif text-lg text-primary mb-6 uppercase tracking-widest">{t('footer.serviceAreas')}</h2>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
               {locationLandings.map((city) => (
                 <li key={city.slug}>
                   <Link href={`/wedding-caterers-in-${city.slug}`} className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                    {city.name}
+                    {language === 'hi' ? (locationNameHi[city.slug] || city.name) : city.name}
                   </Link>
                 </li>
               ))}
             </ul>
             <Link href="/wedding-catering-jabalpur" className="mt-4 inline-flex text-xs font-semibold text-primary hover:underline">
-              Wedding catering in Jabalpur
+              {t('footer.jabalpurLink')}
             </Link>
           </div>
 
@@ -251,14 +251,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         <div className="container mx-auto mb-10 grid gap-4 px-4 lg:grid-cols-[1fr_360px]">
           <div className="rounded-2xl border border-primary/20 bg-background/40 p-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-primary">Plan across Madhya Pradesh</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-primary">{t('footer.planTitle')}</p>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
-              Explore wedding catering, party catering, corporate events, wedding planning and pure vegetarian menus for Jabalpur and the cities listed above.
+              {t('footer.planDesc')}
             </p>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
               {serviceLandings.map((service) => (
                 <Link key={service.path} href={service.path} className="text-xs text-muted-foreground hover:text-primary hover:underline">
-                  {service.shortName}
+                  {language === 'hi' ? (serviceNameHi[service.slug]?.shortName || service.shortName) : service.shortName}
                 </Link>
               ))}
             </div>
@@ -283,7 +283,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d7135] px-4 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
         >
           <MessageCircle className="h-4 w-4" />
-          <span className="hidden sm:inline">WhatsApp</span>
+          <span className="hidden sm:inline">{t('footer.whatsapp')}</span>
         </a>
         <a
           href="tel:+918120327181"
@@ -291,7 +291,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105"
         >
           <Phone className="h-4 w-4" />
-          <span className="hidden sm:inline">Call now</span>
+          <span className="hidden sm:inline">{t('footer.callNow')}</span>
         </a>
       </div>
     </div>

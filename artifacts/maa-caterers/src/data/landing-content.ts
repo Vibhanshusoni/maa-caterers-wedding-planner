@@ -29,6 +29,31 @@ export type ServiceLanding = {
   imageHeight: number;
 };
 
+export const locationNameHi: Record<string, string> = {
+  katni: 'कटनी',
+  narsinghpur: 'नरसिंहपुर',
+  seoni: 'सिवनी',
+  mandla: 'मंडला',
+  damoh: 'दमोह',
+  sagar: 'सागर',
+  rewa: 'रीवा',
+  satna: 'सतना',
+  bhopal: 'भोपाल',
+  indore: 'इंदौर',
+  chhindwara: 'छिंदवाड़ा',
+  sihora: 'सिहोरा',
+  panagar: 'पनागर',
+  shahpura: 'शहपुरा',
+};
+
+export const serviceNameHi: Record<string, { name: string; shortName: string }> = {
+  'wedding-catering-jabalpur': { name: 'जबलपुर में विवाह कैटरिंग', shortName: 'विवाह कैटरिंग' },
+  'corporate-event-catering-jabalpur': { name: 'जबलपुर में कॉर्पोरेट इवेंट कैटरिंग', shortName: 'कॉर्पोरेट इवेंट कैटरिंग' },
+  'birthday-party-catering-jabalpur': { name: 'जबलपुर में जन्मदिन और पार्टी कैटरिंग', shortName: 'जन्मदिन और पार्टी कैटरिंग' },
+  'wedding-planning-jabalpur': { name: 'जबलपुर में वेडिंग प्लानिंग', shortName: 'वेडिंग प्लानिंग' },
+  'pure-veg-menu-jabalpur': { name: 'जबलपुर में शुद्ध शाकाहारी मेनू', shortName: 'शुद्ध शाकाहारी मेनू' },
+};
+
 export const locationLandings: LocationLanding[] = [
   {
     slug: 'katni',
