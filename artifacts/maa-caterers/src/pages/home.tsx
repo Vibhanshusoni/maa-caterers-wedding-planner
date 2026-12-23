@@ -12,21 +12,21 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[90vh] flex items-start md:items-center justify-center overflow-hidden pt-20 pb-16 md:pt-24">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-black/60 z-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20" />
           <img
             src="/images/hero-wedding.webp"
             alt="Pure vegetarian wedding catering and banquet setup by Maa Caterers"
-            width={1408}
-            height={768}
+            width={1280}
+            height={698}
             fetchPriority="high"
             className="w-full h-full object-cover"
           />
         </div>
 
-        <div className="container relative z-30 px-4 flex flex-col items-center text-center mt-20">
+        <div className="container relative z-30 px-4 flex flex-col items-center text-center min-h-[380px] justify-start">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/50 bg-black/70 backdrop-blur-sm mb-8">
             <Star className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium tracking-widest text-white uppercase drop-shadow-sm">{t('hero.badge')}</span>
