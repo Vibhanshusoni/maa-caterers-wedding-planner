@@ -67,31 +67,31 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
 
         {/* Main nav bar */}
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative h-11 w-11 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors shrink-0">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <div className="relative h-10 w-10 lg:h-11 lg:w-11 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors shrink-0">
               <img src={logoUrl} alt="Maa Caterers & Wedding Planner logo" width={48} height={48} fetchPriority="high" className="object-cover w-full h-full" />
             </div>
             <div className="flex flex-col whitespace-nowrap">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
-              <span className="text-[9px] text-muted-foreground uppercase tracking-widest mt-0.5">Caterers &amp; Wedding Planner</span>
+              <span className="text-[9px] text-muted-foreground uppercase tracking-wider mt-0.5">Caterers &amp; Wedding Planner</span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-[11px] lg:text-xs uppercase tracking-wider font-medium transition-colors hover:text-primary whitespace-nowrap ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+                className={`text-xs uppercase tracking-wider font-medium transition-colors hover:text-primary whitespace-nowrap ${location === link.href ? 'text-primary' : 'text-muted-foreground'}`}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -119,13 +119,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               )}
             </Link>
 
-            <Link href="/book" className="hidden sm:inline-flex">
-              <Button className="gold-shimmer font-serif uppercase tracking-widest text-xs h-8 px-4">
+            <Link href="/book" className="hidden sm:inline-flex shrink-0">
+              <Button className="gold-shimmer font-serif uppercase tracking-wider text-xs h-8 px-3.5 whitespace-nowrap">
                 {t('nav.book')}
               </Button>
             </Link>
 
-            <button aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} className="md:hidden text-primary" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            <button aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} className="lg:hidden text-primary shrink-0" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
@@ -133,7 +133,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-border bg-background py-4 px-4 flex flex-col gap-4 absolute w-full shadow-xl">
+          <div className="lg:hidden border-t border-border bg-background py-4 px-4 flex flex-col gap-4 absolute w-full shadow-xl">
             {navLinks.map(link => (
               <Link
                 key={link.href}
