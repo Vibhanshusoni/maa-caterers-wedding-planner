@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "name": "Maa Caterers & Wedding Planner",
+  "description": "Pure-vegetarian catering and wedding planning in Jabalpur, Madhya Pradesh.",
+  "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "llms-txt",
+      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/llms.txt"
+    },
+    {
+      "name": "sitemap",
+      "type": "sitemap",
+      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/sitemap.xml"
+    },
+    {
+      "name": "menu-api",
+      "type": "rest-api",
+      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/api/menu/categories"
+    }
+  ]
+}

@@ -110,7 +110,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               {language === 'en' ? 'हिंदी' : 'EN'}
             </button>
 
-            <Link href="/menu" className="relative hidden sm:flex items-center justify-center h-8 w-8 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+            <Link href="/menu" aria-label={t('nav.menu')} className="relative hidden sm:flex items-center justify-center h-8 w-8 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
               <ShoppingCart className="h-4 w-4" />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">

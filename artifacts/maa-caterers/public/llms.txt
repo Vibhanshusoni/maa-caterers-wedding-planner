@@ -1,0 +1,21 @@
+# Maa Caterers & Wedding Planner
+
+> Pure-vegetarian luxury catering and wedding planning in Jabalpur, Madhya Pradesh, India. 20+ years of experience and 700+ successful events, led by Ravindra Mohan Soni.
+
+## Key Pages
+
+- [Home](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/): Overview, 4.8-star Google reviews, services, and quick WhatsApp enquiry.
+- [Services](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/services): Wedding catering, wedding planning, reception, engagement, birthday, corporate, housewarming, outdoor, bhandara, and temple events.
+- [Pure Vegetarian Menu](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/menu): Interactive bilingual (English & Hindi) menu with 12 categories and 387 pure-vegetarian dishes.
+- [Book Event](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/book): 4-step event booking form with menu selection, PDF summary download, and WhatsApp integration.
+- [Gallery](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/gallery): Event setups and photos from our Google Business Profile.
+- [About](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/about): Brand story, mission, vision, and values since 2005.
+- [Contact](https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/contact): Location map, phone numbers, email, and contact form.
+
+## Contact & Location
+
+- **Owner:** Ravindra Mohan Soni
+- **Phone:** +91 8120327181, +91 8827947091 (WhatsApp)
+- **Email:** ravindramohansoni@gmail.com
+- **Address:** Amkhera, Kudwari, Near Khermai Mandir, Ward No. 74, Jabalpur, MP 482004, India
+- **Service Areas:** Jabalpur, Katni, Narsinghpur, Seoni, Mandla, Damoh, Sagar, Rewa, Satna, Bhopal, Indore, Chhindwara, Sihora, Panagar, Shahpura
