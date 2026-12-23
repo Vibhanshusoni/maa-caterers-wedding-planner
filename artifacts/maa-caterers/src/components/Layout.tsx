@@ -68,13 +68,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Main nav bar */}
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="relative h-11 w-11 rounded-full overflow-hidden border-2 border-primary/50 group-hover:border-primary transition-colors shrink-0">
               <img src={logoUrl} alt="Maa Caterers & Wedding Planner logo" width={48} height={48} fetchPriority="high" className="object-cover w-full h-full" />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
-              <span className="text-[9px] text-muted-foreground uppercase tracking-widest">Caterers & Wedding Planner</span>
+              <span className="text-[9px] text-muted-foreground uppercase tracking-widest mt-0.5">Caterers &amp; Wedding Planner</span>
             </div>
           </Link>
 
@@ -91,7 +91,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -110,7 +110,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               {language === 'en' ? 'हिंदी' : 'EN'}
             </button>
 
-            <Link href="/menu" aria-label={t('nav.menu')} className="relative hidden sm:flex items-center justify-center h-8 w-8 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+            <Link href="/menu" aria-label={t('nav.menu')} title={t('nav.menu')} className="relative hidden sm:flex items-center justify-center h-8 w-8 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
               <ShoppingCart className="h-4 w-4" />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
@@ -278,24 +278,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
-      <div className="fixed bottom-4 right-4 z-40 flex flex-col gap-2" aria-label="Contact Maa Caterers">
+      <div className="fixed bottom-3 right-3 z-40 flex flex-col gap-2" aria-label="Contact Maa Caterers">
         <a
           href="https://wa.me/918827947091"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Message Maa Caterers on WhatsApp"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d7135] px-4 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0d7135] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg transition-transform hover:scale-105"
         >
           <MessageCircle className="h-4 w-4" />
-          <span className="hidden sm:inline">{t('footer.whatsapp')}</span>
+          <span className="hidden md:inline">{t('footer.whatsapp')}</span>
         </a>
         <a
           href="tel:+918120327181"
           aria-label="Call Maa Caterers"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105"
         >
           <Phone className="h-4 w-4" />
-          <span className="hidden sm:inline">{t('footer.callNow')}</span>
+          <span className="hidden md:inline">{t('footer.callNow')}</span>
         </a>
       </div>
     </div>

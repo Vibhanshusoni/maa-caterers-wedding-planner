@@ -23,7 +23,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // ── Footer ───────────────────────────────────────────────────────────────
     'footer.description': 'A luxury catering brand that has served thousands of families at their most precious life moments.',
-    'footer.rights': '© 2024 Maa Caterers & Wedding Planner. All rights reserved.',
+    'footer.rights': '© 2026 Maa Caterers & Wedding Planner. All rights reserved.',
     'footer.quickLinks': 'Quick Links',
     'footer.contact': 'Contact',
     'footer.owner': 'Owner: Ravindra Mohan Soni',
@@ -346,7 +346,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // ── Footer ───────────────────────────────────────────────────────────────
     'footer.description': 'एक लक्जरी कैटरिंग ब्रांड जिसने हजारों परिवारों की उनके सबसे कीमती पलों में सेवा की है।',
-    'footer.rights': '© 2024 माँ कैटरर्स एंड वेडिंग प्लानर। सर्वाधिकार सुरक्षित।',
+    'footer.rights': '© 2026 माँ कैटरर्स एंड वेडिंग प्लानर। सर्वाधिकार सुरक्षित।',
     'footer.quickLinks': 'त्वरित लिंक',
     'footer.contact': 'संपर्क',
     'footer.owner': 'स्वामी: रविंद्र मोहन सोनी',

@@ -12,10 +12,10 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-start md:items-center justify-center overflow-hidden pt-20 pb-16 md:pt-24">
+      <section className="relative min-h-[82vh] flex items-center justify-center overflow-hidden py-16 md:py-24">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/60 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20" />
+          <div className="absolute inset-0 bg-black/65 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/50 z-20" />
           <img
             src="/images/hero-wedding.webp"
             alt="Pure vegetarian wedding catering and banquet setup by Maa Caterers"
@@ -26,7 +26,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="container relative z-30 px-4 flex flex-col items-center text-center min-h-[380px] justify-start">
+        <div className="container relative z-30 px-4 flex flex-col items-center text-center min-h-[380px] justify-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/50 bg-black/70 backdrop-blur-sm mb-8">
             <Star className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium tracking-widest text-white uppercase drop-shadow-sm">{t('hero.badge')}</span>
@@ -108,7 +108,7 @@ export default function Home() {
               { icon: Leaf,     stat: '100%', label: t('stats.veg') },
               { icon: Users,    stat: '50+',  label: t('stats.team') },
             ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl border border-primary/10 bg-background/50 hover:border-primary/30 transition-colors">
+              <div key={i} className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl border border-primary/30 bg-card shadow-sm hover:border-primary/50 transition-colors">
                 <item.icon className="h-8 w-8 text-primary" />
                 <p className="text-4xl font-serif font-bold gold-gradient-text">{item.stat}</p>
                 <p className="text-sm tracking-widest uppercase text-muted-foreground">{item.label}</p>

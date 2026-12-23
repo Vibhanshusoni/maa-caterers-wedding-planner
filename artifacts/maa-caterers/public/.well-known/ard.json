@@ -1,23 +1,28 @@
 {
-  "version": "1.0",
-  "name": "Maa Caterers & Wedding Planner",
-  "description": "Pure-vegetarian catering and wedding planning in Jabalpur, Madhya Pradesh.",
-  "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app",
-  "resources": [
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Maa Caterers & Wedding Planner"
+  },
+  "entries": [
     {
-      "name": "llms.txt",
-      "type": "llms-txt",
-      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/llms.txt"
+      "identifier": "urn:air:maa-caterers:docs:llms",
+      "displayName": "Maa Caterers & Wedding Planner Site Summary (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/llms.txt",
+      "representativeQueries": [
+        "What pure vegetarian wedding catering services does Maa Caterers offer in Jabalpur?",
+        "How can I contact or book Maa Caterers & Wedding Planner?"
+      ]
     },
     {
-      "name": "sitemap",
-      "type": "sitemap",
-      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/sitemap.xml"
-    },
-    {
-      "name": "menu-api",
-      "type": "rest-api",
-      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/api/menu/categories"
+      "identifier": "urn:air:maa-caterers:api:menu",
+      "displayName": "Pure Vegetarian Catering Menu API",
+      "type": "application/json",
+      "url": "https://maa-caterers-wedding-planner-nwm1-beige.vercel.app/api/menu/categories",
+      "representativeQueries": [
+        "List all catering menu categories and pure vegetarian dishes",
+        "What sweets, starters, and live counters are on the Maa Caterers menu?"
+      ]
     }
   ]
 }
