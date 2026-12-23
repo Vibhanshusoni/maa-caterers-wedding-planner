@@ -60,7 +60,7 @@ export default function Home() {
               href={googleListingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/45 bg-black/65 backdrop-blur-md hover:border-primary/80 transition-colors shadow-sm"
             >
               <div className="flex items-center gap-0.5">
                 {[1,2,3,4,5].map(i => (
@@ -68,16 +68,16 @@ export default function Home() {
                 ))}
               </div>
               <span className="text-sm font-bold text-white">4.8</span>
-              <span className="text-xs text-white drop-shadow-sm">Google Rating</span>
+              <span className="text-xs text-white/95 drop-shadow-sm">{t('footer.googleRating')}</span>
             </a>
             <a
               href="https://maps.app.goo.gl/8PLQhS1EzmectqZL7"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-background/50 backdrop-blur-sm hover:border-primary/60 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/45 bg-black/65 backdrop-blur-md hover:border-primary/80 transition-colors shadow-sm"
             >
               <MapPin className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs text-white drop-shadow-sm">Jabalpur, MP</span>
+              <span className="text-xs text-white/95 drop-shadow-sm">{language === 'hi' ? 'जबलपुर, म.प्र.' : 'Jabalpur, MP'}</span>
             </a>
           </div>
 

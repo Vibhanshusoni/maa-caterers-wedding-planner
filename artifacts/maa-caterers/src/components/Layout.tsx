@@ -74,7 +74,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
             <div className="flex flex-col whitespace-nowrap">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
-              <span className="text-[8px] text-muted-foreground uppercase tracking-wider mt-0.5">Caterers &amp; Wedding Planner</span>
+              <span className="text-[9.5px] sm:text-[10px] font-medium text-foreground/75 uppercase tracking-[0.12em] mt-1">Caterers &amp; Wedding Planner</span>
             </div>
           </Link>
 
@@ -117,7 +117,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               className="relative hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors text-[11px] font-semibold uppercase tracking-wider shrink-0"
             >
               <ShoppingCart className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">{t('nav.menu')}</span>
+              <span className="hidden sm:inline">{t('nav.menu')}</span>
               {totalItems > 0 && (
                 <span className="flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
                   {totalItems}
@@ -284,7 +284,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
-      <div className="fixed bottom-3 right-3 z-40 flex flex-col gap-2" aria-label="Contact Maa Caterers">
+      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2.5" aria-label="Contact Maa Caterers">
         <a
           href="https://wa.me/918827947091"
           target="_blank"
