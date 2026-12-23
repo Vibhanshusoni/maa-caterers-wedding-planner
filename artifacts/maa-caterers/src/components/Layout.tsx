@@ -74,7 +74,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
             <div className="flex flex-col whitespace-nowrap">
               <span className="font-serif text-base font-bold gold-gradient-text uppercase tracking-widest leading-none">Maa</span>
-              <span className="text-[9px] text-muted-foreground uppercase tracking-wider mt-0.5">Caterers &amp; Wedding Planner</span>
+              <span className="text-[8px] text-muted-foreground uppercase tracking-wider mt-0.5">Caterers &amp; Wedding Planner</span>
             </div>
           </Link>
 
@@ -110,10 +110,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               {language === 'en' ? 'हिंदी' : 'EN'}
             </button>
 
-            <Link href="/menu" aria-label={t('nav.menu')} title={t('nav.menu')} className="relative hidden sm:flex items-center justify-center h-8 w-8 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
-              <ShoppingCart className="h-4 w-4" />
+            <Link
+              href="/menu"
+              aria-label={t('nav.menu')}
+              title={t('nav.menu')}
+              className="relative hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full bg-secondary text-primary hover:bg-primary hover:text-primary-foreground transition-colors text-[11px] font-semibold uppercase tracking-wider shrink-0"
+            >
+              <ShoppingCart className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">{t('nav.menu')}</span>
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
+                <span className="flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
                   {totalItems}
                 </span>
               )}

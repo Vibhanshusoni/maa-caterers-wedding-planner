@@ -119,7 +119,7 @@ export default function Home() {
       </section>
 
       {/* Featured Services */}
-      <section className="py-32">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-serif font-bold gold-gradient-text mb-4">{t('home.services.title')}</h2>
